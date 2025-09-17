@@ -24,7 +24,7 @@ const metadata = {
       {
         variant: 'primary',
         text: 'Start Diagramming',
-        href: '/diagram/new',
+        href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
         icon: 'tabler:arrow-right',
       },
       { text: 'Watch Demo', href: '#features' },
@@ -192,7 +192,7 @@ const metadata = {
       {
         variant: 'primary',
         text: 'Start Diagramming',
-        href: '/diagram/new',
+        href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
         icon: 'tabler:arrow-right',
       },
     ]}

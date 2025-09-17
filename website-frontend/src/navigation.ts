@@ -11,7 +11,7 @@ export const headerData = {
     //   href: getPermalink('/pricing'),
     // },
   ],
-  actions: [{ text: 'Download', href: 'https://github.com/arthelokyo/astrowind', target: '_blank' }],
+  actions: [{ text: 'Get Started', href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new`, target: '_blank' }],
 };
 
 export const footerData = {
