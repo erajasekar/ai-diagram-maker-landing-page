@@ -4,7 +4,7 @@ export const headerData = {
   links: [
     {
       text: 'Features',
-      href: getPermalink('/#solution'),
+      href: getPermalink('/#features'),
     },
     // {
     //   text: 'Pricing',
