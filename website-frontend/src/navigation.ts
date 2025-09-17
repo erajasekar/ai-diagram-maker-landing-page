@@ -4,12 +4,12 @@ export const headerData = {
   links: [
     {
       text: 'Features',
-      href: getPermalink('/#features'),
+      href: getPermalink('/#solution'),
     },
-    {
-      text: 'Pricing',
-      href: getPermalink('/pricing'),
-    },
+    // {
+    //   text: 'Pricing',
+    //   href: getPermalink('/pricing'),
+    // },
   ],
   actions: [{ text: 'Download', href: 'https://github.com/arthelokyo/astrowind', target: '_blank' }],
 };
