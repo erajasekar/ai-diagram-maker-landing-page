@@ -1,6 +1,6 @@
 site:
   name: AI Diagram Maker
-  site: 'https://astrowind.vercel.app'
+  site: 'https://aidiagrammaker.com'
   base: '/'
   trailingSlash: false
 
@@ -9,9 +9,9 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: AI Diagram Maker
+    default: AI Diagram Maker - Diagramming, Reimagined Through Conversation. Describe. Design. Done.
     template: '%s — AI Diagram Maker'
-  description: "\U0001F680 Suitable for Startups, Small Business, Sass Websites, Professional Portfolios, Marketing Websites, Landing Pages & Blogs."
+  description: "AI transforms your words into clean, styled diagrams—no drag-and-drop required. You focus on architecture, AI handles the rest"
   robots:
     index: true
     follow: true
@@ -23,8 +23,8 @@ metadata:
         height: 628
     type: website
   twitter:
-    handle: '@arthelokyo'
-    site: '@arthelokyo'
+    handle: '@erajasekhar'
+    site: '@erajasekhar'
     cardType: summary_large_image
 
 i18n:
