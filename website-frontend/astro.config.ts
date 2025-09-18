@@ -27,6 +27,7 @@ export default defineConfig({
 
   integrations: [
     astroD2({
+      skipGeneration: !!process.env['VERCEL'],
       layout: 'elk',
       theme: {
         default: '4'
