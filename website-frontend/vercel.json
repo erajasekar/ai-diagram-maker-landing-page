@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "buildCommand": "./scripts/install-d2.sh",
   "headers": [
     {
       "source": "/_astro/(.*)",
