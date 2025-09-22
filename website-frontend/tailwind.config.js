@@ -12,6 +12,31 @@ export default {
         accent: 'var(--aw-color-accent)',
         default: 'var(--aw-color-text-default)',
         muted: 'var(--aw-color-text-muted)',
+        // New color palette
+        brand: {
+          50: '#f0fbff',
+          100: '#e0f6fe',
+          200: '#b9ecfd',
+          300: '#7ddcfb',
+          400: '#38c9f7',
+          500: '#55c5e6', // Light blue from palette
+          600: '#1798a3', // Teal from palette
+          700: '#15717a',
+          800: '#165964',
+          900: '#184854',
+        },
+        navy: {
+          50: '#f1f5fb',
+          100: '#e6ecf7',
+          200: '#d1dfef',
+          300: '#b2c9e3',
+          400: '#8fafd5',
+          500: '#7496c9',
+          600: '#627ebc',
+          700: '#576bac',
+          800: '#4c598d',
+          900: '#355ca8', // Dark blue from palette
+        },
       },
       fontFamily: {
         sans: ['var(--aw-font-sans, ui-sans-serif)', ...defaultTheme.fontFamily.sans],
