@@ -16,18 +16,30 @@ const pricingPlans = [
     monthlyPrice: 0,
     yearlyPrice: 0,
     items: [
-      {
-        description: 'Conversational diagram generation',
+    {
+        description: 'AI diagram generation',
         icon: 'tabler:check'
       },
       {
-        description: 'Clean D2 code export',
+        description: 'AI diagram editing',
+        icon: 'tabler:check'
+      },
+      {
+        description: 'Export diagram code, svg or png',
+        icon: 'tabler:check'
+      },
+      {
+        description: 'Automatic layout and styling',
+        icon: 'tabler:check'
+      },
+      {
+        description: 'Create diagram from document',
         icon: 'tabler:check'
       },
       {
         description: '10 AI credits/month',
         icon: 'tabler:check',
-        tooltip: 'Credits are calculated based on AI token usage for LLM diagram code generation'
+        tooltip: 'Each credit lets you generate or edit a diagram. Simple usage-based pricing.'
       },
       {
         description: 'No diagram revision history',
@@ -55,7 +67,7 @@ const pricingPlans = [
       {
         description: '100 AI credits/month',
         icon: 'tabler:check',
-        tooltip: 'Credits are calculated based on AI token usage for LLM diagram code generation'
+        tooltip: 'Each credit lets you generate or edit a diagram. Simple usage-based pricing.'
       },
       {
         description: 'Diagram revision history',
@@ -92,8 +104,6 @@ const pricingPlans = [
   <!-- Pricing Widget ******************* -->
 
   <PricingWithToggle
-    title="Simple, Transparent Pricing"
-    subtitle="Get started for free or unlock advanced features with early access pricing"
     prices={pricingPlans}
     showEarlyAccessNotice={true}
   />
