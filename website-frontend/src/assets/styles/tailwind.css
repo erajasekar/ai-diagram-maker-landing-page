@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-  /* Color palette based on the provided design */
-  --aw-color-primary: #55c5e6;
+  /* Updated color hierarchy - Dark blue as primary */
+  --aw-color-primary: #355ca8;
   --aw-color-secondary: #1798a3;
-  --aw-color-accent: #355ca8;
+  --aw-color-accent: #55c5e6;
   --aw-color-text-default: #374151;
   --aw-color-text-muted: #6b7280;
   --aw-color-bg-page: #ffffff;
@@ -15,9 +15,9 @@
 }
 
 .dark {
-  --aw-color-primary: #55c5e6;
+  --aw-color-primary: #4c6bc7;
   --aw-color-secondary: #1798a3;
-  --aw-color-accent: #7dd3fc;
+  --aw-color-accent: #55c5e6;
   --aw-color-text-default: #f1f5f9;
   --aw-color-text-muted: #94a3b8;
   --aw-color-bg-page: #0f172a;
@@ -49,15 +49,15 @@
   }
 
   .btn-primary {
-    @apply btn font-semibold bg-gradient-to-r from-brand-500 to-brand-600 text-white border-transparent hover:from-brand-600 hover:to-navy-900 hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 dark:text-white dark:from-brand-500 dark:to-brand-600 dark:hover:from-brand-600 dark:hover:to-navy-900;
+    @apply btn font-semibold bg-gradient-to-r from-navy-900 to-navy-800 text-white border-transparent hover:from-navy-800 hover:to-brand-600 hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 dark:text-white dark:from-navy-700 dark:to-navy-800 dark:hover:from-navy-600 dark:hover:to-brand-600;
   }
 
   .btn-secondary {
-    @apply btn border-brand-500 text-brand-600 hover:bg-brand-50 hover:border-brand-600 dark:border-brand-400 dark:text-brand-400 dark:hover:bg-brand-900/20 dark:hover:border-brand-300;
+    @apply btn border-navy-900 text-navy-900 hover:bg-navy-50 hover:border-navy-800 dark:border-navy-400 dark:text-navy-400 dark:hover:bg-navy-900/20 dark:hover:border-navy-300;
   }
 
   .btn-tertiary {
-    @apply btn border-none shadow-none text-muted hover:text-brand-600 dark:text-gray-400 dark:hover:text-brand-400;
+    @apply btn border-none shadow-none text-muted hover:text-navy-700 dark:text-gray-400 dark:hover:text-brand-400;
   }
 }
 
