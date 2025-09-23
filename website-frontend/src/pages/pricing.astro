@@ -2,6 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import PricingWithToggle from '~/components/widgets/PricingWithToggle.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
 
 const metadata = {
   title: 'Pricing',
@@ -90,6 +91,26 @@ const pricingPlans = [
     ribbonTitle: 'Early Access'
   }
 ];
+
+// FAQ data structure
+const faqItems = [
+  {
+    title: 'How are credits calculated?',
+    description: 'Credits are based on AI token usage. Currently, 1,000 tokens equal 1 credit. This may change in the future based on AI model costs and improvements.'
+  },
+  {
+    title: 'How can I check my credit balance?',
+    description: 'You can view your AI credit usage and remaining balance transparently in your account dashboard at any time.'
+  },
+  {
+    title: 'When do AI credits reset?',
+    description: 'AI credits automatically reset monthly on your billing cycle date. For example, if you started on the 15th, your credits reset on the 15th of each month.'
+  },
+  {
+    title: 'What happens if I use all my credits?',
+    description: 'Currently, you\'ll need to wait for your credits to reset at the end of your billing cycle. We\'re working on adding the option to purchase additional credits for immediate use.'
+  }
+];
 ---
 
 <Layout metadata={metadata}>
@@ -106,6 +127,15 @@ const pricingPlans = [
   <PricingWithToggle
     prices={pricingPlans}
     showEarlyAccessNotice={true}
+  />
+
+  <!-- FAQs Widget ******************* -->
+
+  <FAQs
+    title="Pricing FAQs"
+    subtitle="Have questions about our pricing? We've got answers to help you understand how our credit system works."
+    columns={1}
+    items={faqItems}
   />
 
 </Layout>
