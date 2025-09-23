@@ -19,19 +19,21 @@ We use Your Personal data to provide and improve the Service. By using the Servi
 
 ## Data We Collect
 
-### Personal Data
-We may collect:
-- Email address (if provided)
-- Text descriptions and prompts for diagram generation
-- Generated diagrams and code
-- Feedback and modifications to content
+We are committed to protecting your privacy and being transparent about the data we collect. Below is a concise overview of the information we gather:
+
+### Personal Information
+- **Account Details:** When you register, we collect your email address, username, full name, and profile image.
+- **Subscription Information:** If you subscribe to our services, we store details about your subscription plan, including plan name, product ID, price, and status.
 
 ### Usage Data
-Automatically collected information including:
-- IP address, browser type and version
-- Pages visited, time spent, visit dates
-- Device information and identifiers
-- Mobile device details (if applicable)
+- **Workspaces and Diagrams:** We retain information about the workspaces and diagrams you create, including titles, descriptions, and associated revisions.
+- **Conversations:** Data from your interactions with our diagram conversation feature, such as prompts and responses, are stored to enhance your user experience.
+
+### Financial Information
+- **Credit Balances and History:** We track your credit balance, usage history, and any top-up purchases to manage billing cycles and provide accurate billing information.
+
+### Security and Compliance
+- **Timestamps:** We log the creation and update times of your activities to maintain data integrity and security.
 
 ### Cookies and Tracking
 We use cookies and similar technologies to improve our Service. These include:
@@ -43,16 +45,17 @@ You can control cookies through your browser settings, though disabling some may
 
 ## How We Use Your Data
 
-We use your personal data to:
+We use this information solely to provide and improve our services, process transactions, and communicate with you. Specifically, we use your data to:
 - Provide and maintain our AI diagram generation Service
 - Process your diagram requests and improve our AI models
+- Manage your subscription and billing cycles
 - Communicate with you about Service updates
 - Analyze usage trends and improve our Service
 - Handle support requests
 
 ## Data Sharing
 
-We may share your information with:
+Your data is stored securely, and we do not share it with third parties without your consent, except as required by law. We may share your information with:
 - **Service Providers:** Third parties that help us operate our Service
 - **Business Transfers:** In connection with mergers, acquisitions, or asset sales
 - **Legal Requirements:** When required by law or to protect our rights
