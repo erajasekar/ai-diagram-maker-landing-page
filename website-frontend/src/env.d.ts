@@ -6,6 +6,8 @@
 
 interface ImportMetaEnv {
   readonly DIAGRAM_APP_BASE_URL: string;
+  readonly CHECKOUT_URL_PLUS_MONTHLY: string;
+  readonly CHECKOUT_URL_PLUS_YEARLY: string;
 }
 
 interface ImportMeta {

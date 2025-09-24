@@ -23,6 +23,8 @@ interface Price {
   callToAction?: any;
   hasRibbon?: boolean;
   ribbonTitle?: string;
+  monthlyUrl?: string;
+  yearlyUrl?: string;
 }
 
 interface Props {
@@ -48,6 +50,13 @@ const {
   classes = {},
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
+
+// Environment variables for checkout URLs
+const checkoutUrls = {
+  plusMonthly: import.meta.env.CHECKOUT_URL_PLUS_MONTHLY || '#',
+  plusYearly: import.meta.env.CHECKOUT_URL_PLUS_YEARLY || '#',
+  basic: import.meta.env.DIAGRAM_APP_BASE_URL + '/diagram/new'
+};
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
@@ -82,7 +91,15 @@ const {
   <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
     {
       prices &&
-        prices.map(({ title, subtitle, monthlyPrice, yearlyPrice, yearlySavings, items, callToAction, hasRibbon = false, ribbonTitle }) => (
+        prices.map(({ title, subtitle, monthlyPrice, yearlyPrice, yearlySavings, items, callToAction, hasRibbon = false, ribbonTitle, monthlyUrl, yearlyUrl }) => {
+          // Determine URLs based on plan type
+          const isBasic = title?.toLowerCase() === 'basic';
+          const isPlus = title?.toLowerCase() === 'plus';
+          
+          const monthlyCheckoutUrl = isBasic ? checkoutUrls.basic : (monthlyUrl || checkoutUrls.plusMonthly);
+          const yearlyCheckoutUrl = isBasic ? checkoutUrls.basic : (yearlyUrl || checkoutUrls.plusYearly);
+          
+          return (
           <div class={`bg-white dark:bg-gray-900 rounded-xl shadow-lg p-8 relative ${hasRibbon ? 'border-2 border-blue-500' : 'border border-gray-200 dark:border-gray-700'}`}>
             {hasRibbon && ribbonTitle && (
               <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
@@ -154,19 +171,25 @@ const {
                   <Fragment set:html={callToAction} />
                 ) : (
                   callToAction && (
-                    <button class={`w-full py-3 px-6 rounded-lg font-medium transition-colors ${
-                      hasRibbon 
-                        ? 'bg-blue-600 text-white hover:bg-blue-700' 
-                        : 'bg-white text-gray-900 hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700'
-                    }`}>
+                    <a 
+                      href={monthlyCheckoutUrl}
+                      data-monthly-url={monthlyCheckoutUrl}
+                      data-yearly-url={yearlyCheckoutUrl}
+                      class={`w-full py-3 px-6 rounded-lg font-medium transition-colors text-center block ${
+                        hasRibbon 
+                          ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                          : 'bg-white text-gray-900 hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700'
+                      }`}
+                    >
                       {callToAction.text}
-                    </button>
+                    </a>
                   )
                 )}
               </div>
             )}
           </div>
-        ))
+          );
+        })
     }
   </div>
   
@@ -176,8 +199,19 @@ const {
       const yearlyBtn = document.getElementById('yearly-btn');
       const monthlyPrices = document.querySelectorAll('.monthly-price');
       const yearlyPrices = document.querySelectorAll('.yearly-price');
+      const ctaLinks = document.querySelectorAll('[data-monthly-url]');
       
       if (!monthlyBtn || !yearlyBtn) return;
+      
+      function updateUrls(isMonthly) {
+        ctaLinks.forEach(link => {
+          const monthlyUrl = link.getAttribute('data-monthly-url');
+          const yearlyUrl = link.getAttribute('data-yearly-url');
+          if (monthlyUrl && yearlyUrl) {
+            (link as HTMLAnchorElement).href = isMonthly ? monthlyUrl : yearlyUrl;
+          }
+        });
+      }
       
       monthlyBtn.addEventListener('click', function() {
         monthlyBtn.classList.add('bg-white', 'dark:bg-gray-700', 'text-primary', 'shadow-sm');
@@ -187,6 +221,8 @@ const {
         
         monthlyPrices.forEach(price => price.classList.remove('hidden'));
         yearlyPrices.forEach(price => price.classList.add('hidden'));
+        
+        updateUrls(true);
       });
       
       yearlyBtn.addEventListener('click', function() {
@@ -197,6 +233,8 @@ const {
         
         yearlyPrices.forEach(price => price.classList.remove('hidden'));
         monthlyPrices.forEach(price => price.classList.add('hidden'));
+        
+        updateUrls(false);
       });
     });
   </script>
