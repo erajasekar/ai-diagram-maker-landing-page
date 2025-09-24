@@ -18,7 +18,7 @@ metadata:
   openGraph:
     site_name: AI Diagram Maker
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/og-social-image.jpeg'
         width: 1200
         height: 628
     type: website
