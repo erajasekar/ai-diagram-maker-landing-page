@@ -6,10 +6,10 @@ export const headerData = {
       text: 'Features',
       href: getPermalink('/#features'),
     },
-    // {
-    //   text: 'Pricing',
-    //   href: getPermalink('/pricing'),
-    // },
+    {
+      text: 'Pricing',
+      href: getPermalink('/pricing'),
+    },
   ],
   actions: [{ text: 'Get Started', href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new`, target: '_blank' }],
 };
