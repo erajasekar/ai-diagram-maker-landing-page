@@ -1,5 +1,6 @@
 ---
 import { GoogleAnalytics } from '@astrolib/analytics';
+import { GoogleTagmanager } from '@digi4care/astro-google-tagmanager';
 import { ANALYTICS } from 'astrowind:config';
 ---
 
@@ -8,6 +9,14 @@ import { ANALYTICS } from 'astrowind:config';
     <GoogleAnalytics
       id={String(ANALYTICS.vendors.googleAnalytics.id)}
       partytown={ANALYTICS?.vendors?.googleAnalytics?.partytown}
+    />
+  ) : null
+}
+
+{
+  ANALYTICS?.vendors?.googleTagManager?.id ? (
+    <GoogleTagmanager
+      id={String(ANALYTICS.vendors.googleTagManager.id)}
     />
   ) : null
 }
