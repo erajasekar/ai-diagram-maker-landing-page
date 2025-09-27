@@ -1,0 +1,40 @@
+---
+interface Props {
+  videoSrc: string;
+  posterSrc?: string;
+  priority?: boolean;
+}
+
+const { videoSrc, posterSrc, priority = false } = Astro.props;
+
+// Convert relative paths to absolute
+const resolveVideoSrc = videoSrc.startsWith('~/') ? videoSrc.replace('~/', '/src/') : videoSrc;
+const resolvePosterSrc = posterSrc && posterSrc.startsWith('~/') ? posterSrc.replace('~/', '/src/') : posterSrc;
+---
+
+<!-- Video Resource Hints for Optimal Loading -->
+{priority && (
+  <>
+    <!-- Preload the video for immediate playback -->
+    <link rel="preload" as="video" href={resolveVideoSrc} type="video/mp4" />
+    
+    <!-- Preload poster image if provided -->
+    {resolvePosterSrc && (
+      <link rel="preload" as="image" href={resolvePosterSrc} />
+    )}
+    
+    <!-- DNS prefetch for video hosting domain -->
+    <link rel="dns-prefetch" href={new URL(resolveVideoSrc, Astro.url).origin} />
+  </>
+)}
+
+{!priority && (
+  <>
+    <!-- Prefetch for non-priority videos -->
+    <link rel="prefetch" href={resolveVideoSrc} />
+    
+    {resolvePosterSrc && (
+      <link rel="prefetch" href={resolvePosterSrc} />
+    )}
+  </>
+)}

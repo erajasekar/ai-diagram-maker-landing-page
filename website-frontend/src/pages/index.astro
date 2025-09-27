@@ -1,5 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import VideoResourceHints from '~/components/common/VideoResourceHints.astro';
 
 import Hero from '~/components/widgets/Hero.astro';
 import Note from '~/components/widgets/Note.astro';
@@ -17,6 +18,14 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
+  <!-- Video Resource Hints for Optimal Loading -->
+  <VideoResourceHints 
+    slot="head"
+    videoSrc="~/assets/video/product-animation.mp4"
+    posterSrc="~/assets/video/product-animation-poster.png"
+    priority={true}
+  />
+  
   <!-- Hero Widget ******************* -->
 
   <Hero
@@ -33,7 +42,9 @@ const metadata = {
       src: '~/assets/video/product-animation.mp4', 
       alt: 'AI Diagram Maker Demo - API Diagram Creation',
       isVideo: true,
-      poster: '~/assets/video/product-animation-poster.png'
+      poster: '~/assets/video/product-animation-poster.png',
+      priority: true,
+      quality: 'high'
     }}
   >
     <Fragment slot="title">

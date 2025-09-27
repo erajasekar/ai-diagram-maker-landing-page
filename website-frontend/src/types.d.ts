@@ -216,7 +216,13 @@ export interface Form {
 export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' | 'classes'> {
   content?: string;
   actions?: string | CallToAction[];
-  image?: string | (Image & { isVideo?: boolean; poster?: string; });
+  image?: string | (Image & { 
+    isVideo?: boolean; 
+    poster?: string; 
+    priority?: boolean;
+    quality?: 'low' | 'medium' | 'high';
+    sources?: Array<{ src: string; type: string; media?: string }>;
+  });
 }
 
 export interface Team extends Omit<Headline, 'classes'>, Widget {

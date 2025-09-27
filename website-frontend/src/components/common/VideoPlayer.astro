@@ -1,6 +1,7 @@
 ---
 interface Props {
   src: string;
+  sources?: Array<{ src: string; type: string; media?: string }>;
   poster?: string;
   alt?: string;
   width?: number | string;
@@ -13,10 +14,13 @@ interface Props {
   loop?: boolean;
   playsinline?: boolean;
   controls?: boolean;
+  priority?: boolean;
+  quality?: 'low' | 'medium' | 'high';
 }
 
 const {
   src,
+  sources,
   poster,
   alt = 'Video content',
   width,
@@ -29,8 +33,13 @@ const {
   loop = true,
   playsinline = true,
   controls = false,
+  priority = false,
+  quality = 'medium',
   ...rest
 } = Astro.props;
+
+// Smart preload strategy based on priority and autoplay
+const smartPreload = priority ? 'auto' : autoplay ? 'metadata' : 'none';
 
 // Convert relative paths to absolute for video assets
 const videoSrc = src.startsWith('~/') ? src.replace('~/', '/src/') : src;
@@ -38,7 +47,6 @@ const videoSrc = src.startsWith('~/') ? src.replace('~/', '/src/') : src;
 
 <div class={`relative overflow-hidden ${className}`} {...rest}>
   <video
-    src={videoSrc}
     poster={poster}
     width={width}
     height={height}
@@ -47,10 +55,19 @@ const videoSrc = src.startsWith('~/') ? src.replace('~/', '/src/') : src;
     loop={loop}
     playsinline={playsinline}
     controls={controls}
-    preload={preload}
+    preload={smartPreload}
     class="w-full h-auto object-cover"
     aria-label={alt}
+    data-priority={priority}
+    data-quality={quality}
   >
+    {sources && sources.length > 0 ? (
+      sources.map((source) => (
+        <source src={source.src} type={source.type} media={source.media} />
+      ))
+    ) : (
+      <source src={videoSrc} type="video/mp4" />
+    )}
     <p class="text-center text-muted-foreground">
       Your browser doesn't support HTML5 video. Here's a 
       <a href={videoSrc} class="text-primary underline">link to the video</a> instead.
@@ -85,57 +102,134 @@ const videoSrc = src.startsWith('~/') ? src.replace('~/', '/src/') : src;
   video {
     will-change: auto;
     transform: translateZ(0);
+    /* Optimize for faster loading */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 300px;
+  }
+  
+  /* Priority videos get faster loading */
+  video[data-priority="true"] {
+    content-visibility: visible;
+    will-change: contents;
   }
   
   /* Ensure video behaves like the original gif */
   video[autoplay][loop] {
     background: transparent;
   }
+  
+  /* Loading state styling */
+  video:not([data-loaded="true"]) {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+  }
+  
+  @keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
 </style>
 
 <script>
-  // Progressive enhancement for better performance
+  // Enhanced video loading performance
   document.addEventListener('DOMContentLoaded', () => {
-    const videos = document.querySelectorAll('video[autoplay]') as NodeListOf<HTMLVideoElement>;
+    const videos = document.querySelectorAll('video') as NodeListOf<HTMLVideoElement>;
     
     videos.forEach((video) => {
-      // Ensure autoplay works across browsers
-      const playVideo = async () => {
+      const isPriority = video.dataset.priority === 'true';
+      const quality = video.dataset.quality || 'medium';
+      
+      // Set up loading state
+      video.addEventListener('loadstart', () => {
+        video.setAttribute('data-loaded', 'false');
+      });
+      
+      video.addEventListener('canplay', () => {
+        video.setAttribute('data-loaded', 'true');
+      });
+      
+      // Enhanced autoplay with retry logic
+      const playVideo = async (retries = 3) => {
         try {
           await video.play();
+          video.setAttribute('data-loaded', 'true');
         } catch (error) {
-          // If autoplay fails, we can fall back to user interaction
-          console.warn('Autoplay failed:', error);
+          if (retries > 0) {
+            setTimeout(() => playVideo(retries - 1), 100);
+          } else {
+            console.warn('Autoplay failed after retries:', error);
+          }
         }
       };
       
-      // Handle intersection observer for performance
+      // Smart intersection observer based on priority
       if ('IntersectionObserver' in window) {
+        const observerOptions = isPriority 
+          ? { threshold: 0.01, rootMargin: '50px' } // Load earlier for priority videos
+          : { threshold: 0.1, rootMargin: '0px' };
+          
         const observer = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              playVideo();
+              // Preload for priority videos
+              if (isPriority && video.preload !== 'auto') {
+                video.preload = 'auto';
+              }
+              
+              if (video.autoplay) {
+                playVideo();
+              }
               observer.unobserve(entry.target);
             }
           });
-        }, {
-          threshold: 0.1
-        });
+        }, observerOptions);
         
         observer.observe(video);
       } else {
         // Fallback for browsers without intersection observer
-        playVideo();
+        if (video.autoplay) {
+          playVideo();
+        }
+      }
+      
+      // Optimize playback based on connection speed
+      if ('connection' in navigator) {
+        const connection = (navigator as any).connection;
+        if (connection) {
+          // Reduce quality on slow connections
+          if (connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g') {
+            video.style.filter = 'blur(1px)'; // Slight blur for faster loading
+          }
+        }
       }
       
       // Handle visibility change to pause/resume video
-      document.addEventListener('visibilitychange', () => {
+      const handleVisibilityChange = () => {
         if (document.hidden) {
           video.pause();
-        } else {
+        } else if (video.autoplay) {
           playVideo();
         }
+      };
+      
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+      
+      // Memory management - remove listeners when video is removed
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          mutation.removedNodes.forEach((node) => {
+            if (node === video) {
+              document.removeEventListener('visibilitychange', handleVisibilityChange);
+              observer.disconnect();
+            }
+          });
+        });
       });
+      
+      if (video.parentNode) {
+        observer.observe(video.parentNode, { childList: true });
+      }
     });
   });
 </script>
