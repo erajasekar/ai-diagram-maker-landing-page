@@ -8,7 +8,7 @@ import tailwind from '@astrojs/tailwind';
 import mdx from '@astrojs/mdx';
 import partytown from '@astrojs/partytown';
 import icon from 'astro-icon';
-import compress from 'astro-compress';
+import compress from '@playform/compress';
 import type { AstroIntegration } from 'astro';
 import astroD2 from 'astro-d2'
 
@@ -67,11 +67,29 @@ export default defineConfig({
       HTML: {
         'html-minifier-terser': {
           removeAttributeQuotes: false,
+          minifyCSS: true,
+          minifyJS: true,
         },
       },
-      Image: false,
-      JavaScript: true,
-      SVG: false,
+      Image: {
+        // Optimize poster images and other assets
+        sharp: {
+          webp: { quality: 85 },
+          avif: { quality: 80 },
+          jpeg: { quality: 85, mozjpeg: true },
+          png: { quality: 90 },
+        },
+      },
+      JavaScript: {
+        terser: {
+          compress: {
+            passes: 2,
+            drop_console: true, // Remove console.logs in production
+          },
+        },
+      },
+      JSON: true, // Minify JSON files
+      SVG: true,  // Optimize SVG icons
       Logger: 1,
     }),
 
