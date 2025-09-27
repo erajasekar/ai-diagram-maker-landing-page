@@ -216,6 +216,7 @@ export interface Form {
 export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' | 'classes'> {
   content?: string;
   actions?: string | CallToAction[];
+  heroTagline?: string;
   image?: string | (Image & { 
     isVideo?: boolean; 
     poster?: string; 
