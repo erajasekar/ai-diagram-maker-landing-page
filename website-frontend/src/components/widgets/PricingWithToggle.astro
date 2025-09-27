@@ -193,7 +193,10 @@ const checkoutUrls = {
     }
   </div>
   
-  <script>
+</WidgetWrapper>
+
+<script is:inline>
+  (function() {
     function initPricingToggle() {
       const monthlyBtn = document.getElementById('monthly-btn');
       const yearlyBtn = document.getElementById('yearly-btn');
@@ -203,51 +206,70 @@ const checkoutUrls = {
       
       if (!monthlyBtn || !yearlyBtn) return;
       
-      // Remove existing event listeners to prevent duplicates
-      const newMonthlyBtn = monthlyBtn.cloneNode(true);
-      const newYearlyBtn = yearlyBtn.cloneNode(true);
-      monthlyBtn.parentNode?.replaceChild(newMonthlyBtn, monthlyBtn);
-      yearlyBtn.parentNode?.replaceChild(newYearlyBtn, yearlyBtn);
-      
       function updateUrls(isMonthly) {
         ctaLinks.forEach(link => {
           const monthlyUrl = link.getAttribute('data-monthly-url');
           const yearlyUrl = link.getAttribute('data-yearly-url');
           if (monthlyUrl && yearlyUrl) {
-            (link as HTMLAnchorElement).href = isMonthly ? monthlyUrl : yearlyUrl;
+            link.href = isMonthly ? monthlyUrl : yearlyUrl;
           }
         });
       }
       
-      newMonthlyBtn.addEventListener('click', function() {
-        newMonthlyBtn.classList.add('bg-white', 'dark:bg-gray-700', 'text-primary', 'shadow-sm');
-        newMonthlyBtn.classList.remove('text-gray-500', 'dark:text-gray-400');
-        newYearlyBtn.classList.remove('bg-white', 'dark:bg-gray-700', 'text-primary', 'shadow-sm');
-        newYearlyBtn.classList.add('text-gray-500', 'dark:text-gray-400');
+      function setMonthlyActive() {
+        // Get fresh references after potential DOM updates
+        const currentMonthlyBtn = document.getElementById('monthly-btn');
+        const currentYearlyBtn = document.getElementById('yearly-btn');
+        
+        if (currentMonthlyBtn && currentYearlyBtn) {
+          currentMonthlyBtn.classList.add('bg-white', 'dark:bg-gray-700', 'text-primary', 'shadow-sm');
+          currentMonthlyBtn.classList.remove('text-gray-500', 'dark:text-gray-400');
+          currentYearlyBtn.classList.remove('bg-white', 'dark:bg-gray-700', 'text-primary', 'shadow-sm');
+          currentYearlyBtn.classList.add('text-gray-500', 'dark:text-gray-400');
+        }
         
         monthlyPrices.forEach(price => price.classList.remove('hidden'));
         yearlyPrices.forEach(price => price.classList.add('hidden'));
         
         updateUrls(true);
-      });
+      }
       
-      newYearlyBtn.addEventListener('click', function() {
-        newYearlyBtn.classList.add('bg-white', 'dark:bg-gray-700', 'text-primary', 'shadow-sm');
-        newYearlyBtn.classList.remove('text-gray-500', 'dark:text-gray-400');
-        newMonthlyBtn.classList.remove('bg-white', 'dark:bg-gray-700', 'text-primary', 'shadow-sm');
-        newMonthlyBtn.classList.add('text-gray-500', 'dark:text-gray-400');
+      function setYearlyActive() {
+        // Get fresh references after potential DOM updates
+        const currentMonthlyBtn = document.getElementById('monthly-btn');
+        const currentYearlyBtn = document.getElementById('yearly-btn');
+        
+        if (currentMonthlyBtn && currentYearlyBtn) {
+          currentYearlyBtn.classList.add('bg-white', 'dark:bg-gray-700', 'text-primary', 'shadow-sm');
+          currentYearlyBtn.classList.remove('text-gray-500', 'dark:text-gray-400');
+          currentMonthlyBtn.classList.remove('bg-white', 'dark:bg-gray-700', 'text-primary', 'shadow-sm');
+          currentMonthlyBtn.classList.add('text-gray-500', 'dark:text-gray-400');
+        }
         
         yearlyPrices.forEach(price => price.classList.remove('hidden'));
         monthlyPrices.forEach(price => price.classList.add('hidden'));
         
         updateUrls(false);
-      });
+      }
+      
+      // Clear any existing listeners by cloning and replacing
+      const newMonthlyBtn = monthlyBtn.cloneNode(true);
+      const newYearlyBtn = yearlyBtn.cloneNode(true);
+      monthlyBtn.parentNode.replaceChild(newMonthlyBtn, monthlyBtn);
+      yearlyBtn.parentNode.replaceChild(newYearlyBtn, yearlyBtn);
+      
+      newMonthlyBtn.addEventListener('click', setMonthlyActive);
+      newYearlyBtn.addEventListener('click', setYearlyActive);
     }
 
-    // Initialize on DOM ready
-    document.addEventListener('DOMContentLoaded', initPricingToggle);
+    // Initialize immediately if DOM is ready
+    if (document.readyState !== 'loading') {
+      initPricingToggle();
+    } else {
+      document.addEventListener('DOMContentLoaded', initPricingToggle);
+    }
     
     // Re-initialize after Astro View Transitions
     document.addEventListener('astro:after-swap', initPricingToggle);
-  </script>
-</WidgetWrapper>
+  })();
+</script>
