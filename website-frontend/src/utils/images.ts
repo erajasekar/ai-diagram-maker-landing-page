@@ -16,12 +16,30 @@ const load = async function () {
   return images;
 };
 
+const loadVideos = async function () {
+  let videos: Record<string, () => Promise<unknown>> | undefined = undefined;
+  try {
+    videos = import.meta.glob('~/assets/images/**/*.{mp4,webm,ogv,MP4,WEBM,OGV}');
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  } catch (error) {
+    // continue regardless of error
+  }
+  return videos;
+};
+
 let _images: Record<string, () => Promise<unknown>> | undefined = undefined;
+let _videos: Record<string, () => Promise<unknown>> | undefined = undefined;
 
 /** */
 export const fetchLocalImages = async () => {
   _images = _images || (await load());
   return _images;
+};
+
+/** */
+export const fetchLocalVideos = async () => {
+  _videos = _videos || (await loadVideos());
+  return _videos;
 };
 
 /** */
@@ -48,6 +66,33 @@ export const findImage = async (
 
   return images && typeof images[key] === 'function'
     ? ((await images[key]()) as { default: ImageMetadata })['default']
+    : null;
+};
+
+/** */
+export const findVideo = async (
+  videoPath?: string | null
+): Promise<string | undefined | null> => {
+  // Not string
+  if (typeof videoPath !== 'string') {
+    return videoPath;
+  }
+
+  // Absolute paths
+  if (videoPath.startsWith('http://') || videoPath.startsWith('https://') || videoPath.startsWith('/')) {
+    return videoPath;
+  }
+
+  // Relative paths or not "~/assets/"
+  if (!videoPath.startsWith('~/assets/images')) {
+    return videoPath;
+  }
+
+  const videos = await fetchLocalVideos();
+  const key = videoPath.replace('~/', '/src/');
+
+  return videos && typeof videos[key] === 'function'
+    ? ((await videos[key]()) as { default: string })['default']
     : null;
 };
 

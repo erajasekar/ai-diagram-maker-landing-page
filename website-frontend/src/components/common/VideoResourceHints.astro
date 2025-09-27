@@ -1,4 +1,6 @@
 ---
+import { findVideo, findImage } from '~/utils/images';
+
 interface Props {
   videoSrc: string;
   posterSrc?: string;
@@ -7,20 +9,21 @@ interface Props {
 
 const { videoSrc, posterSrc, priority = false } = Astro.props;
 
-// Convert relative paths to absolute
-const resolveVideoSrc = videoSrc.startsWith('~/') ? videoSrc.replace('~/', '/src/') : videoSrc;
-const resolvePosterSrc = posterSrc && posterSrc.startsWith('~/') ? posterSrc.replace('~/', '/src/') : posterSrc;
+// Resolve video and poster assets
+const resolveVideoSrc = await findVideo(videoSrc);
+const resolvePosterSrc = posterSrc ? await findImage(posterSrc) : posterSrc;
+const posterUrl = typeof resolvePosterSrc === 'string' ? resolvePosterSrc : resolvePosterSrc?.src;
 ---
 
 <!-- Video Resource Hints for Optimal Loading -->
-{priority && (
+{priority && resolveVideoSrc && (
   <>
     <!-- Preload the video for immediate playback -->
     <link rel="preload" as="video" href={resolveVideoSrc} type="video/mp4" />
     
     <!-- Preload poster image if provided -->
-    {resolvePosterSrc && (
-      <link rel="preload" as="image" href={resolvePosterSrc} />
+    {posterUrl && (
+      <link rel="preload" as="image" href={posterUrl} />
     )}
     
     <!-- DNS prefetch for video hosting domain -->
@@ -28,13 +31,13 @@ const resolvePosterSrc = posterSrc && posterSrc.startsWith('~/') ? posterSrc.rep
   </>
 )}
 
-{!priority && (
+{!priority && resolveVideoSrc && (
   <>
     <!-- Prefetch for non-priority videos -->
     <link rel="prefetch" href={resolveVideoSrc} />
     
-    {resolvePosterSrc && (
-      <link rel="prefetch" href={resolvePosterSrc} />
+    {posterUrl && (
+      <link rel="prefetch" href={posterUrl} />
     )}
   </>
 )}

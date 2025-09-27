@@ -1,4 +1,6 @@
 ---
+import { findVideo, findImage } from '~/utils/images';
+
 interface Props {
   src: string;
   sources?: Array<{ src: string; type: string; media?: string }>;
@@ -41,13 +43,14 @@ const {
 // Smart preload strategy based on priority and autoplay
 const smartPreload = priority ? 'auto' : autoplay ? 'metadata' : 'none';
 
-// Convert relative paths to absolute for video assets
-const videoSrc = src.startsWith('~/') ? src.replace('~/', '/src/') : src;
+// Resolve video and poster assets
+const videoSrc = await findVideo(src);
+const posterSrc = poster ? await findImage(poster) : poster;
 ---
 
 <div class={`relative overflow-hidden ${className}`} {...rest}>
   <video
-    poster={poster}
+    poster={typeof posterSrc === 'string' ? posterSrc : posterSrc?.src}
     width={width}
     height={height}
     muted={muted}
@@ -66,11 +69,11 @@ const videoSrc = src.startsWith('~/') ? src.replace('~/', '/src/') : src;
         <source src={source.src} type={source.type} media={source.media} />
       ))
     ) : (
-      <source src={videoSrc} type="video/mp4" />
+      videoSrc && <source src={videoSrc} type="video/mp4" />
     )}
     <p class="text-center text-muted-foreground">
       Your browser doesn't support HTML5 video. Here's a 
-      <a href={videoSrc} class="text-primary underline">link to the video</a> instead.
+      <a href={videoSrc || src} class="text-primary underline">link to the video</a> instead.
     </p>
   </video>
   
