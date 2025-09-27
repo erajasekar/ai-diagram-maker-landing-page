@@ -7,6 +7,7 @@ import Note from '~/components/widgets/Note.astro';
 import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Content from '~/components/widgets/Content.astro';
+import Demo from '~/components/widgets/Demo.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
@@ -36,7 +37,7 @@ const metadata = {
         href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
         icon: 'tabler:arrow-right',
       },
-      { text: 'Watch Demo', href: '#features' },
+      { text: 'Watch Demo', href: '#demo' },
     ]}
     image={{ 
       src: '~/assets/images/product-animation.mp4', 
@@ -133,6 +134,18 @@ const metadata = {
       <div class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"></div>
     </Fragment>
   </Content>
+
+  <!-- Demo Section - Demo Widget ******************* -->
+
+  <Demo
+    id="demo"
+    tagline="See It In Action"
+    youtubeId="q9DbeXBoDZU"
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-gray-50 to-slate-100 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-gray-900/5 dark:to-slate-800/10"></div>
+    </Fragment>
+  </Demo>
 
   <!-- Benefits Section - Features Widget *************** -->
 

@@ -1,0 +1,47 @@
+---
+import { YouTube } from 'astro-embed';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+
+import type { Widget } from '~/types';
+
+interface Props extends Widget {
+  tagline?: string;
+  youtubeId: string;
+}
+
+const {
+  tagline,
+  youtubeId,
+
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props;
+---
+
+<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl ${classes?.container ?? ''}`} bg={bg}>
+  <div class="flex flex-col items-center">
+    {tagline && (
+      <div class="text-center mb-8">
+        <p
+          class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase"
+          set:html={tagline}
+        />
+      </div>
+    )}
+
+    <!-- YouTube Video Embed - Full Width -->
+    <div class="w-full">
+      <div class="relative rounded-lg overflow-hidden shadow-2xl bg-white dark:bg-slate-800 p-2">
+        <div class="aspect-video">
+          <YouTube 
+            id={youtubeId}
+            class="w-full h-full rounded-md"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</WidgetWrapper>
