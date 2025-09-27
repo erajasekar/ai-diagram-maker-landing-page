@@ -1,5 +1,6 @@
 ---
 import Image from '~/components/common/Image.astro';
+import VideoPlayer from '~/components/common/VideoPlayer.astro';
 import Button from '~/components/ui/Button.astro';
 
 import type { Hero as Props } from '~/types';
@@ -79,6 +80,17 @@ const {
             <div class="relative m-auto max-w-5xl">
               {typeof image === 'string' ? (
                 <Fragment set:html={image} />
+              ) : (typeof image === 'object' && image.isVideo) ? (
+                <VideoPlayer
+                  class="mx-auto rounded-md w-full shadow-lg"
+                  width={1024}
+                  height={576}
+                  loading="eager"
+                  preload="metadata"
+                  src={image.src}
+                  alt={image.alt}
+                  poster={image.poster}
+                />
               ) : (
                 <Image
                   class="mx-auto rounded-md w-full"

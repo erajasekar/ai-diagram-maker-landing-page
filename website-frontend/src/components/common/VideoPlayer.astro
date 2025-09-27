@@ -1,0 +1,141 @@
+---
+interface Props {
+  src: string;
+  poster?: string;
+  alt?: string;
+  width?: number | string;
+  height?: number | string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  preload?: 'auto' | 'metadata' | 'none';
+  muted?: boolean;
+  autoplay?: boolean;
+  loop?: boolean;
+  playsinline?: boolean;
+  controls?: boolean;
+}
+
+const {
+  src,
+  poster,
+  alt = 'Video content',
+  width,
+  height,
+  class: className = '',
+  loading = 'lazy',
+  preload = 'metadata',
+  muted = true,
+  autoplay = true,
+  loop = true,
+  playsinline = true,
+  controls = false,
+  ...rest
+} = Astro.props;
+
+// Convert relative paths to absolute for video assets
+const videoSrc = src.startsWith('~/') ? src.replace('~/', '/src/') : src;
+---
+
+<div class={`relative overflow-hidden ${className}`} {...rest}>
+  <video
+    src={videoSrc}
+    poster={poster}
+    width={width}
+    height={height}
+    muted={muted}
+    autoplay={autoplay}
+    loop={loop}
+    playsinline={playsinline}
+    controls={controls}
+    preload={preload}
+    class="w-full h-auto object-cover"
+    aria-label={alt}
+  >
+    <p class="text-center text-muted-foreground">
+      Your browser doesn't support HTML5 video. Here's a 
+      <a href={videoSrc} class="text-primary underline">link to the video</a> instead.
+    </p>
+  </video>
+  
+  <!-- Fallback loading state -->
+  <noscript>
+    <div class="flex items-center justify-center bg-muted rounded-md" style={`aspect-ratio: ${width && height ? `${width}/${height}` : '16/9'}`}>
+      <p class="text-muted-foreground">Video content requires JavaScript to play</p>
+    </div>
+  </noscript>
+</div>
+
+<style>
+  /* Ensure smooth loading and prevent layout shift */
+  video {
+    background-color: transparent;
+    object-fit: cover;
+  }
+  
+  /* Hide controls on mobile for autoplay videos */
+  video:not([controls]) {
+    pointer-events: none;
+  }
+  
+  video:not([controls]):hover {
+    pointer-events: auto;
+  }
+  
+  /* Performance optimizations */
+  video {
+    will-change: auto;
+    transform: translateZ(0);
+  }
+  
+  /* Ensure video behaves like the original gif */
+  video[autoplay][loop] {
+    background: transparent;
+  }
+</style>
+
+<script>
+  // Progressive enhancement for better performance
+  document.addEventListener('DOMContentLoaded', () => {
+    const videos = document.querySelectorAll('video[autoplay]') as NodeListOf<HTMLVideoElement>;
+    
+    videos.forEach((video) => {
+      // Ensure autoplay works across browsers
+      const playVideo = async () => {
+        try {
+          await video.play();
+        } catch (error) {
+          // If autoplay fails, we can fall back to user interaction
+          console.warn('Autoplay failed:', error);
+        }
+      };
+      
+      // Handle intersection observer for performance
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              playVideo();
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.1
+        });
+        
+        observer.observe(video);
+      } else {
+        // Fallback for browsers without intersection observer
+        playVideo();
+      }
+      
+      // Handle visibility change to pause/resume video
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          video.pause();
+        } else {
+          playVideo();
+        }
+      });
+    });
+  });
+</script>
