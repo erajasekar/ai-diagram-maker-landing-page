@@ -45,3 +45,19 @@ const {
     </div>
   </div>
 </WidgetWrapper>
+
+<style>
+  /* Ensure YouTube embed takes full width of parent container */
+  lite-youtube {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    display: block;
+  }
+  
+  /* Ensure the iframe inside also respects the container */
+  lite-youtube > iframe {
+    width: 100% !important;
+    height: 100% !important;
+  }
+</style>
