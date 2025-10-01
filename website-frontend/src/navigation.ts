@@ -10,6 +10,10 @@ export const headerData = {
       text: 'Pricing',
       href: getPermalink('/pricing'),
     },
+    {
+      text: 'Contact',
+      href: getPermalink('/contact'),
+    },
   ],
   actions: [{ text: 'Get Started', href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new`, target: '_blank' }],
 };
@@ -41,11 +45,11 @@ export const footerData = {
     {
       title: 'Support',
       links: [
+        { text: 'Contact', href: getPermalink('/contact') },
+        { text: 'Discord Community', href: 'https://discord.gg/jadEKsDY' },
         { text: 'Docs', href: '#' },
         { text: 'Community Forum', href: '#' },
         { text: 'Professional Services', href: '#' },
-        { text: 'Skills', href: '#' },
-        { text: 'Status', href: '#' },
       ],
     },
     {

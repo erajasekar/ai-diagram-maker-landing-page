@@ -1,0 +1,106 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import SupportContact from '~/components/widgets/SupportContact.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Contact Us - Get Help & Support | AI Diagram Maker',
+  description: 'Join our Discord community for real-time support, connect with developers, and get help with AI-powered diagram generation. We\'re here to help you succeed.',
+  keywords: 'contact, support, Discord, community, help, AI diagram maker support, customer service, technical support',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Support Contact Section -->
+  <SupportContact
+    id="support"
+    tagline="Get Help"
+    title="We're Here to Help You Succeed"
+    subtitle="Join our growing community of developers creating amazing diagrams with AI. Get support, share ideas, and connect with the team."
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-brand-50/30 to-navy-50/30 dark:bg-gradient-to-br dark:from-slate-900/50 dark:via-brand-900/10 dark:to-navy-900/20"></div>
+    </Fragment>
+  </SupportContact>
+
+  <!-- Why Join Section -->
+  <section class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight dark:text-white mb-4">
+          Why Join Our Community?
+        </h2>
+        <p class="text-xl text-muted dark:text-slate-400 max-w-3xl mx-auto">
+          Be part of a thriving ecosystem of developers pushing the boundaries of AI-powered diagramming
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+            <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Share Ideas</h3>
+          <p class="text-sm text-muted dark:text-slate-400">Discuss features and share diagramming tips</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-gradient-to-br from-navy-700 to-navy-800 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+            <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Quick Answers</h3>
+          <p class="text-sm text-muted dark:text-slate-400">Get instant help from our active community</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-gradient-to-br from-brand-500 to-navy-700 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+            <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Stay Updated</h3>
+          <p class="text-sm text-muted dark:text-slate-400">Be first to know about new features and updates</p>
+        </div>
+
+        <div class="text-center">
+          <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+            <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2 dark:text-white">Network</h3>
+          <p class="text-sm text-muted dark:text-slate-400">Connect with developers worldwide</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action 
+  <CallToAction
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Start Creating Diagrams',
+        href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
+        icon: 'tabler:arrow-right',
+      },
+    ]}
+  >
+    <Fragment slot="title">
+      Ready to Transform Your Diagramming Workflow?
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      Join developers who are already creating diagrams faster with AI
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"></div>
+    </Fragment>
+  </CallToAction>-->
+</Layout>
+
