@@ -1,0 +1,50 @@
+---
+
+---
+
+<div id="diagram-container" class="mt-8 hidden">
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">Generated Diagram</h2>
+      <div class="flex space-x-3">
+        <button
+          id="download-button"
+          class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors duration-200 flex items-center space-x-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span>Download</span>
+        </button>
+        <button
+          id="edit-button"
+          class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-200 flex items-center space-x-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+          <span>Edit</span>
+        </button>
+      </div>
+    </div>
+    
+    <div id="loading-state" class="hidden text-center py-12">
+      <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
+      <p class="text-gray-600 dark:text-gray-400">Generating your diagram...</p>
+    </div>
+    
+    <div id="svg-display" class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-900 min-h-[400px] flex items-center justify-center overflow-auto">
+      <p class="text-gray-500 dark:text-gray-400">Your generated diagram will appear here</p>
+    </div>
+    
+    <div id="error-state" class="hidden text-center py-8">
+      <div class="text-red-500 mb-2">
+        <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+        </svg>
+      </div>
+      <p class="text-red-600 dark:text-red-400 font-medium">Failed to generate diagram</p>
+      <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Please try again with a different description</p>
+    </div>
+  </div>
+</div>

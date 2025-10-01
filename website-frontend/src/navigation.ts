@@ -14,6 +14,10 @@ export const headerData = {
       text: 'Contact',
       href: getPermalink('/contact'),
     },
+    {
+      text: 'Free Demo',
+      href: getPermalink('/chat-interface'),
+    }
   ],
   actions: [{ text: 'Get Started', href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new`, target: '_blank' }],
 };
