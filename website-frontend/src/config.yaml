@@ -9,14 +9,15 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: AI Diagram Maker - Diagramming, Reimagined Through Conversation. Describe. Design. Done.
+    default: Generate Software Architecture & Flow Diagrams with AI | AI Diagram Maker
     template: '%s — AI Diagram Maker'
   description: "AI transforms your words into clean, styled diagrams—no drag-and-drop required. You focus on architecture, AI handles the rest"
+  keywords: "AI diagram generator, software architecture diagrams, D2 diagrams, diagram as code, flow diagram maker, UML diagram generator, AI diagramming tool, sequence diagram maker, architecture visualization, natural language to diagram, conversational diagramming, diagram IDE, developer tools, D2 language, declarative diagramming, PlantUML alternative, Mermaid alternative, infrastructure diagrams, system architecture, microservices diagrams, database schema diagrams, AI-powered visualization, code to diagram, text to diagram converter"
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: AI Diagram Maker
+    site_name: AI Diagram Generator for Software Architecture, UML & Flowcharts
     images:
       - url: '~/assets/images/og-social-image.jpeg'
         width: 1200
