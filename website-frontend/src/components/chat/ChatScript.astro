@@ -1,0 +1,156 @@
+---
+
+---
+
+<script>
+  const sendButton = document.getElementById('send-button');
+  const userInput = document.getElementById('user-input');
+  const chatMessages = document.getElementById('chat-messages');
+  const diagramContainer = document.getElementById('diagram-container');
+  const svgDisplay = document.getElementById('svg-display');
+  const loadingState = document.getElementById('loading-state');
+  const errorState = document.getElementById('error-state');
+  const downloadButton = document.getElementById('download-button');
+  const editButton = document.getElementById('edit-button');
+  const examplePrompts = document.querySelectorAll('.example-prompt');
+
+  function addMessage(content, isUser = false) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'flex items-start space-x-3';
+    
+    if (isUser) {
+      messageDiv.innerHTML = `
+        <div class="flex-shrink-0">
+          <div class="w-8 h-8 bg-gray-400 rounded-full flex items-end justify-center">
+            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex-1">
+          <div class="bg-blue-100 dark:bg-blue-900 rounded-lg p-4 shadow-sm">
+            <p class="text-gray-800 dark:text-gray-200">${content}</p>
+          </div>
+        </div>
+      `;
+    } else {
+      messageDiv.innerHTML = `
+        <div class="flex-shrink-0">
+          <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex-1">
+          <div class="bg-white dark:bg-gray-700 rounded-lg p-4 shadow-sm">
+            <p class="text-gray-800 dark:text-gray-200">${content}</p>
+          </div>
+        </div>
+      `;
+    }
+    
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function showLoading() {
+    diagramContainer.classList.remove('hidden');
+    loadingState.classList.remove('hidden');
+    svgDisplay.innerHTML = '<p class="text-gray-500 dark:text-gray-400">Your generated diagram will appear here</p>';
+    errorState.classList.add('hidden');
+  }
+
+  function showSVG(svgContent) {
+    loadingState.classList.add('hidden');
+    errorState.classList.add('hidden');
+    svgDisplay.innerHTML = svgContent;
+  }
+
+  function showError() {
+    loadingState.classList.add('hidden');
+    errorState.classList.remove('hidden');
+    svgDisplay.innerHTML = '<p class="text-gray-500 dark:text-gray-400">Your generated diagram will appear here</p>';
+  }
+
+  async function generateDiagram(prompt) {
+    addMessage(prompt, true);
+    addMessage("I'm generating your diagram now. This may take a few moments...");
+    showLoading();
+
+    try {
+      const response = await fetch('/api/generate-diagram', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to generate diagram');
+      }
+
+      const data = await response.json();
+      
+      if (data.svg) {
+        showSVG(data.svg);
+        addMessage("Great! I've generated your diagram. You can download it or click 'Edit' to make modifications in our full editor.");
+      } else {
+        throw new Error('No SVG content received');
+      }
+    } catch (error) {
+      console.error('Error generating diagram:', error);
+      showError();
+      addMessage("Sorry, I encountered an error while generating your diagram. Please try again with a different description.");
+    }
+  }
+
+  function downloadSVG() {
+    const svgElement = svgDisplay.querySelector('svg');
+    if (!svgElement) return;
+
+    const svgData = new XMLSerializer().serializeToString(svgElement);
+    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const svgUrl = URL.createObjectURL(svgBlob);
+    
+    const downloadLink = document.createElement('a');
+    downloadLink.href = svgUrl;
+    downloadLink.download = 'diagram.svg';
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+    URL.revokeObjectURL(svgUrl);
+  }
+
+  function redirectToEditor() {
+    const baseUrl = import.meta.env.DIAGRAM_APP_BASE_URL || '';
+    window.open(`${baseUrl}/diagram/new`, '_blank');
+  }
+
+  sendButton.addEventListener('click', () => {
+    const prompt = userInput.value.trim();
+    if (prompt) {
+      generateDiagram(prompt);
+      userInput.value = '';
+    }
+  });
+
+  userInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendButton.click();
+    }
+  });
+
+  downloadButton.addEventListener('click', downloadSVG);
+  editButton.addEventListener('click', redirectToEditor);
+
+  examplePrompts.forEach(button => {
+    button.addEventListener('click', () => {
+      const promptText = button.querySelector('p').textContent.replace(/[""]/g, '').trim();
+      userInput.value = promptText;
+      userInput.focus();
+    });
+  });
+</script>

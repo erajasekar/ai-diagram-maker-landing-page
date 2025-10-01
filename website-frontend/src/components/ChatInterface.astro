@@ -1,0 +1,26 @@
+---
+import ChatHeader from './chat/ChatHeader.astro';
+import ChatMessages from './chat/ChatMessages.astro';
+import ChatInput from './chat/ChatInput.astro';
+import DiagramDisplay from './chat/DiagramDisplay.astro';
+import ExamplePrompts from './chat/ExamplePrompts.astro';
+import ChatScript from './chat/ChatScript.astro';
+---
+
+<div class="bg-white dark:bg-gray-900 min-h-screen py-8">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ChatHeader />
+
+    <div class="bg-gray-50 dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+      <ChatMessages />
+
+      <ChatInput />
+    </div>
+
+    <DiagramDisplay />
+
+    <ExamplePrompts />
+  </div>
+</div>
+
+<ChatScript />

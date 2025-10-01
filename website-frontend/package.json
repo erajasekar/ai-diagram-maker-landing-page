@@ -27,7 +27,7 @@
     "@astrolib/seo": "^1.0.0-beta.8",
     "@digi4care/astro-google-tagmanager": "^1.6.0",
     "@fontsource-variable/inter": "^5.2.6",
-    "astro": "^5.12.9",
+    "astro": "^5.14.1",
     "astro-d2": "^0.8.0",
     "astro-embed": "^0.9.1",
     "astro-icon": "^1.1.5",
