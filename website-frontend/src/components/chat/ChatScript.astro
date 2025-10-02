@@ -3,154 +3,222 @@
 ---
 
 <script>
-  const sendButton = document.getElementById('send-button');
+  const generateButton = document.getElementById('generate-button');
   const userInput = document.getElementById('user-input');
-  const chatMessages = document.getElementById('chat-messages');
-  const diagramContainer = document.getElementById('diagram-container');
-  const svgDisplay = document.getElementById('svg-display');
+  const diagramType = document.getElementById('diagram-type');
+  const textOutput = document.getElementById('text-output');
+  const imageOutput = document.getElementById('image-output');
   const loadingState = document.getElementById('loading-state');
-  const errorState = document.getElementById('error-state');
-  const downloadButton = document.getElementById('download-button');
+  const outputSection = document.getElementById('output-section');
+  const premiumFeatures = document.getElementById('premium-features');
   const editButton = document.getElementById('edit-button');
-  const examplePrompts = document.querySelectorAll('.example-prompt');
+  const saveButton = document.getElementById('save-button');
+  const downloadButton = document.getElementById('download-button');
+  const loginButton = document.getElementById('login-button');
+  const unlockFeaturesButton = document.getElementById('unlock-features-button');
 
-  function addMessage(content, isUser = false) {
-    const messageDiv = document.createElement('div');
-    messageDiv.className = 'flex items-start space-x-3';
-    
-    if (isUser) {
-      messageDiv.innerHTML = `
-        <div class="flex-shrink-0">
-          <div class="w-8 h-8 bg-gray-400 rounded-full flex items-end justify-center">
-            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
-            </svg>
-          </div>
-        </div>
-        <div class="flex-1">
-          <div class="bg-blue-100 dark:bg-blue-900 rounded-lg p-4 shadow-sm">
-            <p class="text-gray-800 dark:text-gray-200">${content}</p>
-          </div>
-        </div>
-      `;
-    } else {
-      messageDiv.innerHTML = `
-        <div class="flex-shrink-0">
-          <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-          </div>
-        </div>
-        <div class="flex-1">
-          <div class="bg-white dark:bg-gray-700 rounded-lg p-4 shadow-sm">
-            <p class="text-gray-800 dark:text-gray-200">${content}</p>
-          </div>
-        </div>
-      `;
-    }
-    
-    chatMessages.appendChild(messageDiv);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
+  let currentDiagramData = null;
 
   function showLoading() {
-    diagramContainer.classList.remove('hidden');
     loadingState.classList.remove('hidden');
-    svgDisplay.innerHTML = '<p class="text-gray-500 dark:text-gray-400">Your generated diagram will appear here</p>';
-    errorState.classList.add('hidden');
+    outputSection.classList.add('hidden');
+    premiumFeatures.classList.add('hidden');
   }
 
-  function showSVG(svgContent) {
+  function hideLoading() {
     loadingState.classList.add('hidden');
-    errorState.classList.add('hidden');
-    svgDisplay.innerHTML = svgContent;
   }
 
-  function showError() {
-    loadingState.classList.add('hidden');
-    errorState.classList.remove('hidden');
-    svgDisplay.innerHTML = '<p class="text-gray-500 dark:text-gray-400">Your generated diagram will appear here</p>';
+  function displayResults(textContent, imageContent) {
+    hideLoading();
+    outputSection.classList.remove('hidden');
+    premiumFeatures.classList.remove('hidden');
+    
+    // Display text output with better formatting
+    textOutput.innerHTML = `
+      <div class="space-y-4">
+        <div class="text-sm text-gray-600 dark:text-gray-400 font-medium">Generated Response:</div>
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+          <pre class="text-gray-800 dark:text-gray-200 whitespace-pre-wrap text-sm leading-relaxed">${textContent}</pre>
+        </div>
+      </div>
+    `;
+    
+    // Display SVG output with proper styling
+    imageOutput.innerHTML = `
+      <div class="space-y-4">
+        <div class="text-sm text-gray-600 dark:text-gray-400 font-medium">Visual Representation:</div>
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600 flex items-center justify-center min-h-[300px]">
+          ${imageContent}
+        </div>
+      </div>
+    `;
   }
 
-  async function generateDiagram(prompt) {
-    addMessage(prompt, true);
-    addMessage("I'm generating your diagram now. This may take a few moments...");
+  function showError(message) {
+    hideLoading();
+    outputSection.classList.remove('hidden');
+    
+    textOutput.innerHTML = `
+      <div class="flex flex-col items-center justify-center h-full text-center py-16">
+        <div class="w-16 h-16 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mb-4">
+          <svg class="w-8 h-8 text-red-500 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16c-.77.833.192 2.5 1.732 2.5z"/>
+          </svg>
+        </div>
+        <p class="text-red-500 dark:text-red-400 text-lg font-medium mb-2">Generation Failed</p>
+        <p class="text-gray-600 dark:text-gray-400">${message}</p>
+      </div>
+    `;
+    
+    imageOutput.innerHTML = `
+      <div class="flex flex-col items-center justify-center h-full text-center py-16">
+        <div class="w-16 h-16 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mb-4">
+          <svg class="w-8 h-8 text-red-500 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16c-.77.833.192 2.5 1.732 2.5z"/>
+          </svg>
+        </div>
+        <p class="text-red-500 dark:text-red-400 text-lg font-medium">Failed to generate diagram</p>
+      </div>
+    `;
+  }
+
+  async function generateDiagram() {
+    const prompt = userInput.value.trim();
+    const selectedType = diagramType.value;
+    
+    if (!prompt) {
+      alert('Please enter a description for your diagram');
+      return;
+    }
+
     showLoading();
 
     try {
-      const response = await fetch('/api/generate-diagram', {
+      // Using the API structure from your curl command
+      const response = await fetch('https://app.aidiagrammaker.com/api/v1/diagrams/generate', {
         method: 'POST',
         headers: {
+          'Authorization': 'Bearer adm_wtUUxAO7bhg0fJbrEu4UrR-QaxzMaukdBT9CDhcWVjQ',
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ prompt }),
+        body: JSON.stringify({
+          userPrompt: prompt,
+          diagramType: selectedType
+        }),
       });
 
       if (!response.ok) {
-        throw new Error('Failed to generate diagram');
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       const data = await response.json();
+      console.log('API Response:', data); // For debugging
       
-      if (data.svg) {
-        showSVG(data.svg);
-        addMessage("Great! I've generated your diagram. You can download it or click 'Edit' to make modifications in our full editor.");
+      if (data) {
+        currentDiagramData = data;
+        
+        // Extract text and SVG from the response based on your API structure
+        const textContent = data.text || data.diagram?.text || data.diagram?.code || data.diagram?.mermaidCode || 'Generated content';
+        const svgContent = data.svg || data.diagram?.svg || '<p class="text-gray-500">No visual content available</p>';
+        
+        displayResults(textContent, svgContent);
       } else {
-        throw new Error('No SVG content received');
+        throw new Error('No diagram data received');
       }
     } catch (error) {
       console.error('Error generating diagram:', error);
-      showError();
-      addMessage("Sorry, I encountered an error while generating your diagram. Please try again with a different description.");
+      showError('Sorry, there was an error generating your diagram. Please try again.');
     }
   }
 
-  function downloadSVG() {
-    const svgElement = svgDisplay.querySelector('svg');
-    if (!svgElement) return;
-
-    const svgData = new XMLSerializer().serializeToString(svgElement);
-    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-    const svgUrl = URL.createObjectURL(svgBlob);
+  function handlePremiumFeature(featureName) {
+    // Create a more elegant modal-style notification
+    const notification = document.createElement('div');
+    notification.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+    notification.innerHTML = `
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 mx-4 max-w-md shadow-2xl">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Premium Feature</h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-6">${featureName} is available with a free account. Sign up to unlock this functionality!</p>
+          <div class="flex space-x-3">
+            <button onclick="this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors">
+              Cancel
+            </button>
+            <button onclick="document.getElementById('login-button').click(); this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors">
+              Sign Up Free
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(notification);
     
-    const downloadLink = document.createElement('a');
-    downloadLink.href = svgUrl;
-    downloadLink.download = 'diagram.svg';
-    document.body.appendChild(downloadLink);
-    downloadLink.click();
-    document.body.removeChild(downloadLink);
-    URL.revokeObjectURL(svgUrl);
+    // Remove after 5 seconds if not manually closed
+    setTimeout(() => {
+      if (document.body.contains(notification)) {
+        notification.remove();
+      }
+    }, 5000);
   }
 
-  function redirectToEditor() {
-    const baseUrl = import.meta.env.DIAGRAM_APP_BASE_URL || '';
-    window.open(`${baseUrl}/diagram/new`, '_blank');
+  function redirectToApp() {
+    // Navigate to the main app (which should be the API you mentioned)
+    window.open('https://app.aidiagrammaker.com/diagram/new', '_blank');
   }
 
-  sendButton.addEventListener('click', () => {
-    const prompt = userInput.value.trim();
-    if (prompt) {
-      generateDiagram(prompt);
-      userInput.value = '';
-    }
-  });
+  // Event Listeners
+  generateButton.addEventListener('click', generateDiagram);
 
   userInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      sendButton.click();
+      generateDiagram();
     }
   });
 
-  downloadButton.addEventListener('click', downloadSVG);
-  editButton.addEventListener('click', redirectToEditor);
+  // Update diagram type in button text
+  diagramType.addEventListener('change', (e) => {
+    const selectedText = e.target.options[e.target.selectedIndex].text;
+    generateButton.innerHTML = `
+      <span>Generate ${selectedText}</span>
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+      </svg>
+    `;
+  });
 
-  examplePrompts.forEach(button => {
-    button.addEventListener('click', () => {
-      const promptText = button.querySelector('p').textContent.replace(/[""]/g, '').trim();
-      userInput.value = promptText;
-      userInput.focus();
-    });
+  // Premium feature handlers (show login prompt)
+  editButton.addEventListener('click', () => handlePremiumFeature('Editing'));
+  saveButton.addEventListener('click', () => handlePremiumFeature('Saving'));
+  downloadButton.addEventListener('click', () => handlePremiumFeature('Downloading'));
+
+  // Login button - redirect to main app
+  loginButton.addEventListener('click', redirectToApp);
+  
+  // Unlock features button - same as login
+  if (unlockFeaturesButton) {
+    unlockFeaturesButton.addEventListener('click', redirectToApp);
+  }
+
+  // Add some example prompts functionality
+  const examplePrompts = [
+    'Create a simple login flow',
+    'Show the process of baking cookies',
+    'Explain how internet works',
+    'Draw a user registration process'
+  ];
+
+  // Add click-to-fill functionality for common prompts
+  userInput.addEventListener('focus', () => {
+    if (!userInput.value.trim()) {
+      const randomPrompt = examplePrompts[Math.floor(Math.random() * examplePrompts.length)];
+      userInput.placeholder = `Try: "${randomPrompt}"`;
+    }
   });
 </script>
