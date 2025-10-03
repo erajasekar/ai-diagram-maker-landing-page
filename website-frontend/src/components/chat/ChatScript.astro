@@ -124,6 +124,7 @@
   async function generateDiagram() {
     const prompt = userInput.value.trim();
     const selectedType = diagramType.value;
+
     
     if (!prompt) {
       alert('Please enter a description for your diagram');
@@ -142,7 +143,9 @@
         },
         body: JSON.stringify({
           userPrompt: prompt,
-          diagramType: selectedType
+          diagramType: selectedType,
+          "useMock" : true
+
         }),
       });
 
