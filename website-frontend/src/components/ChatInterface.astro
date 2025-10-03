@@ -17,6 +17,24 @@ import ChatUnlockPremium from './chat/ChatUnlockPremium.astro';
   .hide-scrollbar::-webkit-scrollbar { 
     display: none;  /* Safari and Chrome */
   }
+  
+  /* Ensure all nested elements also hide scrollbars */
+  .hide-scrollbar * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar *::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Specifically target the text output area */
+  #text-output, #text-output * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  #text-output::-webkit-scrollbar, #text-output *::-webkit-scrollbar {
+    display: none;
+  }
 </style>
 
 <div class="bg-white dark:bg-gray-900 min-h-screen py-8">
