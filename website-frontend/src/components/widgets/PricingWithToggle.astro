@@ -55,6 +55,8 @@ const {
 const checkoutUrls = {
   plusMonthly: import.meta.env.CHECKOUT_URL_PLUS_MONTHLY || '#',
   plusYearly: import.meta.env.CHECKOUT_URL_PLUS_YEARLY || '#',
+  maxMonthly: import.meta.env.CHECKOUT_URL_MAX_MONTHLY || '#',
+  maxYearly: import.meta.env.CHECKOUT_URL_MAX_YEARLY || '#',
   basic: import.meta.env.DIAGRAM_APP_BASE_URL + '/diagram/new'
 };
 ---
@@ -88,16 +90,28 @@ const checkoutUrls = {
   )}
 
   <!-- Pricing Cards -->
-  <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+  <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
     {
       prices &&
         prices.map(({ title, subtitle, monthlyPrice, yearlyPrice, yearlySavings, items, callToAction, hasRibbon = false, ribbonTitle, monthlyUrl, yearlyUrl }) => {
           // Determine URLs based on plan type
           const isBasic = title?.toLowerCase() === 'basic';
           const isPlus = title?.toLowerCase() === 'plus';
+          const isMax = title?.toLowerCase() === 'max';
           
-          const monthlyCheckoutUrl = isBasic ? checkoutUrls.basic : (monthlyUrl || checkoutUrls.plusMonthly);
-          const yearlyCheckoutUrl = isBasic ? checkoutUrls.basic : (yearlyUrl || checkoutUrls.plusYearly);
+          let monthlyCheckoutUrl = monthlyUrl || '#';
+          let yearlyCheckoutUrl = yearlyUrl || '#';
+          
+          if (isBasic) {
+            monthlyCheckoutUrl = checkoutUrls.basic;
+            yearlyCheckoutUrl = checkoutUrls.basic;
+          } else if (isPlus) {
+            monthlyCheckoutUrl = monthlyUrl || checkoutUrls.plusMonthly;
+            yearlyCheckoutUrl = yearlyUrl || checkoutUrls.plusYearly;
+          } else if (isMax) {
+            monthlyCheckoutUrl = monthlyUrl || checkoutUrls.maxMonthly;
+            yearlyCheckoutUrl = yearlyUrl || checkoutUrls.maxYearly;
+          }
           
           return (
           <div class={`bg-white dark:bg-gray-900 rounded-xl shadow-lg p-8 relative ${hasRibbon ? 'border-2 border-blue-500' : 'border border-gray-200 dark:border-gray-700'}`}>
