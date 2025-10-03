@@ -11,6 +11,7 @@
   const loadingState = document.getElementById('loading-state');
   const outputSection = document.getElementById('output-section');
   const premiumFeatures = document.getElementById('premium-features');
+  const unlockPremiumSection = document.getElementById('unlock-premium-section');
   const editButton = document.getElementById('edit-button');
   const saveButton = document.getElementById('save-button');
   const downloadButton = document.getElementById('download-button');
@@ -19,10 +20,37 @@
 
   let currentDiagramData = null;
 
+  // Simple markdown parser for basic formatting
+  function parseMarkdown(text) {
+    if (!text) return text;
+    
+    // Replace markdown formatting with HTML
+    return text
+      // Headers
+      .replace(/^### (.*$)/gim, '<h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mt-4 mb-2">$1</h3>')
+      .replace(/^## (.*$)/gim, '<h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mt-6 mb-3">$1</h2>')
+      .replace(/^# (.*$)/gim, '<h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mt-6 mb-4">$1</h1>')
+      // Bold and italic
+      .replace(/\*\*\*(.*?)\*\*\*/g, '<strong class="font-bold text-gray-900 dark:text-gray-100"><em class="italic">$1</em></strong>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-gray-900 dark:text-gray-100">$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em class="italic text-gray-800 dark:text-gray-200">$1</em>')
+      // Code blocks
+      .replace(/```([\s\S]*?)```/g, '<pre class="bg-gray-100 dark:bg-gray-800 rounded-lg p-4 overflow-x-auto my-4"><code class="text-sm text-gray-800 dark:text-gray-200">$1</code></pre>')
+      // Inline code
+      .replace(/`([^`]+)`/g, '<code class="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 px-2 py-1 rounded text-sm">$1</code>')
+      // Lists
+      .replace(/^\* (.*$)/gim, '<li class="ml-4 list-disc text-gray-800 dark:text-gray-200">$1</li>')
+      .replace(/^- (.*$)/gim, '<li class="ml-4 list-disc text-gray-800 dark:text-gray-200">$1</li>')
+      // Line breaks
+      .replace(/\n\n/g, '</p><p class="mb-3 text-gray-800 dark:text-gray-200">')
+      .replace(/\n/g, '<br>');
+  }
+
   function showLoading() {
     loadingState.classList.remove('hidden');
     outputSection.classList.add('hidden');
     premiumFeatures.classList.add('hidden');
+    // Keep unlock premium section visible during loading
   }
 
   function hideLoading() {
@@ -34,22 +62,24 @@
     outputSection.classList.remove('hidden');
     premiumFeatures.classList.remove('hidden');
     
-    // Display text output with better formatting
-    textOutput.innerHTML = `
-      <div class="space-y-4">
-        <div class="text-sm text-gray-600 dark:text-gray-400 font-medium">Generated Response:</div>
-        <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
-          <pre class="text-gray-800 dark:text-gray-200 whitespace-pre-wrap text-sm leading-relaxed">${textContent}</pre>
-        </div>
+    // After diagram generation, hide the unlock premium section and show the edit/save/download features
+    if (unlockPremiumSection) {
+      unlockPremiumSection.classList.add('hidden');
+    }
+    
+    // Display SVG output with proper styling (diagram goes first now)
+    imageOutput.innerHTML = `
+      <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600 flex items-center justify-center min-h-[300px]">
+        ${imageContent}
       </div>
     `;
     
-    // Display SVG output with proper styling
-    imageOutput.innerHTML = `
-      <div class="space-y-4">
-        <div class="text-sm text-gray-600 dark:text-gray-400 font-medium">Visual Representation:</div>
-        <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600 flex items-center justify-center min-h-[300px]">
-          ${imageContent}
+    // Display text output with proper markdown rendering
+    const parsedContent = parseMarkdown(textContent);
+    textOutput.innerHTML = `
+      <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+        <div class="prose prose-sm max-w-none text-gray-800 dark:text-gray-200 leading-relaxed">
+          <p class="mb-3 text-gray-800 dark:text-gray-200">${parsedContent}</p>
         </div>
       </div>
     `;
@@ -59,7 +89,13 @@
     hideLoading();
     outputSection.classList.remove('hidden');
     
-    textOutput.innerHTML = `
+    // Keep unlock premium section visible on error
+    if (unlockPremiumSection) {
+      unlockPremiumSection.classList.remove('hidden');
+    }
+    
+    // Show error in diagram area first
+    imageOutput.innerHTML = `
       <div class="flex flex-col items-center justify-center h-full text-center py-16">
         <div class="w-16 h-16 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mb-4">
           <svg class="w-8 h-8 text-red-500 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -71,14 +107,16 @@
       </div>
     `;
     
-    imageOutput.innerHTML = `
-      <div class="flex flex-col items-center justify-center h-full text-center py-16">
-        <div class="w-16 h-16 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mb-4">
-          <svg class="w-8 h-8 text-red-500 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    // Show error message in text area
+    textOutput.innerHTML = `
+      <div class="bg-red-50 dark:bg-red-900/20 rounded-lg p-4 border border-red-200 dark:border-red-800">
+        <div class="flex items-center space-x-2">
+          <svg class="w-5 h-5 text-red-500 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16c-.77.833.192 2.5 1.732 2.5z"/>
           </svg>
+          <p class="text-red-600 dark:text-red-400 font-medium">Error generating code</p>
         </div>
-        <p class="text-red-500 dark:text-red-400 text-lg font-medium">Failed to generate diagram</p>
+        <p class="text-red-600 dark:text-red-400 text-sm mt-1">${message}</p>
       </div>
     `;
   }

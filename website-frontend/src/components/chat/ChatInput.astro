@@ -1,27 +1,61 @@
 ---
+// Chat Interface Input Form Component
+---
 
---- 
-
-<div class="border-t border-gray-200 dark:border-gray-700 p-4">
-  <div class="flex space-x-4 items-center">
-    <div class="flex-1">
-      <textarea
-        id="user-input"
-        rows="3"
-        class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
-        placeholder="Describe your diagram... (e.g., 'Create a login flow diagram with user, frontend, backend, and database')"
-      ></textarea>
+<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 p-8 mb-12">
+  <div class="space-y-6">
+    <div>
+      <label for="user-input" class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">
+        Describe your diagram
+      </label>
+      <div class="relative">
+        <textarea
+          id="user-input"
+          rows="4"
+          class="w-full px-5 py-4 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 resize-none bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-lg leading-relaxed"
+          placeholder="Here is an example: How does internet work? - Or: Baking cookies"
+        ></textarea>
+      </div>
     </div>
-    <div class="flex-shrink-0">
-      <button
-        id="send-button"
-        class="p-2 bg-blue-600 hover:bg-blue-700 text-white rounded-full transition-colors duration-200 flex items-center justify-center w-10 h-10"
-        title="Generate diagram"
-      >
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-        </svg>
-      </button>
+    
+    <div class="flex flex-col sm:flex-row sm:items-end sm:space-x-4 space-y-4 sm:space-y-0">
+      <div class="sm:w-64">
+        <label for="diagram-type" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          Diagram Type
+        </label>
+        <div class="relative">
+          <select
+            id="diagram-type"
+            class="w-full px-4 py-3 pr-10 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-navy-500 focus:border-navy-500 transition-all duration-200 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-base appearance-none cursor-pointer"
+          >
+            <option value="flowchart">Flowchart</option>
+            <option value="sequence">Sequence Diagram</option>
+            <option value="mindmap">Mind Map</option>
+            <option value="gantt">Gantt Chart</option>
+            <option value="pie">Pie Chart</option>
+            <option value="class">Class Diagram</option>
+            <option value="er">Entity Relationship</option>
+            <option value="network">Network Diagram</option>
+          </select>
+          <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex-shrink-0">
+        <button
+          id="generate-button"
+          class="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-navy-900 to-brand-600 hover:from-navy-800 hover:to-brand-700 text-white font-semibold rounded-lg transition-all duration-200 flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+        >
+          <span>Generate Diagram</span>
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 </div>
