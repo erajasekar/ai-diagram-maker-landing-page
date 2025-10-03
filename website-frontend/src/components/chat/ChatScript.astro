@@ -8,6 +8,8 @@
   const diagramType = document.getElementById('diagram-type');
   const textOutput = document.getElementById('text-output');
   const imageOutput = document.getElementById('image-output');
+  const imageSection = document.getElementById('image-section');
+  const textSection = document.getElementById('text-section');
   const loadingState = document.getElementById('loading-state');
   const outputSection = document.getElementById('output-section');
   const premiumFeatures = document.getElementById('premium-features');
@@ -67,22 +69,42 @@
       unlockPremiumSection.classList.add('hidden');
     }
     
-    // Display SVG output with proper styling (diagram goes first now)
-    imageOutput.innerHTML = `
-      <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600 flex items-center justify-center min-h-[300px]">
-        ${imageContent}
-      </div>
-    `;
+    // Check what content we have and show/hide sections accordingly
+    const hasImageContent = imageContent && imageContent.trim() !== '' && !imageContent.includes('No visual content available');
+    const hasTextContent = textContent && textContent.trim() !== '' && textContent.trim() !== 'Generated content';
     
-    // Display text output with proper markdown rendering
-    const parsedContent = parseMarkdown(textContent);
-    textOutput.innerHTML = `
-      <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
+    if (hasImageContent && hasTextContent) {
+      // Show both sections
+      imageSection.classList.remove('hidden');
+      textSection.classList.remove('hidden');
+    } else if (hasImageContent && !hasTextContent) {
+      // Show only image section
+      imageSection.classList.remove('hidden');
+      textSection.classList.add('hidden');
+    } else if (!hasImageContent && hasTextContent) {
+      // Show only text section
+      imageSection.classList.add('hidden');
+      textSection.classList.remove('hidden');
+    } else {
+      // Fallback: show both sections with default content
+      imageSection.classList.remove('hidden');
+      textSection.classList.remove('hidden');
+    }
+    
+    // Display SVG output directly without extra wrapper (if image section is shown)
+    if (hasImageContent) {
+      imageOutput.innerHTML = imageContent;
+    }
+    
+    // Display text output directly without extra wrapper (if text section is shown)
+    if (hasTextContent) {
+      const parsedContent = parseMarkdown(textContent);
+      textOutput.innerHTML = `
         <div class="prose prose-sm max-w-none text-gray-800 dark:text-gray-200 leading-relaxed">
-          <p class="mb-3 text-gray-800 dark:text-gray-200">${parsedContent}</p>
+          ${parsedContent}
         </div>
-      </div>
-    `;
+      `;
+    }
   }
 
   function showError(message) {
@@ -94,31 +116,24 @@
       unlockPremiumSection.classList.remove('hidden');
     }
     
-    // Show error in diagram area first
-    imageOutput.innerHTML = `
+    // Show only the image section with error message, hide text section
+    imageSection.classList.remove('hidden');
+    textSection.classList.add('hidden');
+    
+    // Show user-friendly error message in image area only
+    const errorContent = `
       <div class="flex flex-col items-center justify-center h-full text-center py-16">
-        <div class="w-16 h-16 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mb-4">
-          <svg class="w-8 h-8 text-red-500 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16c-.77.833.192 2.5 1.732 2.5z"/>
+        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-6">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
           </svg>
         </div>
-        <p class="text-red-500 dark:text-red-400 text-lg font-medium mb-2">Generation Failed</p>
-        <p class="text-gray-600 dark:text-gray-400">${message}</p>
+        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Let's try a different approach!</h3>
+        <p class="text-gray-600 dark:text-gray-400 mb-4">Simplify your diagram description</p>
       </div>
     `;
     
-    // Show error message in text area
-    textOutput.innerHTML = `
-      <div class="bg-red-50 dark:bg-red-900/20 rounded-lg p-4 border border-red-200 dark:border-red-800">
-        <div class="flex items-center space-x-2">
-          <svg class="w-5 h-5 text-red-500 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16c-.77.833.192 2.5 1.732 2.5z"/>
-          </svg>
-          <p class="text-red-600 dark:text-red-400 font-medium">Error generating code</p>
-        </div>
-        <p class="text-red-600 dark:text-red-400 text-sm mt-1">${message}</p>
-      </div>
-    `;
+    imageOutput.innerHTML = errorContent;
   }
 
   async function generateDiagram() {
@@ -153,7 +168,7 @@
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      const data = await response.json();
+      const data = await response.json(); 
       console.log('API Response:', data); // For debugging
       
       if (data) {
