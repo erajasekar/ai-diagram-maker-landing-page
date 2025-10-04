@@ -8,6 +8,7 @@ import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Content from '~/components/widgets/Content.astro';
 import Demo from '~/components/widgets/Demo.astro';
+import ProductShowcase from '~/components/widgets/ProductShowcase.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
@@ -147,6 +148,34 @@ const metadata = {
       <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-gray-50 to-slate-100 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-gray-900/5 dark:to-slate-800/10"></div>
     </Fragment>
   </Demo>
+
+  <!-- Product Showcase Section - ProductShowcase Widget ******************* -->
+
+  <ProductShowcase
+    id="showcase"
+    tagline="Examples"
+    title="Professional Diagrams, Generated Instantly"
+    subtitle="See the quality and detail of diagrams created with AI Diagram Maker. From database schemas to sequence diagrams, every diagram is production-ready."
+    columns={3}
+    images={[
+      {
+        src: '~/assets/images/product-showcase/order-system-er-example-2.png',
+        alt: 'E-Commerce Database ER Diagram showing Customers, Orders, Products, and OrderItems entities with relationships',
+        title: 'Database ER Diagram',
+        description: 'Complex entity relationships with proper cardinality and constraints'
+      },
+      {
+        src: '~/assets/images/product-showcase/payment-processing-example.png',
+        alt: 'Payment Processing Microservices Sequence Diagram showing Web Client, Order Service, and Payment Gateway interactions',
+        title: 'Sequence Diagram',
+        description: 'Microservices communication flow with detailed message exchanges'
+      }
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-navy-50 dark:bg-gradient-to-br dark:from-brand-900/10 dark:via-slate-900/5 dark:to-navy-900/10"></div>
+    </Fragment>
+  </ProductShowcase>
 
   <!-- Benefits Section - Features Widget *************** -->
 

@@ -1,0 +1,287 @@
+---
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import Image from '~/components/common/Image.astro';
+import type { ProductShowcase as Props } from '~/types';
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline = await Astro.slots.render('tagline'),
+  images = [],
+  columns = 3,
+  
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props;
+---
+
+<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl ${classes?.container ?? ''}`} bg={bg}>
+  <Headline 
+    title={title} 
+    subtitle={subtitle} 
+    tagline={tagline} 
+    classes={{
+      container: 'max-w-3xl mx-auto text-center',
+      title: 'text-4xl md:text-5xl font-bold tracking-tighter mb-4 font-heading',
+      subtitle: 'text-xl text-muted dark:text-slate-400',
+    }}
+  />
+  
+  <div class="mt-12 max-w-7xl mx-auto">
+    <div 
+      class={`grid gap-6 ${
+        columns === 3 
+          ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' 
+          : columns === 2 
+            ? 'grid-cols-1 md:grid-cols-2' 
+            : 'grid-cols-1'
+      }`}
+    >
+      {images.map((image, index) => (
+        <div 
+          class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white dark:bg-slate-800 intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+          data-lightbox-trigger
+          data-image-index={index}
+          data-image-src={image.src}
+        >
+          <div class="aspect-[4/3] overflow-hidden">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width={800}
+              height={600}
+              loading="lazy"
+            />
+          </div>
+          {image.title && (
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div class="absolute bottom-0 left-0 right-0 p-4">
+                <h3 class="text-white font-semibold text-lg">{image.title}</h3>
+                {image.description && (
+                  <p class="text-white/90 text-sm mt-1">{image.description}</p>
+                )}
+              </div>
+            </div>
+          )}
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20">
+            <div class="bg-white dark:bg-slate-800 rounded-full p-3 shadow-lg">
+              <svg class="w-6 h-6 text-navy-900 dark:text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div 
+    id="lightbox-modal" 
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image gallery lightbox"
+  >
+    <!-- Close Button -->
+    <button
+      id="lightbox-close"
+      class="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors duration-200"
+      aria-label="Close lightbox"
+    >
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Previous Button -->
+    <button
+      id="lightbox-prev"
+      class="absolute left-4 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+      aria-label="Previous image"
+    >
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <!-- Next Button -->
+    <button
+      id="lightbox-next"
+      class="absolute right-4 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+      aria-label="Next image"
+    >
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <!-- Image Container -->
+    <div class="relative max-w-7xl max-h-[90vh] mx-4">
+      <img
+        id="lightbox-image"
+        src=""
+        alt=""
+        class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+      />
+      <div id="lightbox-caption" class="mt-4 text-center">
+        <h3 id="lightbox-title" class="text-white text-xl font-semibold"></h3>
+        <p id="lightbox-description" class="text-white/80 text-sm mt-2"></p>
+      </div>
+    </div>
+
+    <!-- Image Counter -->
+    <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white text-sm bg-black/50 px-4 py-2 rounded-full">
+      <span id="lightbox-counter"></span>
+    </div>
+  </div>
+</WidgetWrapper>
+
+<script define:vars={{ images }}>
+  let currentIndex = 0;
+  const totalImages = images.length;
+
+  function openLightbox(index) {
+    currentIndex = index;
+    updateLightbox();
+    const modal = document.getElementById('lightbox-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeLightbox() {
+    const modal = document.getElementById('lightbox-modal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function updateLightbox() {
+    const image = images[currentIndex];
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDescription = document.getElementById('lightbox-description');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const prevButton = document.getElementById('lightbox-prev');
+    const nextButton = document.getElementById('lightbox-next');
+
+    // Use rendered src if available, otherwise fall back to original src
+    const imageSrc = image.renderedSrc || image.src;
+    if (lightboxImage) lightboxImage.src = imageSrc;
+    if (lightboxImage) lightboxImage.alt = image.alt;
+    if (lightboxTitle) lightboxTitle.textContent = image.title || '';
+    if (lightboxDescription) lightboxDescription.textContent = image.description || '';
+    if (lightboxCounter) lightboxCounter.textContent = `${currentIndex + 1} / ${totalImages}`;
+
+    // Update button states
+    if (prevButton) prevButton.disabled = currentIndex === 0;
+    if (nextButton) nextButton.disabled = currentIndex === totalImages - 1;
+  }
+
+  function showPrevious() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateLightbox();
+    }
+  }
+
+  function showNext() {
+    if (currentIndex < totalImages - 1) {
+      currentIndex++;
+      updateLightbox();
+    }
+  }
+
+  // Event listeners
+  document.addEventListener('DOMContentLoaded', () => {
+    // Trigger lightbox on image click
+    const triggers = document.querySelectorAll('[data-lightbox-trigger]');
+    triggers.forEach(trigger => {
+      trigger.addEventListener('click', (e) => {
+        const index = parseInt(trigger.getAttribute('data-image-index') || '0');
+        // Get the actual rendered image src from the img element
+        const imgElement = trigger.querySelector('img');
+        if (imgElement && images[index]) {
+          images[index].renderedSrc = imgElement.src;
+        }
+        openLightbox(index);
+      });
+    });
+
+    // Close button
+    const closeButton = document.getElementById('lightbox-close');
+    if (closeButton) {
+      closeButton.addEventListener('click', closeLightbox);
+    }
+
+    // Navigation buttons
+    const prevButton = document.getElementById('lightbox-prev');
+    if (prevButton) {
+      prevButton.addEventListener('click', showPrevious);
+    }
+
+    const nextButton = document.getElementById('lightbox-next');
+    if (nextButton) {
+      nextButton.addEventListener('click', showNext);
+    }
+
+    // Close on background click
+    const modal = document.getElementById('lightbox-modal');
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeLightbox();
+        }
+      });
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showPrevious();
+        if (e.key === 'ArrowRight') showNext();
+      }
+    });
+  });
+</script>
+
+<style>
+  #lightbox-modal {
+    animation: fadeIn 0.2s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  #lightbox-image {
+    animation: scaleIn 0.3s ease-in-out;
+  }
+
+  @keyframes scaleIn {
+    from {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>

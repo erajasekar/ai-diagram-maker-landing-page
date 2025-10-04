@@ -287,3 +287,15 @@ export interface Content extends Omit<Headline, 'classes'>, Widget {
 }
 
 export interface Contact extends Omit<Headline, 'classes'>, Form, Widget {}
+
+export interface ProductShowcaseImage {
+  src: string;
+  alt: string;
+  title?: string;
+  description?: string;
+}
+
+export interface ProductShowcase extends Omit<Headline, 'classes'>, Widget {
+  images?: Array<ProductShowcaseImage>;
+  columns?: number;
+}
