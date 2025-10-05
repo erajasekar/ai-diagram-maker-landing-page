@@ -3,11 +3,10 @@
 ---
 
 <script>
-  import { setupEventListeners, setupExamplePrompts } from '../../utils/diagram-generator/handlers.js';
+  import { setupEventListeners, setupExamplePrompts } from '../../utils/diagram-generator/handlers';
 
-  // Initialize the diagram generator interface when the page loads
-  document.addEventListener('DOMContentLoaded', () => {
-    setupEventListeners();
-    setupExamplePrompts();
-  });
+  // Initialize the diagram generator interface
+  // Astro scripts are deferred by default, so DOM is ready when this executes
+  setupEventListeners();
+  setupExamplePrompts();
 </script>
