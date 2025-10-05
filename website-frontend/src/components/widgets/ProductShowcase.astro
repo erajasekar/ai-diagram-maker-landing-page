@@ -203,16 +203,20 @@ const {
 
   // Event listeners
   document.addEventListener('DOMContentLoaded', () => {
-    // Trigger lightbox on image click
+    // Preload all rendered image sources
     const triggers = document.querySelectorAll('[data-lightbox-trigger]');
+    triggers.forEach(trigger => {
+      const index = parseInt(trigger.getAttribute('data-image-index') || '0');
+      const imgElement = trigger.querySelector('img');
+      if (imgElement && images[index]) {
+        images[index].renderedSrc = imgElement.src;
+      }
+    });
+
+    // Trigger lightbox on image click
     triggers.forEach(trigger => {
       trigger.addEventListener('click', (e) => {
         const index = parseInt(trigger.getAttribute('data-image-index') || '0');
-        // Get the actual rendered image src from the img element
-        const imgElement = trigger.querySelector('img');
-        if (imgElement && images[index]) {
-          images[index].renderedSrc = imgElement.src;
-        }
         openLightbox(index);
       });
     });
