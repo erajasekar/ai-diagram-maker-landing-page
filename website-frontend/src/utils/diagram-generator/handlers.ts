@@ -1,5 +1,5 @@
 import { generateDiagramAPI } from './api.js';
-import { showMissingInputAlert, handlePremiumFeature, redirectToApp } from './alerts.js';
+import { showMissingInputAlert, redirectToApp } from './alerts.js';
 import { showLoading, displayResults, showError, showRateLimitError } from './ui.js';
 
 /**
@@ -59,9 +59,6 @@ export function setupEventListeners(): void {
   const generateButton = document.getElementById('generate-button');
   const userInput = document.getElementById('user-input') as HTMLInputElement;
   const diagramType = document.getElementById('diagram-type') as HTMLSelectElement;
-  const editButton = document.getElementById('edit-button');
-  const saveButton = document.getElementById('save-button');
-  const downloadButton = document.getElementById('download-button');
   const loginButton = document.getElementById('login-button');
   const unlockFeaturesButton = document.getElementById('unlock-features-button');
 
@@ -82,11 +79,6 @@ export function setupEventListeners(): void {
     const selectedText = target.options[target.selectedIndex].text;
     updateGenerateButtonText(selectedText);
   });
-
-  // Premium feature handlers
-  editButton?.addEventListener('click', () => handlePremiumFeature('Editing'));
-  saveButton?.addEventListener('click', () => handlePremiumFeature('Saving'));
-  downloadButton?.addEventListener('click', () => handlePremiumFeature('Downloading'));
 
   // Login and unlock buttons
   loginButton?.addEventListener('click', redirectToApp);

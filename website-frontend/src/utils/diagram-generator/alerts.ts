@@ -37,42 +37,6 @@ export async function showMissingInputAlert(): Promise<void> {
 }
 
 /**
- * Handle premium feature notifications
- */
-export function handlePremiumFeature(featureName: string): void {
-  const notification = document.createElement('div');
-  notification.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
-  notification.innerHTML = `
-    <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 mx-4 max-w-md shadow-2xl">
-      <div class="text-center">
-        <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
-          <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-        </div>
-        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Premium Feature</h3>
-        <p class="text-gray-600 dark:text-gray-300 mb-6">${featureName} is available with a free account. Sign up to unlock this functionality!</p>
-        <div class="flex space-x-3">
-          <button onclick="this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors">
-            Cancel
-          </button>
-          <button onclick="document.getElementById('login-button').click(); this.closest('.fixed').remove()" class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors">
-            Sign Up Free
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(notification);
-
-  setTimeout(() => {
-    if (document.body.contains(notification)) {
-      notification.remove();
-    }
-  }, 5000);
-}
-
-/**
  * Redirect to the main app
  */
 export function redirectToApp(): void {
