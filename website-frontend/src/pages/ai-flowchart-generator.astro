@@ -8,9 +8,12 @@ const metadata = {
   description: 'Free AI flowchart generator that converts text to flowchart instantly. Create flowcharts, sequence diagrams, and architecture diagrams in seconds. No signup required - start creating now!',
   keywords: 'free flowchart generator, ai flowchart generator, text to flowchart, text to flowchart ai, flowchart maker, ai diagram generator, sequence diagram generator, architecture diagram tool',
   ignoreTitleTemplate: false,
-  image: {
-    src: flowchartOgImage,
-    alt: 'AI Flowchart Generator - Convert text to flowchart diagrams',
+  openGraph: {
+    images: [
+      {
+        url: flowchartOgImage.src,
+      },
+    ],
   },
 };
 ---
