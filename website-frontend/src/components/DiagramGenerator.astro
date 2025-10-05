@@ -1,0 +1,49 @@
+---
+import DiagramGeneratorScript from './diagram-generator/DiagramGeneratorScript.astro';
+import DiagramGeneratorHeader from './diagram-generator/DiagramGeneratorHeader.astro';
+import DiagramGeneratorInput from './diagram-generator/DiagramGeneratorInput.astro';
+import DiagramGeneratorLoadingState from './diagram-generator/DiagramGeneratorLoadingState.astro';
+import DiagramGeneratorOutputSection from './diagram-generator/DiagramGeneratorOutputSection.astro';
+import DiagramGeneratorPremiumFeatures from './diagram-generator/DiagramGeneratorPremiumFeatures.astro';
+import DiagramGeneratorUnlockPremium from './diagram-generator/DiagramGeneratorUnlockPremium.astro';
+---
+
+<style>
+  /* Hide scrollbars but keep functionality */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar { 
+    display: none;
+  }
+  
+  .hide-scrollbar * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar *::-webkit-scrollbar {
+    display: none;
+  }
+  
+  #text-output, #text-output * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  #text-output::-webkit-scrollbar, #text-output *::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<div class="bg-white dark:bg-gray-900 min-h-screen py-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <DiagramGeneratorHeader />
+    <DiagramGeneratorInput />
+    <DiagramGeneratorLoadingState />
+    <DiagramGeneratorOutputSection />
+    <DiagramGeneratorPremiumFeatures />
+    <DiagramGeneratorUnlockPremium />
+  </div>
+</div>
+
+<DiagramGeneratorScript />
