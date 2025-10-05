@@ -1,4 +1,5 @@
 import { parseMarkdown } from './markdown.js';
+import { generateSignUpPromptHTML } from './signup-prompt.js';
 
 /**
  * Show loading state in the UI
@@ -159,21 +160,15 @@ export function showRateLimitError(rateLimitInfo: any): void {
   const hoursUntilReset = Math.ceil((resetTime.getTime() - now.getTime()) / (1000 * 60 * 60));
 
   const rateLimitContent = `
-    <div class="flex flex-col items-center justify-center h-full text-center py-16">
-      <div class="w-16 h-16 bg-blue-500 dark:bg-blue-600 rounded-full flex items-center justify-center mb-6">
+    <div class="flex flex-col items-center justify-center h-full text-center py-16 px-4">
+      <div class="w-16 h-16 bg-gradient-to-r from-brand-600 to-brand-500 rounded-full flex items-center justify-center mb-6">
         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
         </svg>
       </div>
-      <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Daily limit reached!</h3>
-      <p class="text-gray-600 dark:text-gray-400 mb-4">You've used all ${rateLimitInfo.limit} limits</p>
-      <p class="text-sm text-gray-500 dark:text-gray-500 mb-6">Reset in ${hoursUntilReset} hours</p>
-      <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 max-w-md">
-        <p class="text-blue-800 dark:text-blue-200 text-sm font-medium mb-2">Want unlimited requests?</p>
-        <button onclick="document.getElementById('login-button').click()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm">
-          Sign Up Free
-        </button>
-      </div>
+      <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">You have used daily limit for free diagrams!</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">Reset in ${hoursUntilReset} hours</p>
+      ${generateSignUpPromptHTML({})}
     </div>
   `;
 
