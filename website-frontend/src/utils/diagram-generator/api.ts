@@ -22,7 +22,7 @@ export async function generateDiagramAPI(prompt: string, selectedType: string): 
   const requestBody = {
     userPrompt: prompt,
     diagramType: selectedType,
-    browserFingerprint:'browserFingerprint13',
+    browserFingerprint: browserFingerprint,
     useMock: true,
   };
 

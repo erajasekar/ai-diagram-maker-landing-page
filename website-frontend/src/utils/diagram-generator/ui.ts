@@ -76,35 +76,42 @@ export function displayResults(textContent: string, imageContent: string): void 
   const hasTextContent = textContent?.trim() && textContent.trim() !== 'Generated content';
 
   // Show/hide sections based on content
-  if (hasImageContent && hasTextContent) {
-    imageSection?.classList.remove('hidden');
-    textSection?.classList.remove('hidden');
-  } else if (hasImageContent) {
+  if (hasImageContent) {
+    // If there's SVG, show only the image section, hide text section
     imageSection?.classList.remove('hidden');
     textSection?.classList.add('hidden');
   } else if (hasTextContent) {
-    // Text-only response: hide image section, show text section
-    imageSection?.classList.add('hidden');
-    textSection?.classList.remove('hidden');
-  } else {
-    // No content at all: show both sections with placeholder
+    // If there's no SVG but there's text, show AI response in diagram canvas
     imageSection?.classList.remove('hidden');
-    textSection?.classList.remove('hidden');
+    textSection?.classList.add('hidden');
+  } else {
+    // No content at all: show image section with placeholder
+    imageSection?.classList.remove('hidden');
+    textSection?.classList.add('hidden');
   }
 
-  // Display SVG output
-  if (hasImageContent && imageOutput) {
-    imageOutput.innerHTML = imageContent;
-  }
-
-  // Display text output
-  if (hasTextContent && textOutput) {
-    const parsedContent = parseMarkdown(textContent);
-    textOutput.innerHTML = `
-      <div class="prose prose-sm max-w-none text-gray-800 dark:text-gray-200 leading-relaxed">
-        <p class="mb-3 text-gray-800 dark:text-gray-200">${parsedContent}</p>
-      </div>
-    `;
+  // Display SVG output or AI response in diagram canvas
+  if (imageOutput) {
+    if (hasImageContent) {
+      // Show SVG
+      imageOutput.innerHTML = imageContent;
+    } else if (hasTextContent) {
+      // Show AI response in diagram canvas when there's no SVG
+      const parsedContent = parseMarkdown(textContent);
+      imageOutput.innerHTML = `
+        <div class="prose prose-sm max-w-none text-gray-800 dark:text-gray-200 leading-relaxed p-4">
+          <div class="flex items-center space-x-2 mb-4">
+            <div class="flex items-center justify-center w-6 h-6 bg-brand-600 rounded">
+              <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+              </svg>
+            </div>
+            <h4 class="text-base font-semibold text-gray-900 dark:text-white">AI Response</h4>
+          </div>
+          <p class="text-gray-800 dark:text-gray-200">${parsedContent}</p>
+        </div>
+      `;
+    }
   }
 }
 
