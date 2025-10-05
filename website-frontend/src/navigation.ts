@@ -15,8 +15,13 @@ export const headerData = {
       href: getPermalink('/contact'),
     },
     {
-      text: 'Free Demo',
-      href: getPermalink('/chat-interface'),
+      text: 'Free Tool',
+      links: [
+        {
+          text: 'Free AI Flowchart Generator',
+          href: getPermalink('/chat-interface'),
+        }
+      ]
     }
   ],
   actions: [{ text: 'Get Started', href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new`, target: '_blank' }],
