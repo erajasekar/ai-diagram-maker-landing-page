@@ -10,7 +10,8 @@ import partytown from '@astrojs/partytown';
 import icon from 'astro-icon';
 import compress from '@playform/compress';
 import type { AstroIntegration } from 'astro';
-import astroD2 from 'astro-d2'
+import astroD2 from 'astro-d2';
+import vercel from '@astrojs/vercel';
 
 import astrowind from './vendor/integration';
 
@@ -25,6 +26,11 @@ const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroInteg
 export default defineConfig({
   site: 'https://aidiagrammaker.com',
   output: 'static',
+  adapter: vercel({
+    webAnalytics: {
+      enabled: true
+    }
+  }),
 
   integrations: [
     astroD2({
