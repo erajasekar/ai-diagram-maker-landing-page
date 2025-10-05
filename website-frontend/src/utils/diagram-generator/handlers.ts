@@ -38,27 +38,11 @@ async function generateDiagram(): Promise<void> {
 }
 
 /**
- * Update generate button text based on diagram type
- */
-function updateGenerateButtonText(selectedText: string): void {
-  const generateButton = document.getElementById('generate-button');
-  if (generateButton) {
-    generateButton.innerHTML = `
-      <span>Generate ${selectedText}</span>
-      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-      </svg>
-    `;
-  }
-}
-
-/**
  * Setup all event listeners
  */
 export function setupEventListeners(): void {
   const generateButton = document.getElementById('generate-button');
   const userInput = document.getElementById('user-input') as HTMLInputElement;
-  const diagramType = document.getElementById('diagram-type') as HTMLSelectElement;
   const loginButton = document.getElementById('login-button');
   const unlockFeaturesButton = document.getElementById('unlock-features-button');
 
@@ -71,13 +55,6 @@ export function setupEventListeners(): void {
       e.preventDefault();
       generateDiagram();
     }
-  });
-
-  // Update diagram type in button text
-  diagramType?.addEventListener('change', (e) => {
-    const target = e.target as HTMLSelectElement;
-    const selectedText = target.options[target.selectedIndex].text;
-    updateGenerateButtonText(selectedText);
   });
 
   // Login and unlock buttons
