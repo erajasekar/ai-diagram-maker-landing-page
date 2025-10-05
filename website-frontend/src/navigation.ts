@@ -15,11 +15,11 @@ export const headerData = {
       href: getPermalink('/contact'),
     },
     {
-      text: 'Free Tool',
+      text: 'Free Tools',
       links: [
         {
-          text: 'Free AI Flowchart Generator',
-          href: getPermalink('/chat-interface'),
+          text: 'AI Flowchart Generator',
+          href: getPermalink('/ai-flowchart-generator'),
         }
       ]
     }

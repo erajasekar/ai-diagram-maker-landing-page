@@ -92,7 +92,8 @@ src/utils/diagram-generator/
 
 ### 5. Updated References
 
-- `src/pages/chat-interface.astro`: Updated to import `DiagramGenerator` instead of `ChatInterface`
+- `src/pages/ai-flowchart-generator.astro` (renamed from `chat-interface.astro`): Updated to import `DiagramGenerator` instead of `ChatInterface`
+- `src/navigation.ts`: Updated route from `/chat-interface` to `/ai-flowchart-generator`
 - All internal imports updated to use new paths
 
 ### 6. Removed Files
