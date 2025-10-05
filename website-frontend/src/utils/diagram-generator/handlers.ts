@@ -100,10 +100,8 @@ export function setupExamplePrompts(): void {
   const userInput = document.getElementById('user-input') as HTMLInputElement;
 
   const examplePrompts = [
-    'Create a simple login flow',
-    'Show the process of baking cookies',
-    'Explain how internet works',
-    'Draw a user registration process',
+    'User calls login api, api validates with database.',
+    'Explain binary search algorithm'
   ];
 
   userInput?.addEventListener('focus', () => {
