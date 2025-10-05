@@ -26,10 +26,9 @@ export async function generateDiagramAPI(prompt: string, selectedType: string): 
     useMock: true,
   };
 
-  const response = await fetch('https://app.aidiagrammaker.com/api/v1/diagrams/generate', {
+  const response = await fetch('/api/generate-diagram', {
     method: 'POST',
     headers: {
-      Authorization: 'Bearer adm_wtUUxAO7bhg0fJbrEu4UrR-QaxzMaukdBT9CDhcWVjQ',
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(requestBody),
