@@ -22,7 +22,7 @@ export async function generateDiagramAPI(prompt: string, selectedType: string): 
   const requestBody = {
     userPrompt: prompt,
     diagramType: selectedType,
-    browserFingerprint:'browserFingerprint10',
+    browserFingerprint:'browserFingerprint13',
     useMock: true,
   };
 
@@ -44,7 +44,8 @@ export async function generateDiagramAPI(prompt: string, selectedType: string): 
     throw new Error(data.error || `HTTP error! status: ${response.status}`);
   }
 
-  if (data.success && data.svg) {
+  // Return data if success is true, even without SVG (text-only responses are valid)
+  if (data.success) {
     return data;
   }
 

@@ -83,9 +83,11 @@ export function displayResults(textContent: string, imageContent: string): void 
     imageSection?.classList.remove('hidden');
     textSection?.classList.add('hidden');
   } else if (hasTextContent) {
+    // Text-only response: hide image section, show text section
     imageSection?.classList.add('hidden');
     textSection?.classList.remove('hidden');
   } else {
+    // No content at all: show both sections with placeholder
     imageSection?.classList.remove('hidden');
     textSection?.classList.remove('hidden');
   }
@@ -100,7 +102,7 @@ export function displayResults(textContent: string, imageContent: string): void 
     const parsedContent = parseMarkdown(textContent);
     textOutput.innerHTML = `
       <div class="prose prose-sm max-w-none text-gray-800 dark:text-gray-200 leading-relaxed">
-        ${parsedContent}
+        <p class="mb-3 text-gray-800 dark:text-gray-200">${parsedContent}</p>
       </div>
     `;
   }
