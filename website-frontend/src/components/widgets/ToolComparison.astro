@@ -1,6 +1,7 @@
 ---
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Headline from '~/components/ui/Headline.astro';
+import { Icon } from 'astro-icon/components';
 
 interface Props {
   id?: string;
@@ -23,32 +24,32 @@ const {
 // Comparison data for Quick Comparison view
 const traditionalSteps = [
   {
-    icon: '📄',
+    icon: 'tabler:file',
     title: 'Start with blank canvas',
     description: "Can't convert existing notes, docs, or whiteboard sketches"
   },
   {
-    icon: '🎨',
+    icon: 'tabler:palette',
     title: 'Learn complex interface',
     description: 'Navigate menus, toolbars, and confusing features'
   },
   {
-    icon: '💡',
+    icon: 'tabler:square',
     title: 'Choose right shapes, arrows, labels',
     description: 'Mental overhead deciding which elements to use'
   },
   {
-    icon: '🖱️',
+    icon: 'tabler:hand-grab',
     title: 'Drag, drop, align, repeat',
     description: 'Manually place every shape and connector'
   },
   {
-    icon: '⏰',
+    icon: 'tabler:clock',
     title: 'Waste hours tweaking and perfecting',
     description: 'Endless adjustments to colors, fonts, spacing, alignment'
   },
   {
-    icon: '🔄',
+    icon: 'tabler:refresh',
     title: 'Redo when changes needed',
     description: 'Move everything around when architecture changes'
   }
@@ -56,22 +57,22 @@ const traditionalSteps = [
 
 const aiSteps = [
   {
-    icon: '💬',
+    icon: 'tabler:message-circle',
     title: 'YOU TYPE:',
     description: '"Create a microservices architecture diagram with an API Gateway, authentication service, user service, and PostgreSQL database"'
   },
   {
-    icon: '⬇️',
+    icon: 'tabler:arrow-down',
     title: 'AI GENERATES:',
     description: ''
   },
   {
-    icon: '📊',
+    icon: 'tabler:chart-dots-3',
     title: 'Professional diagram with perfect layout, styling, and clean D2 code',
     description: ''
   },
   {
-    icon: '💬',
+    icon: 'tabler:edit',
     title: 'Need changes? Just ask',
     description: '"Add a Redis cache between API Gateway and services"'
   }
@@ -102,92 +103,110 @@ const aiSteps = [
     <div class="flex justify-center gap-4 mb-12">
       <button
         id="quickComparisonBtn"
-        class="px-6 py-3 rounded-lg font-medium transition-all duration-200 bg-white dark:bg-slate-800 text-navy-900 dark:text-white border-2 border-navy-900 dark:border-brand-500 shadow-md hover:shadow-lg"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all duration-200 bg-gradient-to-r from-navy-900 to-navy-800 text-white border-transparent shadow-md hover:shadow-lg hover:from-navy-800 hover:to-brand-600 transform hover:-translate-y-0.5"
         data-active="true"
       >
-        📊 Quick Comparison
+        <Icon name="tabler:layout-grid" class="w-5 h-5" />
+        Quick Comparison
       </button>
       <button
         id="videoWalkthroughBtn"
-        class="px-6 py-3 rounded-lg font-medium transition-all duration-200 bg-transparent text-navy-900 dark:text-slate-300 border-2 border-slate-300 dark:border-slate-600 hover:border-navy-700 dark:hover:border-brand-400"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all duration-200 bg-transparent text-navy-900 dark:text-slate-300 border-2 border-slate-300 dark:border-slate-600 hover:border-navy-700 dark:hover:border-brand-400 hover:bg-slate-50 dark:hover:bg-slate-800"
         data-active="false"
       >
-        🎥 Video Walkthrough
+        <Icon name="tabler:video" class="w-5 h-5" />
+        Video Walkthrough
       </button>
     </div>
 
     <!-- Quick Comparison Content -->
     <div id="quickComparisonContent" class="transition-opacity duration-300">
-      <div class="max-w-6xl mx-auto bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden">
-        <div class="grid md:grid-cols-2 divide-x divide-slate-200 dark:divide-slate-700">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-8">
           <!-- Traditional Tools Column -->
-          <div class="p-8 bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-900/10 dark:to-orange-900/10">
-            <div class="mb-6">
-              <span class="inline-block px-4 py-1.5 bg-red-500 text-white text-sm font-semibold rounded-full">
-                ❌ THE OLD WAY
-              </span>
-              <h3 class="text-2xl font-bold mt-4 mb-2 text-navy-900 dark:text-white">Traditional Tools</h3>
+          <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 border border-slate-200 dark:border-slate-700 intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+            <div class="mb-8">
+              <div class="inline-flex items-center gap-2 px-4 py-2 bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300 text-sm font-semibold rounded-full mb-4">
+                <Icon name="tabler:x" class="w-4 h-4" />
+                THE OLD WAY
+              </div>
+              <h3 class="text-2xl md:text-3xl font-bold text-navy-900 dark:text-white mb-2">Traditional Tools</h3>
               <p class="text-muted dark:text-slate-400">Complex, time-consuming, frustrating</p>
             </div>
             
-            <div class="space-y-4">
+            <div class="space-y-3">
               {traditionalSteps.map((step) => (
-                <div class="bg-white/60 dark:bg-slate-800/60 rounded-lg p-4 backdrop-blur-sm">
-                  <div class="flex items-start gap-3">
-                    <span class="text-2xl flex-shrink-0">{step.icon}</span>
-                    <div>
-                      <h4 class="font-semibold text-navy-900 dark:text-white mb-1">{step.title}</h4>
-                      <p class="text-sm text-muted dark:text-slate-400">{step.description}</p>
+                <div class="flex items-start gap-4 p-4 rounded-lg bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
+                  <div class="flex-shrink-0">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-red-100 to-orange-100 dark:from-red-900/30 dark:to-orange-900/30">
+                      <Icon name={step.icon} class="w-5 h-5 text-red-600 dark:text-red-400" />
                     </div>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <h4 class="text-base font-semibold text-navy-900 dark:text-white mb-1">{step.title}</h4>
+                    <p class="text-sm text-muted dark:text-slate-400">{step.description}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div class="mt-8 p-6 bg-white dark:bg-slate-800 rounded-lg text-center">
-              <div class="text-4xl font-bold text-red-600 dark:text-red-400">45+ min</div>
-              <div class="text-sm text-muted dark:text-slate-400 mt-2">AVERAGE TIME PER DIAGRAM</div>
+            <div class="mt-8 p-6 bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-900/20 dark:to-orange-900/20 rounded-xl text-center border border-red-200 dark:border-red-900/50">
+              <div class="text-4xl md:text-5xl font-bold text-red-600 dark:text-red-400">45+ min</div>
+              <div class="text-sm font-medium text-muted dark:text-slate-400 mt-2 uppercase tracking-wide">Average Time Per Diagram</div>
             </div>
           </div>
 
           <!-- AI Diagram Maker Column -->
-          <div class="p-8 bg-gradient-to-br from-green-50 to-brand-50 dark:from-green-900/10 dark:to-brand-900/10">
-            <div class="mb-6">
-              <span class="inline-block px-4 py-1.5 bg-green-500 text-white text-sm font-semibold rounded-full">
-                ✨ THE NEW WAY
-              </span>
-              <h3 class="text-2xl font-bold mt-4 mb-2 text-navy-900 dark:text-white">AI Diagram Maker</h3>
+          <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 border border-brand-200 dark:border-brand-900/50 intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+            <div class="mb-8">
+              <div class="inline-flex items-center gap-2 px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 text-sm font-semibold rounded-full mb-4">
+                <Icon name="tabler:sparkles" class="w-4 h-4" />
+                THE NEW WAY
+              </div>
+              <h3 class="text-2xl md:text-3xl font-bold text-navy-900 dark:text-white mb-2">AI Diagram Maker</h3>
               <p class="text-muted dark:text-slate-400">Simple, instant, conversational</p>
             </div>
             
-            <div class="space-y-4">
+            <div class="space-y-3">
               {aiSteps.map((step, index) => (
-                <div class="bg-white/60 dark:bg-slate-800/60 rounded-lg p-4 backdrop-blur-sm">
+                <div>
                   {index === 1 ? (
-                    <div class="flex items-center justify-center">
-                      <span class="text-4xl">{step.icon}</span>
+                    <div class="flex items-center justify-center py-4">
+                      <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-navy-600">
+                        <Icon name={step.icon} class="w-6 h-6 text-white" />
+                      </div>
                     </div>
                   ) : index === 2 ? (
-                    <div class="flex items-start gap-3">
-                      <span class="text-2xl flex-shrink-0">{step.icon}</span>
-                      <div class="flex-1">
-                        <h4 class="font-semibold text-navy-900 dark:text-white mb-3">{step.title}</h4>
-                        <!-- Placeholder for diagram image -->
-                        <div class="bg-gradient-to-br from-navy-100 to-brand-100 dark:from-navy-900 dark:to-brand-900 rounded-lg p-8 flex items-center justify-center min-h-[120px]">
-                          <div class="text-center">
-                            <div class="text-4xl mb-2">📊</div>
-                            <p class="text-sm text-muted dark:text-slate-400">AI-generated diagram preview</p>
+                    <div class="p-4 rounded-lg bg-gradient-to-br from-brand-50 to-navy-50 dark:from-brand-900/20 dark:to-navy-900/20 border border-brand-200 dark:border-brand-900/50">
+                      <div class="flex items-start gap-4 mb-3">
+                        <div class="flex-shrink-0">
+                          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-navy-600">
+                            <Icon name={step.icon} class="w-5 h-5 text-white" />
                           </div>
+                        </div>
+                        <div class="flex-1">
+                          <h4 class="text-base font-semibold text-navy-900 dark:text-white">{step.title}</h4>
+                        </div>
+                      </div>
+                      <!-- Placeholder for diagram image -->
+                      <div class="bg-white dark:bg-slate-800 rounded-lg p-8 flex items-center justify-center min-h-[120px] border border-brand-200 dark:border-brand-900/50">
+                        <div class="text-center">
+                          <Icon name="tabler:chart-dots-3" class="w-16 h-16 mx-auto mb-2 text-brand-500 dark:text-brand-400" />
+                          <p class="text-sm text-muted dark:text-slate-400 font-medium">AI-generated diagram preview</p>
                         </div>
                       </div>
                     </div>
                   ) : (
-                    <div class="flex items-start gap-3">
-                      <span class="text-2xl flex-shrink-0">{step.icon}</span>
-                      <div>
-                        <h4 class="font-semibold text-navy-900 dark:text-white mb-1">{step.title}</h4>
+                    <div class="flex items-start gap-4 p-4 rounded-lg bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
+                      <div class="flex-shrink-0">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-navy-600">
+                          <Icon name={step.icon} class="w-5 h-5 text-white" />
+                        </div>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <h4 class="text-base font-semibold text-navy-900 dark:text-white mb-1">{step.title}</h4>
                         {step.description && (
-                          <p class="text-sm text-brand-700 dark:text-brand-300 italic bg-brand-100/50 dark:bg-brand-900/30 p-2 rounded">
+                          <p class="text-sm text-brand-700 dark:text-brand-300 italic bg-brand-100/50 dark:bg-brand-900/30 p-3 rounded-lg border border-brand-200 dark:border-brand-900/50">
                             {step.description}
                           </p>
                         )}
@@ -198,9 +217,9 @@ const aiSteps = [
               ))}
             </div>
 
-            <div class="mt-8 p-6 bg-white dark:bg-slate-800 rounded-lg text-center">
-              <div class="text-4xl font-bold text-green-600 dark:text-green-400">30 sec</div>
-              <div class="text-sm text-muted dark:text-slate-400 mt-2">AVERAGE TIME PER DIAGRAM</div>
+            <div class="mt-8 p-6 bg-gradient-to-br from-green-50 to-brand-50 dark:from-green-900/20 dark:to-brand-900/20 rounded-xl text-center border border-green-200 dark:border-green-900/50">
+              <div class="text-4xl md:text-5xl font-bold text-green-600 dark:text-green-400">30 sec</div>
+              <div class="text-sm font-medium text-muted dark:text-slate-400 mt-2 uppercase tracking-wide">Average Time Per Diagram</div>
             </div>
           </div>
         </div>
@@ -209,55 +228,57 @@ const aiSteps = [
 
     <!-- Video Walkthrough Content -->
     <div id="videoWalkthroughContent" class="hidden transition-opacity duration-300">
-      <div class="max-w-6xl mx-auto bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden">
-        <div class="grid md:grid-cols-2 gap-8 p-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-8">
           <!-- Traditional Way Video -->
-          <div>
-            <div class="mb-4">
-              <span class="inline-block px-4 py-1.5 bg-red-500 text-white text-sm font-semibold rounded-full mb-3">
-                ❌ Traditional Way
-              </span>
-              <h3 class="text-2xl font-bold text-navy-900 dark:text-white">45 Minutes of Frustration</h3>
-              <p class="text-muted dark:text-slate-400 mt-2">Watch the painful process</p>
+          <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 border border-slate-200 dark:border-slate-700 intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+            <div class="mb-6">
+              <div class="inline-flex items-center gap-2 px-4 py-2 bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300 text-sm font-semibold rounded-full mb-4">
+                <Icon name="tabler:x" class="w-4 h-4" />
+                Traditional Way
+              </div>
+              <h3 class="text-2xl md:text-3xl font-bold text-navy-900 dark:text-white mb-2">45 Minutes of Frustration</h3>
+              <p class="text-muted dark:text-slate-400">Watch the painful process</p>
             </div>
             
             <!-- Placeholder for Traditional Tool Video -->
-            <div class="relative bg-gradient-to-br from-red-100 to-orange-100 dark:from-red-900/20 dark:to-orange-900/20 rounded-lg overflow-hidden aspect-video flex items-center justify-center">
+            <div class="relative bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-800 rounded-xl overflow-hidden aspect-video flex items-center justify-center border border-slate-300 dark:border-slate-700">
               <div class="text-center p-8">
-                <div class="text-6xl mb-4">🎬</div>
-                <p class="text-lg font-medium text-navy-900 dark:text-white mb-2">Your Traditional Tool Video</p>
-                <p class="text-sm text-muted dark:text-slate-400">Record screen using tool of choice or Loom/Camtasia</p>
+                <Icon name="tabler:video" class="w-20 h-20 mx-auto mb-4 text-slate-400 dark:text-slate-600" />
+                <p class="text-lg font-semibold text-navy-900 dark:text-white mb-2">Traditional Tool Video</p>
+                <p class="text-sm text-muted dark:text-slate-400">Record screen using tool of choice or Loom</p>
               </div>
             </div>
             
-            <div class="mt-6 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg text-center">
-              <div class="text-3xl font-bold text-red-600 dark:text-red-400">45+ min</div>
-              <div class="text-sm text-muted dark:text-slate-400 mt-1">Typical workflow time</div>
+            <div class="mt-6 p-6 bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-900/20 dark:to-orange-900/20 rounded-xl text-center border border-red-200 dark:border-red-900/50">
+              <div class="text-3xl md:text-4xl font-bold text-red-600 dark:text-red-400">45+ min</div>
+              <div class="text-sm font-medium text-muted dark:text-slate-400 mt-1 uppercase tracking-wide">Typical workflow time</div>
             </div>
           </div>
 
           <!-- AI Diagram Maker Video -->
-          <div>
-            <div class="mb-4">
-              <span class="inline-block px-4 py-1.5 bg-green-500 text-white text-sm font-semibold rounded-full mb-3">
-                ✨ AI Diagram Maker
-              </span>
-              <h3 class="text-2xl font-bold text-navy-900 dark:text-white">30 Seconds to Done</h3>
-              <p class="text-muted dark:text-slate-400 mt-2">Watch the magic happen</p>
+          <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 border border-brand-200 dark:border-brand-900/50 intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+            <div class="mb-6">
+              <div class="inline-flex items-center gap-2 px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 text-sm font-semibold rounded-full mb-4">
+                <Icon name="tabler:sparkles" class="w-4 h-4" />
+                AI Diagram Maker
+              </div>
+              <h3 class="text-2xl md:text-3xl font-bold text-navy-900 dark:text-white mb-2">30 Seconds to Done</h3>
+              <p class="text-muted dark:text-slate-400">Watch the magic happen</p>
             </div>
             
             <!-- Placeholder for AI Diagram Maker Video -->
-            <div class="relative bg-gradient-to-br from-green-100 to-brand-100 dark:from-green-900/20 dark:to-brand-900/20 rounded-lg overflow-hidden aspect-video flex items-center justify-center">
+            <div class="relative bg-gradient-to-br from-brand-100 to-navy-100 dark:from-brand-900/20 dark:to-navy-900/20 rounded-xl overflow-hidden aspect-video flex items-center justify-center border border-brand-300 dark:border-brand-900/50">
               <div class="text-center p-8">
-                <div class="text-6xl mb-4">🎬</div>
-                <p class="text-lg font-medium text-navy-900 dark:text-white mb-2">Your AI Diagram Maker Video</p>
+                <Icon name="tabler:video" class="w-20 h-20 mx-auto mb-4 text-brand-500 dark:text-brand-400" />
+                <p class="text-lg font-semibold text-navy-900 dark:text-white mb-2">AI Diagram Maker Video</p>
                 <p class="text-sm text-muted dark:text-slate-400">Record your product in action</p>
               </div>
             </div>
             
-            <div class="mt-6 p-4 bg-green-50 dark:bg-green-900/20 rounded-lg text-center">
-              <div class="text-3xl font-bold text-green-600 dark:text-green-400">30 sec</div>
-              <div class="text-sm text-muted dark:text-slate-400 mt-1">Average workflow time</div>
+            <div class="mt-6 p-6 bg-gradient-to-br from-green-50 to-brand-50 dark:from-green-900/20 dark:to-brand-900/20 rounded-xl text-center border border-green-200 dark:border-green-900/50">
+              <div class="text-3xl md:text-4xl font-bold text-green-600 dark:text-green-400">30 sec</div>
+              <div class="text-sm font-medium text-muted dark:text-slate-400 mt-1 uppercase tracking-wide">Average workflow time</div>
             </div>
           </div>
         </div>
@@ -276,14 +297,14 @@ const aiSteps = [
     if (!quickBtn || !videoBtn || !quickContent || !videoContent) return;
 
     function setActiveButton(activeBtn: HTMLButtonElement, inactiveBtn: HTMLButtonElement) {
-      // Active button styles
-      activeBtn.classList.add('bg-white', 'dark:bg-slate-800', 'border-navy-900', 'dark:border-brand-500', 'shadow-md');
-      activeBtn.classList.remove('bg-transparent', 'border-slate-300', 'dark:border-slate-600');
+      // Active button styles - gradient primary button
+      activeBtn.classList.add('bg-gradient-to-r', 'from-navy-900', 'to-navy-800', 'text-white', 'shadow-md', 'hover:shadow-lg', 'hover:from-navy-800', 'hover:to-brand-600', 'transform', 'hover:-translate-y-0.5');
+      activeBtn.classList.remove('bg-transparent', 'text-navy-900', 'dark:text-slate-300', 'border-2', 'border-slate-300', 'dark:border-slate-600', 'hover:border-navy-700', 'dark:hover:border-brand-400', 'hover:bg-slate-50', 'dark:hover:bg-slate-800');
       activeBtn.setAttribute('data-active', 'true');
 
-      // Inactive button styles
-      inactiveBtn.classList.remove('bg-white', 'dark:bg-slate-800', 'border-navy-900', 'dark:border-brand-500', 'shadow-md');
-      inactiveBtn.classList.add('bg-transparent', 'border-slate-300', 'dark:border-slate-600');
+      // Inactive button styles - secondary button
+      inactiveBtn.classList.remove('bg-gradient-to-r', 'from-navy-900', 'to-navy-800', 'text-white', 'shadow-md', 'hover:shadow-lg', 'hover:from-navy-800', 'hover:to-brand-600', 'transform', 'hover:-translate-y-0.5');
+      inactiveBtn.classList.add('bg-transparent', 'text-navy-900', 'dark:text-slate-300', 'border-2', 'border-slate-300', 'dark:border-slate-600', 'hover:border-navy-700', 'dark:hover:border-brand-400', 'hover:bg-slate-50', 'dark:hover:bg-slate-800');
       inactiveBtn.setAttribute('data-active', 'false');
     }
 
