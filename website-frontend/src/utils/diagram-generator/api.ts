@@ -22,8 +22,7 @@ export async function generateDiagramAPI(prompt: string, selectedType: string): 
   const requestBody = {
     userPrompt: prompt,
     diagramType: selectedType,
-    browserFingerprint: browserFingerprint,
-    useMock: true,
+    browserFingerprint: browserFingerprint
   };
 
   const response = await fetch('/api/generate-diagram', {
