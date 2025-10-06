@@ -78,6 +78,7 @@ export const footerData = {
     { text: 'Terms', href: getPermalink('/terms') },
     { text: 'Privacy Policy', href: getPermalink('/privacy') },
     { text: 'Blog', href: getBlogPermalink() },
+    { text: 'Affiliate - Earn 30%', href: 'https://aidiagrammaker.lemonsqueezy.com/affiliates', target: '_blank' },
   ],
   socialLinks: [
     { ariaLabel: 'X', icon: 'tabler:brand-x', href: '#' },
