@@ -11,6 +11,7 @@ import Demo from '~/components/widgets/Demo.astro';
 import ProductShowcase from '~/components/widgets/ProductShowcase.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import ToolComparison from '~/components/widgets/ToolComparison.astro';
 
 const metadata = {
   title: 'Generate Software Architecture & Flow Diagrams with AI | AI Diagram Maker',
@@ -64,32 +65,21 @@ const metadata = {
   </Hero>
 
   
-  <!-- Problem Section - Content Widget **************** -->
+  <!-- Tool Comparison Section **************** -->
 
-  <Content
-    title="The Problem with Traditional Diagram Tools"
-    items={[
-      {
-        title: 'Time Consuming',
-        description: 'Hours spent on drag-and-drop interfaces, alignment, and styling instead of focusing on architecture',
-        icon: 'tabler:clock',
-      },
-      {
-        title: 'Complex Learning Curve',
-        description: 'Steep learning curves for tools like Visio, Lucidchart, or draw.io that require design expertise',
-        icon: 'tabler:palette',
-      },
-      {
-        title: 'Can\'t Convert Existing Content',
-        description: 'Unable to directly convert existing meeting notes, documentation, or source code into visual diagrams',
-        icon: 'tabler:refresh',
-      },
-    ]}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-red-50 via-orange-50 to-navy-50 dark:bg-gradient-to-br dark:from-red-900/10 dark:via-orange-900/5 dark:to-navy-900/10"></div>
+  <ToolComparison>
+    <Fragment slot="title">
+      Stop Fighting With Diagram Tools
     </Fragment>
-  </Content>
+
+    <Fragment slot="subtitle">
+      See how AI Diagram Maker transforms your workflow
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-brand-50/30 to-navy-50 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-brand-900/5 dark:to-navy-900/10"></div>
+    </Fragment>
+  </ToolComparison>
 
   <!-- Solution Section - Content Widget **************** -->
 
