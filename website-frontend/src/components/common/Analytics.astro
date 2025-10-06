@@ -2,6 +2,8 @@
 import { GoogleAnalytics } from '@astrolib/analytics';
 import { GoogleTagmanager } from '@digi4care/astro-google-tagmanager';
 import { ANALYTICS } from 'astrowind:config';
+
+const isProd = import.meta.env.PROD && Astro.url.hostname === 'aidiagrammaker.com';
 ---
 
 {
@@ -14,7 +16,7 @@ import { ANALYTICS } from 'astrowind:config';
 }
 
 {
-  ANALYTICS?.vendors?.googleTagManager?.id ? (
+  ANALYTICS?.vendors?.googleTagManager?.id && isProd ? (
     <GoogleTagmanager
       id={String(ANALYTICS.vendors.googleTagManager.id)}
     />
