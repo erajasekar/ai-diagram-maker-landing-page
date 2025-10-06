@@ -1,6 +1,118 @@
 import { parseMarkdown } from './markdown.js';
 import { generateSignUpPromptHTML } from './signup-prompt.js';
 
+// Zoom state
+let currentZoom = 100;
+const MIN_ZOOM = 25;
+const MAX_ZOOM = 200;
+const ZOOM_STEP = 25;
+
+/**
+ * Initialize zoom controls for the diagram canvas
+ */
+function initializeZoomControls(): void {
+  const zoomInBtn = document.getElementById('zoom-in-btn') as HTMLButtonElement;
+  const zoomOutBtn = document.getElementById('zoom-out-btn') as HTMLButtonElement;
+  const zoomResetBtn = document.getElementById('zoom-reset-btn') as HTMLButtonElement;
+  const zoomControls = document.getElementById('zoom-controls');
+  const imageOutput = document.getElementById('image-output');
+
+  if (!zoomInBtn || !zoomOutBtn || !zoomResetBtn || !zoomControls || !imageOutput) {
+    return;
+  }
+
+  // Show zoom controls
+  zoomControls.classList.remove('hidden');
+
+  // Reset zoom state
+  currentZoom = 100;
+  updateZoomDisplay();
+  applyZoom();
+
+  // Remove existing event listeners by cloning and replacing buttons
+  const newZoomInBtn = zoomInBtn.cloneNode(true) as HTMLButtonElement;
+  const newZoomOutBtn = zoomOutBtn.cloneNode(true) as HTMLButtonElement;
+  const newZoomResetBtn = zoomResetBtn.cloneNode(true) as HTMLButtonElement;
+  
+  zoomInBtn.parentNode?.replaceChild(newZoomInBtn, zoomInBtn);
+  zoomOutBtn.parentNode?.replaceChild(newZoomOutBtn, zoomOutBtn);
+  zoomResetBtn.parentNode?.replaceChild(newZoomResetBtn, zoomResetBtn);
+
+  // Zoom in
+  newZoomInBtn.addEventListener('click', () => {
+    if (currentZoom < MAX_ZOOM) {
+      currentZoom = Math.min(currentZoom + ZOOM_STEP, MAX_ZOOM);
+      applyZoom();
+      updateZoomDisplay();
+    }
+  });
+
+  // Zoom out
+  newZoomOutBtn.addEventListener('click', () => {
+    if (currentZoom > MIN_ZOOM) {
+      currentZoom = Math.max(currentZoom - ZOOM_STEP, MIN_ZOOM);
+      applyZoom();
+      updateZoomDisplay();
+    }
+  });
+
+  // Reset zoom
+  newZoomResetBtn.addEventListener('click', () => {
+    currentZoom = 100;
+    applyZoom();
+    updateZoomDisplay();
+  });
+
+  // Update button states
+  updateZoomDisplay();
+}
+
+/**
+ * Apply zoom transformation to the diagram
+ */
+function applyZoom(): void {
+  const imageOutput = document.getElementById('image-output');
+  if (!imageOutput) return;
+
+  const svgElement = imageOutput.querySelector('svg');
+  if (svgElement) {
+    svgElement.style.transform = `scale(${currentZoom / 100})`;
+    svgElement.style.transformOrigin = 'center center';
+    svgElement.style.transition = 'transform 0.2s ease-in-out';
+  }
+}
+
+/**
+ * Update zoom level display and button states
+ */
+function updateZoomDisplay(): void {
+  const zoomLevel = document.getElementById('zoom-level');
+  const zoomInBtn = document.getElementById('zoom-in-btn') as HTMLButtonElement;
+  const zoomOutBtn = document.getElementById('zoom-out-btn') as HTMLButtonElement;
+
+  if (zoomLevel) {
+    zoomLevel.textContent = `${currentZoom}%`;
+  }
+
+  if (zoomInBtn) {
+    zoomInBtn.disabled = currentZoom >= MAX_ZOOM;
+  }
+
+  if (zoomOutBtn) {
+    zoomOutBtn.disabled = currentZoom <= MIN_ZOOM;
+  }
+}
+
+/**
+ * Hide zoom controls
+ */
+function hideZoomControls(): void {
+  const zoomControls = document.getElementById('zoom-controls');
+  if (zoomControls) {
+    zoomControls.classList.add('hidden');
+  }
+}
+
 /**
  * Show loading state in the UI
  */
@@ -95,6 +207,8 @@ export function displayResults(textContent: string, imageContent: string): void 
     if (hasImageContent) {
       // Show SVG
       imageOutput.innerHTML = imageContent;
+      // Initialize zoom controls for SVG diagrams
+      setTimeout(() => initializeZoomControls(), 100);
     } else if (hasTextContent) {
       // Show AI response in diagram canvas when there's no SVG
       const parsedContent = parseMarkdown(textContent);
@@ -111,6 +225,11 @@ export function displayResults(textContent: string, imageContent: string): void 
           <p class="text-gray-800 dark:text-gray-200">${parsedContent}</p>
         </div>
       `;
+      // Hide zoom controls for text-only content
+      hideZoomControls();
+    } else {
+      // Hide zoom controls when there's no content
+      hideZoomControls();
     }
   }
 }
@@ -146,6 +265,9 @@ export function showError(message: string): void {
   if (imageOutput) {
     imageOutput.innerHTML = errorContent;
   }
+
+  // Hide zoom controls on error
+  hideZoomControls();
 }
 
 /**
@@ -184,4 +306,7 @@ export function showRateLimitError(rateLimitInfo: any): void {
   if (imageOutput) {
     imageOutput.innerHTML = rateLimitContent;
   }
+
+  // Hide zoom controls on rate limit error
+  hideZoomControls();
 }
