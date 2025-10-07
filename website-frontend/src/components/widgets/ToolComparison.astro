@@ -101,8 +101,9 @@ const aiSteps = [
       />
     </div>
 
+    <!-- TODO: Add toggle buttons later -->
     <!-- Toggle Buttons -->
-    <div class="flex justify-center gap-4 mb-12">
+    <!-- <div class="flex justify-center gap-4 mb-12">
       <button
         id="quickComparisonBtn"
         class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all duration-200 bg-gradient-to-r from-navy-900 to-navy-800 text-white border-transparent shadow-md hover:shadow-lg hover:from-navy-800 hover:to-brand-600 transform hover:-translate-y-0.5"
@@ -119,7 +120,7 @@ const aiSteps = [
         <Icon name="tabler:video" class="w-5 h-5" />
         Video Walkthrough
       </button>
-    </div>
+    </div> -->
 
     <!-- Quick Comparison Content -->
     <div id="quickComparisonContent" class="transition-opacity duration-300">
@@ -153,7 +154,7 @@ const aiSteps = [
             </div>
 
             <div class="mt-8 p-6 bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-900/20 dark:to-orange-900/20 rounded-xl text-center border border-red-200 dark:border-red-900/50">
-              <div class="text-4xl md:text-5xl font-bold text-red-600 dark:text-red-400">45+ min</div>
+              <div class="text-4xl md:text-5xl font-bold text-red-600 dark:text-red-400">30+ min</div>
               <div class="text-sm font-medium text-muted dark:text-slate-400 mt-2 uppercase tracking-wide">Average Time Per Diagram</div>
             </div>
           </div>
@@ -220,7 +221,7 @@ const aiSteps = [
             </div>
 
             <div class="mt-8 p-6 bg-gradient-to-br from-green-50 to-brand-50 dark:from-green-900/20 dark:to-brand-900/20 rounded-xl text-center border border-green-200 dark:border-green-900/50">
-              <div class="text-4xl md:text-5xl font-bold text-green-600 dark:text-green-400">30 sec</div>
+              <div class="text-4xl md:text-5xl font-bold text-green-600 dark:text-green-400">20 sec</div>
               <div class="text-sm font-medium text-muted dark:text-slate-400 mt-2 uppercase tracking-wide">Average Time Per Diagram</div>
             </div>
           </div>
@@ -239,7 +240,7 @@ const aiSteps = [
                 <Icon name="tabler:x" class="w-4 h-4" />
                 Traditional Way
               </div>
-              <h3 class="text-2xl md:text-3xl font-bold text-navy-900 dark:text-white mb-2">45 Minutes of Frustration</h3>
+              <h3 class="text-2xl md:text-3xl font-bold text-navy-900 dark:text-white mb-2">30 Minutes of Frustration</h3>
               <p class="text-muted dark:text-slate-400">Watch the painful process</p>
             </div>
             
@@ -253,7 +254,7 @@ const aiSteps = [
             </div>
             
             <div class="mt-6 p-6 bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-900/20 dark:to-orange-900/20 rounded-xl text-center border border-red-200 dark:border-red-900/50">
-              <div class="text-3xl md:text-4xl font-bold text-red-600 dark:text-red-400">45+ min</div>
+              <div class="text-3xl md:text-4xl font-bold text-red-600 dark:text-red-400">30+ min</div>
               <div class="text-sm font-medium text-muted dark:text-slate-400 mt-1 uppercase tracking-wide">Typical workflow time</div>
             </div>
           </div>
@@ -265,7 +266,7 @@ const aiSteps = [
                 <Icon name="tabler:sparkles" class="w-4 h-4" />
                 AI Diagram Maker
               </div>
-              <h3 class="text-2xl md:text-3xl font-bold text-navy-900 dark:text-white mb-2">30 Seconds to Done</h3>
+              <h3 class="text-2xl md:text-3xl font-bold text-navy-900 dark:text-white mb-2">20 Seconds to Done</h3>
               <p class="text-muted dark:text-slate-400">Watch the magic happen</p>
             </div>
             
@@ -279,7 +280,7 @@ const aiSteps = [
             </div>
             
             <div class="mt-6 p-6 bg-gradient-to-br from-green-50 to-brand-50 dark:from-green-900/20 dark:to-brand-900/20 rounded-xl text-center border border-green-200 dark:border-green-900/50">
-              <div class="text-3xl md:text-4xl font-bold text-green-600 dark:text-green-400">30 sec</div>
+              <div class="text-3xl md:text-4xl font-bold text-green-600 dark:text-green-400">20 sec</div>
               <div class="text-sm font-medium text-muted dark:text-slate-400 mt-1 uppercase tracking-wide">Average workflow time</div>
             </div>
           </div>
@@ -310,17 +311,18 @@ const aiSteps = [
       inactiveBtn.setAttribute('data-active', 'false');
     }
 
-    quickBtn.addEventListener('click', () => {
-      setActiveButton(quickBtn, videoBtn);
-      quickContent.classList.remove('hidden');
-      videoContent.classList.add('hidden');
-    });
+    // TODO: Uncomment when toggle buttons are added
+    // quickBtn.addEventListener('click', () => {
+    //   setActiveButton(quickBtn, videoBtn);
+    //   quickContent.classList.remove('hidden');
+    //   videoContent.classList.add('hidden');
+    // });
 
-    videoBtn.addEventListener('click', () => {
-      setActiveButton(videoBtn, quickBtn);
-      videoContent.classList.remove('hidden');
-      quickContent.classList.add('hidden');
-    });
+    // videoBtn.addEventListener('click', () => {
+    //   setActiveButton(videoBtn, quickBtn);
+    //   videoContent.classList.remove('hidden');
+    //   quickContent.classList.add('hidden');
+    // });
   }
 
   // Initialize on page load
