@@ -2,6 +2,8 @@
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Headline from '~/components/ui/Headline.astro';
 import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import userLoginFlowImage from '~/assets/images/product-showcase/user-login-flow.png';
 
 interface Props {
   id?: string;
@@ -59,7 +61,7 @@ const aiSteps = [
   {
     icon: 'tabler:message-circle',
     title: 'YOU TYPE:',
-    description: '"Create a microservices architecture diagram with an API Gateway, authentication service, user service, and PostgreSQL database"'
+    description: '"user calls login api, it validates credentials with database. if success redirects to home, if failure redirects to login"'
   },
   {
     icon: 'tabler:arrow-down',
@@ -68,7 +70,7 @@ const aiSteps = [
   },
   {
     icon: 'tabler:chart-dots-3',
-    title: 'Professional diagram with perfect layout, styling, and clean D2 code',
+    title: 'AI Diagram Maker Generates',
     description: ''
   },
   {
@@ -167,7 +169,7 @@ const aiSteps = [
               <p class="text-muted dark:text-slate-400">Simple, instant, conversational</p>
             </div>
             
-            <div class="space-y-3">
+            <div class="space-y-4">
               {aiSteps.map((step, index) => (
                 <div>
                   {index === 1 ? (
@@ -177,36 +179,36 @@ const aiSteps = [
                       </div>
                     </div>
                   ) : index === 2 ? (
-                    <div class="p-4 rounded-lg bg-gradient-to-br from-brand-50 to-navy-50 dark:from-brand-900/20 dark:to-navy-900/20 border border-brand-200 dark:border-brand-900/50">
-                      <div class="flex items-start gap-4 mb-3">
+                    <div>
+                      <div class="flex items-start gap-4 mb-4">
                         <div class="flex-shrink-0">
                           <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-navy-600">
                             <Icon name={step.icon} class="w-5 h-5 text-white" />
                           </div>
                         </div>
                         <div class="flex-1">
-                          <h4 class="text-base font-semibold text-navy-900 dark:text-white">{step.title}</h4>
+                          <h4 class="text-base font-semibold text-brand-600 dark:text-brand-400">{step.title}</h4>
                         </div>
                       </div>
-                      <!-- Placeholder for diagram image -->
-                      <div class="bg-white dark:bg-slate-800 rounded-lg p-8 flex items-center justify-center min-h-[120px] border border-brand-200 dark:border-brand-900/50">
-                        <div class="text-center">
-                          <Icon name="tabler:chart-dots-3" class="w-16 h-16 mx-auto mb-2 text-brand-500 dark:text-brand-400" />
-                          <p class="text-sm text-muted dark:text-slate-400 font-medium">AI-generated diagram preview</p>
-                        </div>
-                      </div>
+                      <!-- AI-generated diagram image -->
+                        <Image 
+                          src={userLoginFlowImage} 
+                          alt="AI-generated login flow diagram showing user authentication process" 
+                          class="w-full h-auto rounded-lg"
+                          loading="lazy"
+                        />
                     </div>
                   ) : (
-                    <div class="flex items-start gap-4 p-4 rounded-lg bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-start gap-4">
                       <div class="flex-shrink-0">
                         <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-navy-600">
                           <Icon name={step.icon} class="w-5 h-5 text-white" />
                         </div>
                       </div>
                       <div class="flex-1 min-w-0">
-                        <h4 class="text-base font-semibold text-navy-900 dark:text-white mb-1">{step.title}</h4>
+                        <h4 class="text-base font-semibold text-brand-600 dark:text-brand-400 mb-2">{step.title}</h4>
                         {step.description && (
-                          <p class="text-sm text-brand-700 dark:text-brand-300 italic bg-brand-100/50 dark:bg-brand-900/30 p-3 rounded-lg border border-brand-200 dark:border-brand-900/50">
+                          <p class="text-sm text-brand-700 dark:text-brand-300 italic border-l-4 border-brand-400 dark:border-brand-500 pl-4 py-2">
                             {step.description}
                           </p>
                         )}
