@@ -81,33 +81,43 @@ const metadata = {
     </Fragment>
   </ToolComparison>
 
-  <!-- Solution Section - Content Widget **************** -->
+  <!-- Features Section - Content Widget **************** -->
 
   <Content
     id="features"
     isReversed
-    title="Chat Your Way to Perfect Diagrams"
-    tagline="Solution"
+    title="From Text to Professional Diagrams in Seconds"
+    tagline="Features"
     items={[
       {
-        title: 'No drag-and-drop required',
-        description: 'Describe your architecture in plain English and get instant results',
-        icon: 'tabler:bolt',
+        title: 'AI-powered generation & editing',
+        description: 'Generate diagrams from plain text. Edit and refine through natural conversation.',
+        icon: 'tabler:sparkles',
       },
       {
-        title: 'AI handles layout and styling',
-        description: 'Professional diagrams with automatic positioning and beautiful design',
+        title: 'Create from attachments',
+        description: 'Upload images, documents, or notes. AI transforms them into structured diagrams.',
+        icon: 'tabler:file-upload',
+      },
+      {
+        title: 'Automatic layout & styling',
+        description: 'AI handles positioning, alignment, and design. Professional results instantly.',
         icon: 'tabler:wand',
       },
       {
-        title: 'Generates clean Diagram language code',
-        description: 'Get clean, maintainable diagram-as-code that lives in your repository',
+        title: 'Export in multiple formats',
+        description: 'Download as PNG, SVG, or D2 code. Perfect for docs, presentations, or repos.',
+        icon: 'tabler:download',
+      },
+      {
+        title: 'Quick code editing',
+        description: 'Switch to code view for direct edits or let AI make changes through conversation.',
         icon: 'tabler:code',
       },
       {
-        title: 'Edit through natural conversation',
-        description: 'Iterate and refine through conversation, just like pair programming',
-        icon: 'tabler:users',
+        title: 'Diagram revision history',
+        description: 'Track changes over time. Restore previous versions with Plus and Max plans.',
+        icon: 'tabler:history',
       },
     ]}
     image={{
@@ -116,9 +126,8 @@ const metadata = {
     }}
   >
     <Fragment slot="content">
-      Like pair programming with Cursor, but for diagrams. Describe your architecture, 
-      iterate with feedback, and refine through conversation. AI understands context and 
-      generates professional architecture diagrams instantly.
+      Everything you need to visualize complex systems without the complexity of traditional tools. 
+      Create, edit, export, and track changes—all through a simple conversational interface.
     </Fragment>
 
     <Fragment slot="bg">
