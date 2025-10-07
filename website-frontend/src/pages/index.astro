@@ -12,6 +12,7 @@ import ProductShowcase from '~/components/widgets/ProductShowcase.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import ToolComparison from '~/components/widgets/ToolComparison.astro';
+import DiagramFeatures from '~/components/widgets/DiagramFeatures.astro';
 
 const metadata = {
   title: 'Generate Software Architecture & Flow Diagrams with AI | AI Diagram Maker',
@@ -81,59 +82,9 @@ const metadata = {
     </Fragment>
   </ToolComparison>
 
-  <!-- Features Section - Content Widget **************** -->
+  <!-- Features Section - DiagramFeatures Widget **************** -->
 
-  <Content
-    id="features"
-    isReversed
-    title="From Text to Professional Diagrams in Seconds"
-    tagline="Features"
-    items={[
-      {
-        title: 'AI-powered generation & editing',
-        description: 'Generate diagrams from plain text. Edit and refine through natural conversation.',
-        icon: 'tabler:sparkles',
-      },
-      {
-        title: 'Create from attachments',
-        description: 'Upload images, documents, or notes. AI transforms them into structured diagrams.',
-        icon: 'tabler:file-upload',
-      },
-      {
-        title: 'Automatic layout & styling',
-        description: 'AI handles positioning, alignment, and design. Professional results instantly.',
-        icon: 'tabler:wand',
-      },
-      {
-        title: 'Export in multiple formats',
-        description: 'Download as PNG, SVG, or D2 code. Perfect for docs, presentations, or repos.',
-        icon: 'tabler:download',
-      },
-      {
-        title: 'Quick code editing',
-        description: 'Switch to code view for direct edits or let AI make changes through conversation.',
-        icon: 'tabler:code',
-      },
-      {
-        title: 'Diagram revision history',
-        description: 'Track changes over time. Restore previous versions with Plus and Max plans.',
-        icon: 'tabler:history',
-      },
-    ]}
-    image={{
-      src: '~/assets/images/happy_diagram_user1.png',
-      alt: 'Developer working on complex diagram',
-    }}
-  >
-    <Fragment slot="content">
-      Everything you need to visualize complex systems without the complexity of traditional tools. 
-      Create, edit, export, and track changes—all through a simple conversational interface.
-    </Fragment>
-
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"></div>
-    </Fragment>
-  </Content>
+  <DiagramFeatures />
 
   <!-- Demo Section - Demo Widget ******************* -->
 

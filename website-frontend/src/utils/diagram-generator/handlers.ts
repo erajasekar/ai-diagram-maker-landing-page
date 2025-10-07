@@ -70,7 +70,8 @@ export function setupExamplePrompts(): void {
 
   const examplePrompts = [
     'User calls login api, api validates with database.',
-    'Explain binary search algorithm'
+    'Explain binary search algorithm',
+    'Create an ERD for a blog system'
   ];
 
   userInput?.addEventListener('focus', () => {
