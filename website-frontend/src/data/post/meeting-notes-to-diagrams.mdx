@@ -15,6 +15,8 @@ metadata:
   canonical: https://aidiagrammaker.com/blog/meeting-notes-to-diagrams
 ---
 
+import { YouTube } from 'astro-embed';
+
 Converting meeting notes and technical discussions into diagrams typically requires manual work with tools like Lucidchart or draw.io. This process is time-consuming and pulls developers away from core work.
 
 This guide demonstrates how to automate diagram generation from text using AI. We'll use real examples (YouTube video transcripts) to show how LLM-powered tools can convert documentation into flowcharts, sequence diagrams, and architecture diagrams in seconds.
@@ -82,24 +84,41 @@ Since company meeting notes are confidential, these examples use public YouTube 
 ### Example 1: "How I Built an AI Teacher with Vector Databases and ChatGPT"
 
 **Input**: Downloaded video transcript (technical explanation of system architecture)  
+
+<YouTube id="Z3uWleYwOQA" />
+
 **Output**: System architecture diagram showing:
-- Vector database components
-- ChatGPT API integration
-- Data flow between services
-- User interaction points
+- Content sources (video lessons, PDF tutorials, live classes)
+- Content processing layer with AWS Lambda and text extraction
+- Main vector database for storing embeddings
+- Pinecone interface and OpenAI Davinci for retrieval
+- Application server components (query processing, similarity index coordinator, RAG workflow, response management)
+- User interaction flow from query to response
+
+![AI Teacher System Architecture Diagram](~/assets/images/blog/meeting-notes-to-diagram-rag.png)
 
 **Result**: A clear architecture diagram that would have taken 2+ hours to create manually.
 
 ### Example 2: "The OAuth Protocol" Video
 
 **Input**: Video transcript explaining OAuth authentication flow  
-**Output**: Sequence diagram showing:
-- Client-server interactions
-- Authorization server communication
-- Token exchange process
-- Step-by-step authentication flow
 
-**Result**: Professional sequence diagram capturing the entire OAuth handshake.
+<YouTube id="65-6asTjuB8" />
+
+**Output**: Sequence diagram showing the complete OAuth authentication flow:
+1. User visits the startup website (interview ready)
+2. Website redirects to OAuth provider (Google/Facebook/LinkedIn)
+3. User requests permissions from the OAuth provider
+4. OAuth provider grants permissions
+5. OAuth provider returns auth code to website
+6. Website exchanges auth code for access token
+7. OAuth provider returns user data
+8. Website stores user profile in database
+9. Session store creates session with session token
+10. Website returns session token to user
+
+![OAuth Authentication Flow Diagram](~/assets/images/blog/meeting-notes-to-diagram-oauth.png)
+**Result**: Professional sequence diagram capturing the entire OAuth handshake with all actors (User, Startup Website, OAuth Provider, User Database, Session Store).
 
 These examples show the tool's versatility across different technical domains - from system architecture to protocol flows.
 
