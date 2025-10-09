@@ -48,24 +48,11 @@ This guide will teach you how to:
 
 ## How AI ERD Diagram Generators Work
 
-AI-powered entity relationship diagram generators use large language models (LLMs) to understand database structure and relationships. The process works differently depending on your input:
+AI-powered ERD generators use large language models to understand database structure and relationships from three input types:
 
-**From Text Descriptions:**
-1. AI analyzes your requirements to identify entities and attributes
-2. Determines relationships (one-to-one, one-to-many, many-to-many)
-3. Generates diagram-as-code (D2, Mermaid, or PlantUML)
-4. Renders a professional ERD with proper layout
-
-**From SQL Code (Code to Diagram):**
-1. Parses CREATE TABLE statements and foreign key constraints
-2. Extracts entities, attributes, data types, and constraints
-3. Maps foreign keys to relationship lines
-4. Generates an accurate ERD reflecting the actual schema
-
-**From Images:**
-1. Uses vision models to interpret whiteboard sketches or notebook drawings
-2. Identifies entities, attributes, and relationship arrows
-3. Converts rough sketches into clean, professional diagrams
+- **Text Descriptions**: AI analyzes requirements to identify entities, attributes, and relationships (one-to-one, one-to-many, many-to-many), then generates diagram-as-code (D2, Mermaid, or PlantUML) and renders a professional ERD
+- **SQL Code (Code to Diagram)**: Parses CREATE TABLE statements and foreign key constraints to extract entities, attributes, data types, and constraints, then maps relationships to generate an accurate ERD
+- **Images**: Vision models interpret whiteboard sketches or drawings to identify entities, attributes, and relationship arrows, converting rough sketches into clean, professional diagrams
 
 ## Practical Examples: Creating ERD Diagrams with AI
 
@@ -79,11 +66,11 @@ When you're starting from scratch with just a high-level concept, AI ERD diagram
 
 In this example, the user simply requested "Create ERD diagram for blogging system." The AI recognized this was too broad and responded with targeted questions:
 
-- What core entities do you want to include? (Users, Posts, Comments, Categories, Tags, Media/Images)
-- What user roles and permissions do you need?
-- Do you need advanced features like post drafts, publishing workflows, or content moderation?
-- Should the system support multimedia content or just text-based posts?
-- Do you want social features like likes, shares, followers, or user profiles?
+- What core entities should be included?
+- What user roles and permissions are needed?
+- Are advanced features like drafts or workflows required?
+- Should multimedia content be supported?
+- Are social features needed?
 
 After the user provided simple answers (Users, posts, comments, tags / none / no user role permission / no images / no social features), the AI generated a complete ERD:
 
@@ -114,12 +101,6 @@ The user provided a detailed specification including:
 - Comments (with content, post_id and user_id foreign keys, timestamps)
 - Tags (with name, slug, created_at)
 - Post_Tags junction table (with post_id and tag_id foreign keys, created_at)
-
-**Relationships:**
-- Users → Posts (1:N): Each user can write multiple posts
-- Users → Comments (1:N): Each user can write multiple comments
-- Posts → Comments (1:N): Each post can have multiple comments
-- Posts ↔ Tags (M:N): Many-to-many through Post_Tags junction table
 
 The AI analyzed this structured input and immediately generated:
 
@@ -194,7 +175,7 @@ This reverse engineering capability is essential for maintaining accurate docume
 
 Design discussions often start with rough sketches on whiteboards or in notebooks. AI ERD diagram generators can transform these informal drawings into professional diagrams without requiring any text description.
 
-For a detailed walkthrough of converting a hand-drawn database schema sketch into a professional ERD, see our comprehensive guide: [Converting Whiteboard Sketches to Digital Diagrams - Example 2: Database Schema Design](https://www.aidiagrammaker.com/blog/from-whiteboard-to-diagram#example-2-database-schema-design).
+For a detailed walkthrough of converting a hand-drawn database schema sketch into a professional ERD, see our comprehensive guide: [Converting Whiteboard Sketches to Digital Diagrams](https://www.aidiagrammaker.com/blog/from-whiteboard-to-diagram#example-2-database-schema-design).
 
 This example demonstrates how AI vision models can:
 - Interpret messy handwriting and informal notation
