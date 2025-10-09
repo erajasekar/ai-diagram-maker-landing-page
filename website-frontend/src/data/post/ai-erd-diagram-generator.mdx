@@ -36,13 +36,15 @@ Entity Relationship Diagrams are critical during both the design and documentati
 
 The problem? Traditional ERD tools require manual drawing, which becomes a bottleneck. AI ER diagram generators solve this by automating diagram creation from multiple input sources.
 
-## Key Takeaways
+## What You'll Learn
 
-- **AI ERD diagram generators** create professional diagrams in seconds from text, code, or images
-- **Multiple input methods**: high-level prompts, detailed specifications, SQL code, or whiteboard photos
-- **Reverse engineering**: Generate ERD diagrams directly from existing database schemas
-- **No design skills required**: AI handles entity layout, relationship lines, and formatting
-- **Code to diagram workflow**: Keep documentation synchronized with your actual database structure
+This guide will teach you how to:
+
+- **Generate ERD diagrams in seconds** from text descriptions, SQL code, or whiteboard sketches
+- **Reverse engineer existing databases** by converting SQL schemas into visual diagrams automatically
+- **Choose the right input method** for your workflow—from high-level prompts to detailed specifications
+- **Apply best practices** for each input type to get accurate, professional diagrams
+- **Eliminate manual diagramming** and keep your database documentation synchronized with code
 
 ## How AI ERD Diagram Generators Work
 
@@ -251,35 +253,6 @@ The initial output typically captures 90%+ of your requirements. You can:
 - **Label relationships**: Add arrows or lines between related entities
 - **Capture entire diagram**: Don't cut off parts of the sketch
 
-## Advanced Use Cases
-
-### Database Migration Planning
-
-Generate ERD diagrams of both current and proposed schemas to visualize migration impact:
-
-1. Create ERD from current SQL schema
-2. Create ERD from proposed changes
-3. Compare side-by-side to identify affected relationships
-4. Share with team for migration planning
-
-### API Documentation
-
-ERD diagrams complement API documentation by showing data models:
-
-- Generate ERD from database schema
-- Include in API documentation to show resource relationships
-- Help API consumers understand data structure
-- Maintain consistency between API responses and database design
-
-### Multi-Database Projects
-
-For projects using multiple databases:
-
-- Generate separate ERD diagrams for each database
-- Identify data flow between systems
-- Document microservices data boundaries
-- Plan data synchronization strategies
-
 ## Comparison: Manual vs. AI ERD Creation
 
 | Aspect | Manual ERD Tools | AI ERD Generator |
@@ -330,14 +303,8 @@ Accuracy depends on input quality. Well-structured SQL code produces 95%+ accura
 
 Yes, you can refine diagrams by providing additional instructions to the AI or by exporting to traditional diagramming tools. Most AI ERD generators allow iterative refinement through natural language commands.
 
-### What diagram notation is used?
-
-Most AI ERD generators use standard crow's foot notation or Chen notation, showing entities as tables with attributes listed inside, and relationships as lines with cardinality indicators (1:1, 1:N, M:N).
 
 ### How does this compare to traditional ERD tools?
 
 AI ERD generators are significantly faster (seconds vs. hours) and don't require manual drawing. They excel at reverse engineering and sketch conversion. Traditional tools offer more granular control but require more time and diagramming expertise.
 
-### Can I use this for large enterprise databases?
-
-Yes, but very large schemas (100+ tables) may need to be broken into logical modules. You can generate separate ERD diagrams for different subsystems and combine them as needed.
