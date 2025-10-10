@@ -342,3 +342,29 @@ The most effective approach combines good practices with smart tooling. Establis
 Whether you implement these practices manually or leverage automation, the goal remains the same: create clear, accurate, maintainable diagrams that help your team understand and build better systems.
 
 Start with the fundamentals—good organization, clear labeling, appropriate diagram types, and team standards. These principles matter regardless of which tools you use.
+
+## FAQ
+
+### What's the most common diagramming mistake?
+
+Inconsistent styling and poor layout are the most frequent issues. When elements use random colors, fonts, and spacing, viewers struggle to focus on the actual information. Using master shapes, defining a color palette, and enabling snap-to-grid solves most of these problems.
+
+### How do I keep diagrams up-to-date with code changes?
+
+Make diagram updates part of your definition of done. Include "Update relevant diagrams if architecture changed" in code review checklists. Store diagrams in the same repository as code (especially with diagram-as-code tools), and assign ownership so someone is responsible for keeping each major diagram current.
+
+### Should I use diagram-as-code or visual diagramming tools?
+
+It depends on your needs. Diagram-as-code (PlantUML, Mermaid, D2) is excellent for version control, automation, and keeping diagrams synchronized with code. Visual tools (Lucidchart, draw.io) are better for complex layouts and presentations. Many teams use both: diagram-as-code for technical documentation, visual tools for stakeholder presentations.
+
+### How much time should I spend on diagram aesthetics?
+
+Set a time budget based on the diagram's purpose. Internal documentation: 30 minutes max. Executive presentations: up to 2 hours. Use the 80/20 rule—get to 80% done quickly, then evaluate if the remaining polish is worth the time. Focus on clarity over beauty for internal diagrams.
+
+### What's the best way to standardize diagramming across teams?
+
+Create a 2-3 page style guide covering diagram types, color conventions, standard shapes, notation standards, and naming conventions. Provide visual examples of good and bad practices. Start with the most common diagram type (like architecture diagrams) and expand from there. Implement diagram reviews during pull requests to reinforce standards.
+
+### How can I avoid wasting time on manual repositioning?
+
+Plan before you draw—sketch on paper first to count elements and plan layout. Start with a loose layout with plenty of space, then fine-tune after all content is present. Use hierarchical organization to group related elements. Enable automatic connector routing if your tool supports it. Sometimes starting fresh is faster than untangling a mess.
