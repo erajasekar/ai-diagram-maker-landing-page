@@ -17,6 +17,20 @@ const {
   classes = {},
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
+
+// Function to highlight specific text in testimonial
+const highlightText = (text: string, highlight?: string) => {
+  if (!highlight || !text.includes(highlight)) {
+    return text;
+  }
+  
+  const parts = text.split(highlight);
+  return parts.map((part, index) => 
+    index < parts.length - 1 
+      ? `${part}<mark class="bg-gradient-to-r from-brand-100 to-navy-100 dark:from-brand-900/40 dark:to-navy-900/40 text-brand-900 dark:text-brand-200 px-1.5 py-0.5 rounded font-semibold not-italic">${highlight}</mark>`
+      : part
+  ).join('');
+};
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
@@ -25,13 +39,13 @@ const {
   <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
     {
       testimonials &&
-        testimonials.map(({ title, testimonial, name, job, image }) => (
+        testimonials.map(({ title, testimonial, name, job, image, highlight }) => (
           <div class="flex h-auto intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter">
             <div class="flex flex-col p-4 md:p-6 rounded-md shadow-xl dark:shadow-none dark:border dark:border-slate-600">
               {title && <h2 class="text-lg font-medium leading-6 pb-4">{title}</h2>}
               {testimonial && (
                 <blockquote class="flex-auto">
-                  <p class="text-muted">" {testimonial} "</p>
+                  <p class="text-muted italic" set:html={`" ${highlightText(testimonial, highlight)} "`} />
                 </blockquote>
               )}
 
