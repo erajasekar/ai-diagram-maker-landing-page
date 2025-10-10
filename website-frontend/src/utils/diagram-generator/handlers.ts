@@ -69,22 +69,3 @@ export function setupEventListeners(): void {
   unlockFeaturesButton?.addEventListener('click', redirectToApp);
 }
 
-/**
- * Setup example prompts functionality
- */
-export function setupExamplePrompts(): void {
-  const userInput = document.getElementById('user-input') as HTMLInputElement;
-
-  const examplePrompts = [
-    'User calls login api, api validates with database.',
-    'Explain binary search algorithm',
-    'Create an ERD for a blog system'
-  ];
-
-  userInput?.addEventListener('focus', () => {
-    if (!userInput.value.trim()) {
-      const randomPrompt = examplePrompts[Math.floor(Math.random() * examplePrompts.length)];
-      userInput.placeholder = `Try: "${randomPrompt}"`;
-    }
-  });
-}
