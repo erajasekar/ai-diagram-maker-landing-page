@@ -20,6 +20,18 @@ export const headerData = {
         {
           text: 'AI Flowchart Generator',
           href: getPermalink('/ai-flowchart-generator'),
+        },
+        {
+          text: 'AI Sequence Diagram Generator',
+          href: getPermalink('/ai-sequence-diagram-generator'),
+        },
+        {
+          text: 'AI ERD Diagram Generator',
+          href: getPermalink('/ai-erd-diagram-generator'),
+        },
+        {
+          text: 'AI UML Diagram Generator',
+          href: getPermalink('/ai-uml-diagram-generator'),
         }
       ]
     }
