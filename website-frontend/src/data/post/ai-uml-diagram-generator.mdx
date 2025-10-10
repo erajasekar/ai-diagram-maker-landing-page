@@ -55,7 +55,6 @@ AI-powered UML diagram generators use large language models to understand softwa
 
 - **Text Descriptions (Text to Diagram)**: AI analyzes requirements to identify classes, attributes, methods, and relationships (inheritance, composition, association), then generates diagram-as-code (D2, Mermaid, or PlantUML) and renders a professional UML diagram
 - **Source Code (Code to Diagram)**: Parses class definitions, method signatures, and inheritance hierarchies to extract structure, then maps relationships to generate an accurate UML class diagram
-- **Images**: Vision models interpret whiteboard sketches or design drawings to identify classes, methods, and relationship arrows, converting rough sketches into clean, professional diagrams
 
 ## Practical Examples: Creating UML Diagrams with AI
 
@@ -67,24 +66,17 @@ When you're starting from scratch with just a design pattern concept, AI UML dia
 
 ![AI UML Generator with high-level prompt](~/assets/images/blog/uml-diagram-payment-processing-input.png)
 
-In this example, the user provided a concise prompt: "Create diagram for Payment processing classes using Strategy pattern." The AI understood the request and generated a detailed explanation of the Strategy pattern implementation, including:
-
-**Key Elements of this Strategy Pattern Implementation:**
-
-- **Strategy Interface (PaymentStrategy)**: Defines the common interface for all payment methods, ensuring consistent behavior across different payment types
-- **Concrete Strategies**: CreditCardStrategy (handles credit/debit card payments), PayPalStrategy (manages PayPal transactions), BankTransferStrategy (processes direct bank transfers)
+In this example, the user provided a concise prompt: "Create diagram for Payment processing classes using Strategy pattern." The AI understood the request and generated a detailed explanation of the Strategy pattern implementation
 
 The AI then generated:
 
 ![Generated UML diagram for payment processing](~/assets/images/blog/uml-diagram-payment-processing-generated.png)
 
-**Result**: A professional UML class diagram showing the complete Strategy pattern implementation with:
-- **PaymentStrategy interface** at the center with core methods: `processPayment(amount)`, `validatePaymentDetails()`, and `getPaymentType()`
-- **Three concrete strategy classes** (CreditCardStrategy, PayPalStrategy, BankTransferStrategy) implementing the interface with their specific attributes and methods
-- **PaymentProcessor context class** that uses the strategy, with methods like `setPaymentStrategy(strategy)`, `executePayment(amount)`, and `changePaymentMethod(newStrategy)`
-- **Supporting classes** (PaymentResult and PaymentDetails) showing the complete payment processing ecosystem
-- **Clear relationship arrows** indicating implementation (dashed arrows) and composition (solid arrows with diamonds)
-- **Proper UML notation** with visibility modifiers (+/- for public/private), return types, and method parameters
+**Result**: A complete UML class diagram with:
+- **PaymentStrategy interface** with core payment methods
+- **Three concrete implementations** (CreditCardStrategy, PayPalStrategy, BankTransferStrategy)
+- **PaymentProcessor context class** managing strategy execution
+- **Proper UML notation** showing inheritance and composition relationships
 
 This text to diagram workflow is ideal when you're exploring design patterns and want AI to handle the implementation details.
 
@@ -96,26 +88,16 @@ When you already know exactly what classes and methods you need, you can provide
 
 ![Detailed UML requirements input](~/assets/images/blog/uml-diagram-social-media-input.png)
 
-The user provided detailed specifications for a social media platform (Instagram-like) including:
-
-**Classes needed:**
-- **User**: Attributes (userId, username, email, passwordHash, bio, profilePicture), Methods (login(), logout(), updateProfile(), changePassword())
-- **Post**: Attributes (postId, caption, imageUrl, timestamp, likesCount), Methods (create(), edit(), delete(), like(), unlike())
-- **Comment**: Attributes (commentId, text, timestamp), Methods (addComment(), editComment(), deleteComment())
-- **Follow**: Attributes (followId, followDate), Methods (follow(), unfollow())
-- **Story**: Attributes (storyId, mediaUrl, expiryTime, viewCount), Methods (post(), view(), delete())
+The user provided detailed specifications for a social media platform (Instagram-like)
 
 The AI analyzed this structured input and immediately generated:
 
 ![Generated UML diagram from detailed specifications](~/assets/images/blog/uml-diagram-social-media-generated.png)
 
 **Result**: A complete UML class diagram that accurately represents all specified requirements. The AI correctly:
-- **Created all five classes** with proper UML class box structure (class name, attributes section, methods section)
-- **Implemented all attributes** with correct data types (string, int, DateTime, bool, void)
-- **Added all methods** with proper signatures and return types
-- **Identified relationships automatically**: User creates Posts (composition), User writes Comments (association), User creates Stories (composition), User follows other Users (self-association), Posts have Comments (composition)
-- **Organized the layout** for optimal readability with User as the central class and related entities positioned logically
-- **Applied proper UML notation** including relationship multiplicities and association labels
+- **Generated 5 classes** with correct UML structure
+- **Added attributes, methods** with proper data types and signatures
+- **Identified relationships** (composition, association, self-association) with proper UML notation
 
 This approach is perfect when you've already planned your class structure and just need quick visualization without manually drawing boxes and arrows.
 
@@ -170,13 +152,7 @@ class SavingsAccount(Account):
     def calculate_interest(self) -> float:
         pass
 
-class CheckingAccount(Account):
-    def __init__(self, account_number: str, balance: float, overdraft_limit: float):
-        super().__init__(account_number, balance)
-        self.overdraft_limit = overdraft_limit
-    
-    def write_check(self, amount: float) -> bool:
-        pass
+#remaining classes       
 ```
 
 The AI parsed the Python code, extracted all class definitions, identified the inheritance hierarchy (SavingsAccount and CheckingAccount inherit from Account), recognized the composition relationships (Customer has Accounts, Account has Transactions), and generated:
@@ -184,13 +160,10 @@ The AI parsed the Python code, extracted all class definitions, identified the i
 ![Reverse engineered UML diagram from code](~/assets/images/blog/uml-diagram-banking-system-generated.png)
 
 **Result**: An accurate UML class diagram that perfectly represents the code structure with:
-- **All five classes** (Customer, Account, SavingsAccount, CheckingAccount, Transaction) with complete structure
-- **Correct inheritance hierarchy** showing SavingsAccount and CheckingAccount extending Account (indicated by hollow triangle arrows)
-- **Proper attributes** extracted from `__init__` methods with correct types (string, float, List, datetime)
-- **All methods** with accurate signatures including parameters and return types (bool, float, void)
-- **Composition relationships** showing Customer has multiple Accounts (diamond arrow with multiplicity), Account has multiple Transactions
-- **Additional classes** like ATM showing external interactions with the banking system
-- **Clean layout** with the abstract Account class centrally positioned and subclasses below it
+- **Correct class structure** with attributes and methods
+- **Inheritance hierarchy** showing SavingsAccount and CheckingAccount extending Account
+- **Composition relationships** showing Customer has multiple Accounts and Account has multiple Transactions
+- **Clean layout** with abstract Account class centrally positioned and subclasses below it
 
 **Why Code to Diagram Matters:**
 - **Documentation sync**: Automatically update diagrams when code changes
@@ -198,7 +171,7 @@ The AI parsed the Python code, extracted all class definitions, identified the i
 - **Code reviews**: Visualize architectural changes in pull requests
 - **Refactoring support**: See the impact of structural changes before implementing
 - **Team onboarding**: Generate current UML diagrams from production code
-- **Design pattern identification**: Recognize patterns in existing implementations
+- **Design pattern communication**: Effectively communicate design decisions to stakeholders
 
 This reverse engineering capability is essential for maintaining accurate documentation throughout the development lifecycle and ensuring diagrams always reflect the actual code structure.
 
@@ -211,7 +184,6 @@ Decide which approach fits your workflow:
 - **High-level prompt**: Describe design patterns or system concepts in simple terms
 - **Detailed specifications**: Provide complete class, attribute, and method definitions
 - **Source code**: Upload or paste existing class implementations for reverse engineering
-- **Image upload**: Take a photo of whiteboard or notebook design sketches
 
 ### 2. Generate Your UML Diagram
 
@@ -239,18 +211,11 @@ The initial output typically captures 90%+ of your requirements. You can:
 
 ### For Source Code Input (Code to Diagram)
 
-- **Include complete class definitions**: Provide full class bodies, not just signatures
 - **Use clear naming conventions**: Well-named classes and methods improve diagram readability
 - **Add code comments**: Comments help AI understand intent and relationships
 - **Provide related classes**: Include all classes that interact for accurate relationship mapping
 - **Support multiple languages**: Most AI UML generators support Python, Java, C++, C#, TypeScript, and more
 
-### For Image Input
-
-- **Good lighting**: Ensure text and arrows are legible in the photo
-- **Clear handwriting**: Print letters work better than cursive
-- **Label relationships**: Add arrows with labels (extends, implements, uses)
-- **Capture entire diagram**: Don't cut off parts of the sketch
 
 ## Comparison: Manual vs. AI UML Creation
 
@@ -266,12 +231,12 @@ The initial output typically captures 90%+ of your requirements. You can:
 
 ## Common Use Cases
 
-### Software Architecture Design
+### Software Design
 
 Use AI UML diagram generators during the design phase to:
-- Visualize system architecture before coding
+- Visualize system structure before coding
 - Explore different design pattern implementations
-- Communicate architecture decisions to stakeholders
+- Communicate UML diagrams to stakeholders
 - Plan class hierarchies and interfaces
 
 ### Code Documentation
@@ -304,7 +269,6 @@ AI UML diagram generators transform software design documentation from a time-co
 
 - **Designing new systems**: Start with high-level concepts or design patterns and let AI generate complete UML diagrams
 - **Documenting existing code**: Reverse engineer source code to UML diagrams automatically with code to diagram
-- **Converting sketches**: Transform whiteboard design sessions into professional diagrams
 - **Maintaining documentation**: Keep diagrams synchronized with code changes effortlessly
 
 The text to diagram and code to diagram workflows are particularly valuable for teams that want documentation to reflect actual system architecture without manual maintenance overhead.
@@ -326,7 +290,6 @@ Yes, AI UML generators can reverse engineer source code into diagrams using code
 Most AI UML diagram generators support:
 - Text descriptions (high-level or detailed specifications)
 - Source code (class definitions in multiple programming languages)
-- Images (whiteboard photos, notebook sketches)
 - Natural language prompts describing design patterns
 
 ### How accurate are AI-generated UML diagrams?
