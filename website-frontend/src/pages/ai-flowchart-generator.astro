@@ -4,9 +4,9 @@ import DiagramGenerator from '~/components/DiagramGenerator.astro';
 import flowchartOgImage from '~/assets/images/flowchart-generator-og-image1.png';
 
 const metadata = {
-  title: 'Free AI Flowchart Generator - Text to Flowchart ',
-  description: 'Free AI flowchart generator that converts text to flowchart instantly. Create flowcharts, sequence diagrams, and architecture diagrams in seconds. No signup required - start creating now!',
-  keywords: 'free flowchart generator, ai flowchart generator, text to flowchart, text to flowchart ai, flowchart maker, ai diagram generator, sequence diagram generator, architecture diagram tool',
+  title: 'Free AI Flowchart Generator - Text to Flowchart',
+  description: 'Free AI flowchart generator that converts text to flowchart instantly. Create professional flowcharts and process diagrams in seconds. No signup required - start creating now!',
+  keywords: 'ai flowchart generator, free flowchart generator, text to flowchart, flowchart maker, ai diagram generator, process flow diagram, flowchart creator',
   ignoreTitleTemplate: false,
   openGraph: {
     images: [
@@ -21,5 +21,10 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <DiagramGenerator />
+  <DiagramGenerator 
+    diagramType="flowchart"
+    title="AI Flowchart Generator"
+    description="Create professional flowcharts and process diagrams in seconds with AI"
+    placeholder="Try: Explain the user login process with authentication and error handling"
+  />
 </Layout>

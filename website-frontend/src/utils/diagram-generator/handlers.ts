@@ -3,16 +3,23 @@ import { showMissingInputAlert, redirectToApp } from './alerts.js';
 import { showLoading, displayResults, showError, showRateLimitError } from './ui.js';
 
 /**
+ * Get diagram type from data attribute
+ */
+function getDiagramType(): string {
+  const container = document.querySelector('[data-diagram-type]') as HTMLElement;
+  return container?.dataset.diagramType || 'flowchart';
+}
+
+/**
  * Main function to generate diagram
  */
 async function generateDiagram(): Promise<void> {
   const userInput = document.getElementById('user-input') as HTMLInputElement;
-  const diagramType = document.getElementById('diagram-type') as HTMLSelectElement;
 
-  if (!userInput || !diagramType) return;
+  if (!userInput) return;
 
   const prompt = userInput.value.trim();
-  const selectedType = diagramType.value;
+  const selectedType = getDiagramType();
 
   if (!prompt) {
     await showMissingInputAlert();

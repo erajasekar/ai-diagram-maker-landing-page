@@ -1,14 +1,19 @@
 ---
 // Diagram Generator Interface Header Component
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
 ---
 
 <div class="text-center mb-12">
-
   <h1 class="text-5xl font-bold bg-gradient-to-r from-navy-900 via-navy-700 to-brand-600 dark:from-white dark:via-gray-200 dark:to-brand-400 bg-clip-text text-transparent mb-6">
-    AI Flowchart Generator
+    {title}
   </h1>
   <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-    Create flowcharts, sequence diagrams, and architecture diagrams in seconds.<br>
+    {description}<br>
     <span class="font-semibold text-brand-600 dark:text-brand-400">Start creating for free. No signup required!</span> 
   </p>
 </div>

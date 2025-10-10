@@ -6,6 +6,15 @@ import DiagramGeneratorLoadingState from './diagram-generator/DiagramGeneratorLo
 import DiagramGeneratorOutputSection from './diagram-generator/DiagramGeneratorOutputSection.astro';
 import DiagramGeneratorPremiumFeatures from './diagram-generator/DiagramGeneratorPremiumFeatures.astro';
 import DiagramGeneratorUnlockPremium from './diagram-generator/DiagramGeneratorUnlockPremium.astro';
+
+interface Props {
+  diagramType: 'flowchart' | 'sequence' | 'erd' | 'uml';
+  title: string;
+  description: string;
+  placeholder?: string;
+}
+
+const { diagramType, title, description, placeholder } = Astro.props;
 ---
 
 <style>
@@ -35,10 +44,10 @@ import DiagramGeneratorUnlockPremium from './diagram-generator/DiagramGeneratorU
   }
 </style>
 
-<div class="bg-white dark:bg-gray-900 min-h-screen py-8">
+<div class="bg-white dark:bg-gray-900 min-h-screen py-8" data-diagram-type={diagramType}>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <DiagramGeneratorHeader />
-    <DiagramGeneratorInput />
+    <DiagramGeneratorHeader title={title} description={description} />
+    <DiagramGeneratorInput placeholder={placeholder} />
     <DiagramGeneratorLoadingState />
     <DiagramGeneratorOutputSection />
     <DiagramGeneratorPremiumFeatures />
