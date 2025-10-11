@@ -16,6 +16,9 @@ const { metadata } = Astro.props;
 ---
 
 <Layout metadata={metadata}>
+  <!-- Pass through structured-data slot -->
+  <slot name="structured-data" slot="structured-data" />
+  
   <slot name="header">
     <Header {...headerData} isSticky showToggleTheme />
   </slot>
