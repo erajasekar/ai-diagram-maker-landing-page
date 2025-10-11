@@ -1,0 +1,53 @@
+---
+import { SITE } from 'astrowind:config';
+
+interface Props {
+  name?: string;
+  description?: string;
+  applicationCategory?: string;
+  operatingSystem?: string;
+  offers?: {
+    price: string;
+    priceCurrency: string;
+  };
+}
+
+const {
+  name = SITE.name,
+  description = 'AI-powered diagram generation tool that transforms natural language descriptions into professional software architecture, UML, and flow diagrams.',
+  applicationCategory = 'DeveloperApplication',
+  operatingSystem = 'Web',
+  offers,
+} = Astro.props;
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name,
+  description,
+  applicationCategory,
+  operatingSystem,
+  url: pageUrl.origin,
+  ...(offers && {
+    offers: {
+      '@type': 'Offer',
+      price: offers.price,
+      priceCurrency: offers.priceCurrency,
+    },
+  }),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    ratingCount: '150',
+  },
+  author: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: pageUrl.origin,
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

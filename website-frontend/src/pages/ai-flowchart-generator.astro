@@ -3,6 +3,10 @@ import Layout from '~/layouts/PageLayout.astro';
 import DiagramGenerator from '~/components/DiagramGenerator.astro';
 import flowchartOgImage from '~/assets/images/flowchart-generator-og-image.png';
 
+// Schema.org structured data
+import SoftwareApplicationSchema from '~/components/schema/SoftwareApplicationSchema.astro';
+import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
+
 const metadata = {
   title: 'Free AI Flowchart Generator - Text to Flowchart Diagram',
   description: 'Free AI flowchart generator that converts text to flowchart diagram instantly. Create professional flowcharts and process diagrams in seconds. No signup required - start creating now!',
@@ -18,9 +22,26 @@ const metadata = {
     ],
   },
 };
+
+// Breadcrumb items
+const breadcrumbItems = [
+  { name: 'Home', url: '/' },
+  { name: 'Free Tools', url: '/' },
+  { name: 'AI Flowchart Generator', url: '/ai-flowchart-generator' },
+];
 ---
 
 <Layout metadata={metadata}>
+  <!-- Structured Data for SEO -->
+  <Fragment slot="structured-data">
+    <SoftwareApplicationSchema
+      name="AI Flowchart Generator"
+      description={metadata.description}
+      applicationCategory="DeveloperApplication"
+    />
+    <BreadcrumbListSchema items={breadcrumbItems} />
+  </Fragment>
+
   <DiagramGenerator 
     diagramType="flowchart"
     title="AI Flowchart Generator"

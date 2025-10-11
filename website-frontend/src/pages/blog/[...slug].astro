@@ -13,6 +13,10 @@ import { findImage } from '~/utils/images';
 import type { MetaData } from '~/types';
 import RelatedPosts from '~/components/blog/RelatedPosts.astro';
 
+// Schema.org structured data
+import ArticleSchema from '~/components/schema/ArticleSchema.astro';
+import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
+
 export const prerender = true;
 
 export const getStaticPaths = (async () => {
@@ -43,9 +47,29 @@ const metadata = merge(
   },
   { ...(post?.metadata ? { ...post.metadata, canonical: post.metadata?.canonical || url } : {}) }
 ) as MetaData;
+
+// Breadcrumb items for blog post
+const breadcrumbItems = [
+  { name: 'Home', url: '/' },
+  { name: 'Blog', url: '/blog' },
+  { name: post.title, url: url },
+];
+
+// Get image URL for schema
+const imageUrl = image 
+  ? typeof image === 'string' 
+    ? image 
+    : new URL((image as ImageMetadata).src, Astro.site).href
+  : undefined;
 ---
 
 <Layout metadata={metadata}>
+  <!-- Structured Data for Blog Post -->
+  <Fragment slot="structured-data">
+    <ArticleSchema post={post} url={url} image={imageUrl} />
+    <BreadcrumbListSchema items={breadcrumbItems} />
+  </Fragment>
+
   <SinglePost post={{ ...post, image: image }} url={url}>
     {post.Content ? <post.Content /> : <Fragment set:html={post.content || ''} />}
   </SinglePost>

@@ -3,6 +3,10 @@ import Layout from '~/layouts/PageLayout.astro';
 import DiagramGenerator from '~/components/DiagramGenerator.astro';
 import umlOgImage from '~/assets/images/uml-generator-og-image.png';
 
+// Schema.org structured data
+import SoftwareApplicationSchema from '~/components/schema/SoftwareApplicationSchema.astro';
+import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
+
 const metadata = {
   title: 'Free AI UML Diagram Generator - Text to UML Diagram',
   description: 'AI UML diagram generator that converts text to UML diagrams instantly. Create class diagrams, sequence diagrams, and other UML diagrams in seconds. No signup required - start creating now!',
@@ -18,9 +22,26 @@ const metadata = {
     ],
   },
 };
+
+// Breadcrumb items
+const breadcrumbItems = [
+  { name: 'Home', url: '/' },
+  { name: 'Free Tools', url: '/' },
+  { name: 'AI UML Diagram Generator', url: '/ai-uml-diagram-generator' },
+];
 ---
 
 <Layout metadata={metadata}>
+  <!-- Structured Data for SEO -->
+  <Fragment slot="structured-data">
+    <SoftwareApplicationSchema
+      name="AI UML Diagram Generator"
+      description={metadata.description}
+      applicationCategory="DeveloperApplication"
+    />
+    <BreadcrumbListSchema items={breadcrumbItems} />
+  </Fragment>
+
   <DiagramGenerator 
     diagramType="uml"
     title="AI UML Diagram Generator"

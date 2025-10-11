@@ -1,0 +1,54 @@
+---
+import { SITE } from 'astrowind:config';
+import type { Post } from '~/types';
+
+interface Props {
+  post: Post;
+  url: string;
+  image?: string;
+}
+
+const { post, url, image } = Astro.props;
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.title,
+  description: post.excerpt,
+  datePublished: post.publishDate.toISOString(),
+  ...(post.updateDate && { dateModified: post.updateDate.toISOString() }),
+  url,
+  ...(image && {
+    image: {
+      '@type': 'ImageObject',
+      url: typeof image === 'string' ? image : image,
+    },
+  }),
+  author: {
+    '@type': 'Person',
+    name: post.author || 'AI Diagram Maker Team',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${pageUrl.origin}/favicon.svg`,
+    },
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': url,
+  },
+  ...(post.category && {
+    articleSection: post.category.title,
+  }),
+  ...(post.tags && post.tags.length > 0 && {
+    keywords: post.tags.map((tag) => tag.title).join(', '),
+  }),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
