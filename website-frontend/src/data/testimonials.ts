@@ -19,4 +19,11 @@ export const testimonials: Testimonial[] = [
     job: 'Backend Developer',
     highlight: 'it asked relevant questions to understand what I exactly want',
   },
+  {
+    testimonial: 'As a visual learner, I find it is able to quickly give a snapshot from whatever I throw at it, a GitHub page, an arXiv article, a code base. I use it when I need to take a step back and have a sense of the flow of things. Highly recommended trying it!',
+    name: 'Dhineshwar Thangavelan',
+    job: 'Founder, Teagardan',
+    image: '/images/testimonials/dhineshwar-thangavelan.jpg',
+    highlight: 'quickly give a snapshot from whatever I throw at it',
+  },
 ];

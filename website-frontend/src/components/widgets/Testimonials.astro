@@ -53,9 +53,13 @@ const highlightText = (text: string, highlight?: string) => {
 
               <div class="flex items-center">
                 {image && (
-                  <div class="h-10 w-10 rounded-full border border-slate-200 dark:border-slate-600">
+                  <div class="h-10 w-10 rounded-full border border-slate-200 dark:border-slate-600 overflow-hidden">
                     {typeof image === 'string' ? (
-                      <Fragment set:html={image} />
+                      <img 
+                        src={image} 
+                        alt={name || 'Testimonial author'} 
+                        class="h-10 w-10 rounded-full object-cover"
+                      />
                     ) : (
                       <Image
                         class="h-10 w-10 rounded-full border border-slate-200 dark:border-slate-600 min-w-full min-h-full"
