@@ -1,5 +1,5 @@
 ---
-import Layout from '~/layouts/PageLayout.astro';
+import PostHogLayout from '../layouts/PostHogLayout.astro';
 import SupportContact from '~/components/widgets/SupportContact.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
@@ -10,7 +10,7 @@ const metadata = {
 };
 ---
 
-<Layout metadata={metadata}>
+<PostHogLayout>
   <!-- Support Contact Section -->
   <SupportContact
     id="support"
@@ -102,5 +102,4 @@ const metadata = {
       <div class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"></div>
     </Fragment>
   </CallToAction>-->
-</Layout>
-
+</PostHogLayout>

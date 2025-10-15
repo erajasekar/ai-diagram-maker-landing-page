@@ -1,4 +1,5 @@
 ---
+import PostHogLayout from '../layouts/PostHogLayout.astro';
 import Layout from '~/layouts/PageLayout.astro';
 import DiagramGenerator from '~/components/DiagramGenerator.astro';
 import flowchartOgImage from '~/assets/images/flowchart-generator-og-image.png';
@@ -31,21 +32,23 @@ const breadcrumbItems = [
 ];
 ---
 
-<Layout metadata={metadata}>
-  <!-- Structured Data for SEO -->
-  <Fragment slot="structured-data">
-    <SoftwareApplicationSchema
-      name="AI Flowchart Generator"
-      description={metadata.description}
-      applicationCategory="DeveloperApplication"
-    />
-    <BreadcrumbListSchema items={breadcrumbItems} />
-  </Fragment>
+<PostHogLayout>
+  <Layout metadata={metadata}>
+    <!-- Structured Data for SEO -->
+    <Fragment slot="structured-data">
+      <SoftwareApplicationSchema
+        name="AI Flowchart Generator"
+        description={metadata.description}
+        applicationCategory="DeveloperApplication"
+      />
+      <BreadcrumbListSchema items={breadcrumbItems} />
+    </Fragment>
 
-  <DiagramGenerator 
-    diagramType="flowchart"
-    title="AI Flowchart Generator"
-    description="Create professional flowcharts and process diagrams in seconds with AI"
-    placeholder="Try: Explain the user login process with authentication and error handling"
-  />
-</Layout>
+    <DiagramGenerator 
+      diagramType="flowchart"
+      title="AI Flowchart Generator"
+      description="Create professional flowcharts and process diagrams in seconds with AI"
+      placeholder="Try: Explain the user login process with authentication and error handling"
+    />
+  </Layout>
+</PostHogLayout>

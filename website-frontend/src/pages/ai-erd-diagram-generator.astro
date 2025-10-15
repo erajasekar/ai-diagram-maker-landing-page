@@ -1,4 +1,5 @@
 ---
+import PostHogLayout from '../layouts/PostHogLayout.astro';
 import Layout from '~/layouts/PageLayout.astro';
 import DiagramGenerator from '~/components/DiagramGenerator.astro';
 import erdOgImage from '~/assets/images/erd-generator-og-image.png';
@@ -31,21 +32,23 @@ const breadcrumbItems = [
 ];
 ---
 
-<Layout metadata={metadata}>
-  <!-- Structured Data for SEO -->
-  <Fragment slot="structured-data">
-    <SoftwareApplicationSchema
-      name="AI ERD Diagram Generator"
-      description={metadata.description}
-      applicationCategory="DeveloperApplication"
-    />
-    <BreadcrumbListSchema items={breadcrumbItems} />
-  </Fragment>
+<PostHogLayout>
+  <Layout metadata={metadata}>
+    <!-- Structured Data for SEO -->
+    <Fragment slot="structured-data">
+      <SoftwareApplicationSchema
+        name="AI ERD Diagram Generator"
+        description={metadata.description}
+        applicationCategory="DeveloperApplication"
+      />
+      <BreadcrumbListSchema items={breadcrumbItems} />
+    </Fragment>
 
-  <DiagramGenerator 
-    diagramType="erd"
-    title="AI ERD Diagram Generator"
-    description="Create entity relationship diagrams in seconds with AI"
-    placeholder="Try: Create an ERD for an e-commerce system with users, products, orders, and payments"
-  />
-</Layout>
+    <DiagramGenerator 
+      diagramType="erd"
+      title="AI ERD Diagram Generator"
+      description="Create entity relationship diagrams in seconds with AI"
+      placeholder="Try: Create an ERD for an e-commerce system with users, products, orders, and payments"
+    />
+  </Layout>
+</PostHogLayout>
