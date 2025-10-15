@@ -1,6 +1,7 @@
 ---
 import { GoogleAnalytics } from '@astrolib/analytics';
 import { GoogleTagmanager } from '@digi4care/astro-google-tagmanager';
+import PostHog from '~/components/common/PostHog.astro';
 import { ANALYTICS } from 'astrowind:config';
 
 const isProd = import.meta.env.PROD && Astro.url.hostname === 'aidiagrammaker.com';
@@ -22,3 +23,5 @@ const isProd = import.meta.env.PROD && Astro.url.hostname === 'aidiagrammaker.co
     />
   ) : null
 }
+
+<PostHog />

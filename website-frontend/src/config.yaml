@@ -70,6 +70,10 @@ analytics:
       id: null # or "G-XXXXXXXXXX"
     googleTagManager:
       id: "GTM-NN84JMKD" # or "GTM-XXXXXX"
+    posthog:
+      apiKey: "phc_c2wgJpKog7SEQjcE6qNRcmSTTyMcwhPdFAzpFyiLSXi"
+      apiHost: "https://us.i.posthog.com"
+      version: "2025-05-24"
 
 ui:
   theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
