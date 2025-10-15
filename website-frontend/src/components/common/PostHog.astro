@@ -12,7 +12,6 @@ const posthogConfig = ANALYTICS?.vendors?.posthog;
       posthog.init(apiKey, {
         api_host: apiHost,
         defaults: version,
-        debug: true, // Enable debug mode for local testing
         loaded: function(posthog) {
           console.log('PostHog loaded successfully!');
         }
