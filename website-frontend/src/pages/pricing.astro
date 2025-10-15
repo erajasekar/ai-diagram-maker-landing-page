@@ -1,5 +1,4 @@
 ---
-import PostHogLayout from '../layouts/PostHogLayout.astro';
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import PricingWithToggle from '~/components/widgets/PricingWithToggle.astro';
@@ -157,8 +156,7 @@ const breadcrumbItems = [
 ];
 ---
 
-<PostHogLayout>
-  <Layout metadata={metadata}>
+<Layout metadata={metadata}>
     <!-- Structured Data for SEO -->
     <Fragment slot="structured-data">
       <SoftwareApplicationSchema
@@ -197,5 +195,4 @@ const breadcrumbItems = [
       items={faqItems}
     />
 
-  </Layout>
-</PostHogLayout>
+</Layout>

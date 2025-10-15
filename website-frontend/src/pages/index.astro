@@ -1,5 +1,4 @@
 ---
-import PostHogLayout from '../layouts/PostHogLayout.astro';
 import Layout from '~/layouts/LandingLayout.astro';
 import VideoResourceHints from '~/components/common/VideoResourceHints.astro';
 
@@ -65,8 +64,7 @@ const breadcrumbItems = [
 ];
 ---
 
-<PostHogLayout>
-  <Layout metadata={metadata}>
+<Layout metadata={metadata}>
     <!-- Structured Data for SEO -->
     <Fragment slot="structured-data">
       <WebSiteSchema />
@@ -278,5 +276,4 @@ const breadcrumbItems = [
         <div class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"></div>
       </Fragment>
     </CallToAction>
-  </Layout>
-</PostHogLayout>
+</Layout>
