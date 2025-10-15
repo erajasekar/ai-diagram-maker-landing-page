@@ -1,5 +1,6 @@
 ---
 import PostHogLayout from '../layouts/PostHogLayout.astro';
+import Layout from '~/layouts/LandingLayout.astro';
 import VideoResourceHints from '~/components/common/VideoResourceHints.astro';
 
 import Hero from '~/components/widgets/Hero.astro';
@@ -65,215 +66,217 @@ const breadcrumbItems = [
 ---
 
 <PostHogLayout>
-  <!-- Structured Data for SEO -->
-  <Fragment slot="structured-data">
-    <WebSiteSchema />
-    <SoftwareApplicationSchema 
-      name="AI Diagram Maker"
-      description={metadata.description}
+  <Layout metadata={metadata}>
+    <!-- Structured Data for SEO -->
+    <Fragment slot="structured-data">
+      <WebSiteSchema />
+      <SoftwareApplicationSchema 
+        name="AI Diagram Maker"
+        description={metadata.description}
+      />
+      <FAQPageSchema items={faqItems} />
+      <VideoObjectSchema
+        name="AI Diagram Maker Demo - Create Diagrams with Natural Language"
+        description="Watch how AI Diagram Maker transforms natural language descriptions into professional software architecture diagrams in seconds."
+        thumbnailUrl="https://i.ytimg.com/vi/iU6p9yy_2Ng/maxresdefault.jpg"
+        uploadDate="2024-01-15T00:00:00Z"
+        embedUrl="https://www.youtube.com/embed/iU6p9yy_2Ng"
+        duration="PT2M30S"
+      />
+      <BreadcrumbListSchema items={breadcrumbItems} />
+    </Fragment>
+
+    <!-- Video Resource Hints for Optimal Loading -->
+    <VideoResourceHints 
+      slot="head"
+      videoSrc="~/assets/images/product-animation.mp4"
+      posterSrc="~/assets/images/product-animation-poster.png"
+      priority={true}
     />
-    <FAQPageSchema items={faqItems} />
-    <VideoObjectSchema
-      name="AI Diagram Maker Demo - Create Diagrams with Natural Language"
-      description="Watch how AI Diagram Maker transforms natural language descriptions into professional software architecture diagrams in seconds."
-      thumbnailUrl="https://i.ytimg.com/vi/iU6p9yy_2Ng/maxresdefault.jpg"
-      uploadDate="2024-01-15T00:00:00Z"
-      embedUrl="https://www.youtube.com/embed/iU6p9yy_2Ng"
-      duration="PT2M30S"
+    
+    <!-- Hero Widget ******************* -->
+
+    <Hero
+      actions={[
+        {
+          variant: 'primary',
+          text: 'Start Diagramming',
+          href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
+          icon: 'tabler:arrow-right',
+        },
+        { text: 'Watch Demo', href: '#demo' },
+      ]}
+      image={{ 
+        src: '~/assets/images/product-animation.mp4', 
+        alt: 'AI Diagram Maker Demo - API Diagram Creation',
+        isVideo: true,
+        poster: '~/assets/images/product-animation-poster.png',
+        priority: true,
+        quality: 'high'
+      }}
+    >
+      <Fragment slot="title">
+        AI-Powered Diagram Generation
+      </Fragment>
+
+      <Fragment slot="heroTagline">
+        Describe ~ Design ~ Refine
+      </Fragment>
+
+      <Fragment slot="subtitle">
+        Conversational diagram creation for modern development workflows
+      </Fragment>
+    </Hero>
+
+    <!-- Tool Comparison Section **************** -->
+
+    <ToolComparison>
+      <Fragment slot="title">
+        Stop Wasting Time With Diagram Tools
+      </Fragment>
+
+      <Fragment slot="subtitle">
+        From 30 minutes to 20 seconds. See the difference
+      </Fragment>
+
+      <Fragment slot="bg">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-brand-50/30 to-navy-50 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-brand-900/5 dark:to-navy-900/10"></div>
+      </Fragment>
+    </ToolComparison>
+
+    <!-- Features Section - DiagramFeatures Widget **************** -->
+
+    <DiagramFeatures />
+
+    <!-- Demo Section - Demo Widget ******************* -->
+
+    <Demo
+      id="demo"
+      tagline="See It In Action"
+      youtubeId="iU6p9yy_2Ng"
+    >
+      <Fragment slot="bg">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-gray-50 to-slate-100 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-gray-900/5 dark:to-slate-800/10"></div>
+      </Fragment>
+    </Demo>
+
+    <!-- Product Showcase Section - ProductShowcase Widget ******************* -->
+
+    <ProductShowcase
+      id="showcase"
+      tagline="Showcase"
+      title="Professional Diagrams Gallery"
+      subtitle="See the quality and detail of diagrams created with AI Diagram Maker."
+      columns={2}
+      images={[
+        {
+          src: '~/assets/images/product-showcase/order-system-er-example.png',
+          alt: 'E-Commerce Database ER Diagram showing Customers, Orders, Products, and OrderItems entities with relationships',
+          title: 'Database ER Diagram',
+          description: 'Complex entity relationships with proper cardinality and constraints'
+        },
+        {
+          src: '~/assets/images/product-showcase/payment-processing-example.png',
+          alt: 'Payment Processing Microservices Sequence Diagram showing Web Client, Order Service, and Payment Gateway interactions',
+          title: 'Sequence Diagram',
+          description: 'Microservices communication flow with detailed message exchanges'
+        },
+        {
+          src: '~/assets/images/product-showcase/aws-datapipeline-example-1.png',
+          alt: 'AWS Data Processing Pipeline showing data ingestion, ETL processing, and analytics with AWS services',
+          title: 'AWS Data Pipeline',
+          description: 'Cloud architecture diagram with S3, Lambda, and data warehouse integration'
+        },
+        {
+          src: '~/assets/images/product-showcase/order-processing-flowchart-example.png',
+          alt: 'Order and Inventory Processing System flowchart showing complete workflow from order placement to confirmation',
+          title: 'Order Processing Flowchart',
+          description: 'Business process flow with decision points and inventory management logic'
+        }
+      ]}
+    >
+      <Fragment slot="bg">
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-navy-50 dark:bg-gradient-to-br dark:from-brand-900/10 dark:via-slate-900/5 dark:to-navy-900/10"></div>
+      </Fragment>
+    </ProductShowcase>
+
+    <!-- Benefits Section - Features Widget *************** -->
+
+    <Features
+      id="benefits"
+      tagline="Benefits"
+      title="Why Developers Choose Our Diagram IDE"
+      subtitle="Focus on architecture, not tool learning curves. Ship diagrams as fast as you ship code."
+      items={[
+        {
+          title: 'Developer Velocity',
+          description: 'Ship diagrams as fast as you ship code. Focus on architecture, not tool learning curves.',
+          icon: 'tabler:bolt',
+        },
+        {
+          title: 'Git-Native',
+          description: 'Diagram-as-code lives in your repo. Track changes, review diffs, and collaborate through your existing workflow. <span class="inline-flex items-center px-2 py-1 bg-brand-100 dark:bg-brand-900/30 text-brand-800 dark:text-brand-300 text-xs font-medium rounded-full ml-2">Coming Soon</span>',
+          icon: 'tabler:code',
+        },
+        {
+          title: 'Code-to-Diagram',
+          description: 'Import existing code, docs, or notes. AI transforms your development artifacts into visual diagrams.',
+          icon: 'tabler:file-download',
+        },
+        {
+          title: 'Conversational',
+          description: 'Iterate like pair programming. Describe changes in plain English, diagrams created instantly.',
+          icon: 'tabler:message-circle',
+        },
+      ]}
     />
-    <BreadcrumbListSchema items={breadcrumbItems} />
-  </Fragment>
 
-  <!-- Video Resource Hints for Optimal Loading -->
-  <VideoResourceHints 
-    slot="head"
-    videoSrc="~/assets/images/product-animation.mp4"
-    posterSrc="~/assets/images/product-animation-poster.png"
-    priority={true}
-  />
-  
-  <!-- Hero Widget ******************* -->
+    <!-- Testimonials Section ******************* -->
 
-  <Hero
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Start Diagramming',
-        href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
-        icon: 'tabler:arrow-right',
-      },
-      { text: 'Watch Demo', href: '#demo' },
-    ]}
-    image={{ 
-      src: '~/assets/images/product-animation.mp4', 
-      alt: 'AI Diagram Maker Demo - API Diagram Creation',
-      isVideo: true,
-      poster: '~/assets/images/product-animation-poster.png',
-      priority: true,
-      quality: 'high'
-    }}
-  >
-    <Fragment slot="title">
-      AI-Powered Diagram Generation
-    </Fragment>
+    <Testimonials
+      title="Words from real customers"
+      tagline="Testimonials"
+      testimonials={testimonials}
+    >
+      <Fragment slot="bg">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-gray-50 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-slate-900/5 dark:to-gray-900/10"></div>
+      </Fragment>
+    </Testimonials>
 
-    <Fragment slot="heroTagline">
-      Describe ~ Design ~ Refine
-    </Fragment>
+    <!-- FAQ Section ******************* -->
 
-    <Fragment slot="subtitle">
-      Conversational diagram creation for modern development workflows
-    </Fragment>
-  </Hero>
+    <FAQs
+      title="Frequently Asked Questions"
+      subtitle="Learn how AI-powered diagram generation works and why we use D2"
+      tagline="FAQs"
+      classes={{ container: 'max-w-6xl' }}
+      items={faqItems}
+    />
 
-  <!-- Tool Comparison Section **************** -->
+    <!-- CallToAction Widget *********** -->
 
-  <ToolComparison>
-    <Fragment slot="title">
-      Stop Wasting Time With Diagram Tools
-    </Fragment>
+    <CallToAction
+      actions={[
+        {
+          variant: 'primary',
+          text: 'Start designing like you think',
+          href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
+          icon: 'tabler:arrow-right',
+        },
+      ]}
+    >
+      <Fragment slot="title">
+        Ready to Experience the Future of Diagramming?</span>
+      </Fragment>
 
-    <Fragment slot="subtitle">
-      From 30 minutes to 20 seconds. See the difference
-    </Fragment>
+      <Fragment slot="subtitle">
+        Join developers who've discovered the power of conversational diagram creation.<!-- <br class="hidden md:inline" />
+        Start building like you think. -->
+      </Fragment>
 
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-brand-50/30 to-navy-50 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-brand-900/5 dark:to-navy-900/10"></div>
-    </Fragment>
-  </ToolComparison>
-
-  <!-- Features Section - DiagramFeatures Widget **************** -->
-
-  <DiagramFeatures />
-
-  <!-- Demo Section - Demo Widget ******************* -->
-
-  <Demo
-    id="demo"
-    tagline="See It In Action"
-    youtubeId="iU6p9yy_2Ng"
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-gray-50 to-slate-100 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-gray-900/5 dark:to-slate-800/10"></div>
-    </Fragment>
-  </Demo>
-
-  <!-- Product Showcase Section - ProductShowcase Widget ******************* -->
-
-  <ProductShowcase
-    id="showcase"
-    tagline="Showcase"
-    title="Professional Diagrams Gallery"
-    subtitle="See the quality and detail of diagrams created with AI Diagram Maker."
-    columns={2}
-    images={[
-      {
-        src: '~/assets/images/product-showcase/order-system-er-example.png',
-        alt: 'E-Commerce Database ER Diagram showing Customers, Orders, Products, and OrderItems entities with relationships',
-        title: 'Database ER Diagram',
-        description: 'Complex entity relationships with proper cardinality and constraints'
-      },
-      {
-        src: '~/assets/images/product-showcase/payment-processing-example.png',
-        alt: 'Payment Processing Microservices Sequence Diagram showing Web Client, Order Service, and Payment Gateway interactions',
-        title: 'Sequence Diagram',
-        description: 'Microservices communication flow with detailed message exchanges'
-      },
-      {
-        src: '~/assets/images/product-showcase/aws-datapipeline-example-1.png',
-        alt: 'AWS Data Processing Pipeline showing data ingestion, ETL processing, and analytics with AWS services',
-        title: 'AWS Data Pipeline',
-        description: 'Cloud architecture diagram with S3, Lambda, and data warehouse integration'
-      },
-      {
-        src: '~/assets/images/product-showcase/order-processing-flowchart-example.png',
-        alt: 'Order and Inventory Processing System flowchart showing complete workflow from order placement to confirmation',
-        title: 'Order Processing Flowchart',
-        description: 'Business process flow with decision points and inventory management logic'
-      }
-    ]}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-navy-50 dark:bg-gradient-to-br dark:from-brand-900/10 dark:via-slate-900/5 dark:to-navy-900/10"></div>
-    </Fragment>
-  </ProductShowcase>
-
-  <!-- Benefits Section - Features Widget *************** -->
-
-  <Features
-    id="benefits"
-    tagline="Benefits"
-    title="Why Developers Choose Our Diagram IDE"
-    subtitle="Focus on architecture, not tool learning curves. Ship diagrams as fast as you ship code."
-    items={[
-      {
-        title: 'Developer Velocity',
-        description: 'Ship diagrams as fast as you ship code. Focus on architecture, not tool learning curves.',
-        icon: 'tabler:bolt',
-      },
-      {
-        title: 'Git-Native',
-        description: 'Diagram-as-code lives in your repo. Track changes, review diffs, and collaborate through your existing workflow. <span class="inline-flex items-center px-2 py-1 bg-brand-100 dark:bg-brand-900/30 text-brand-800 dark:text-brand-300 text-xs font-medium rounded-full ml-2">Coming Soon</span>',
-        icon: 'tabler:code',
-      },
-      {
-        title: 'Code-to-Diagram',
-        description: 'Import existing code, docs, or notes. AI transforms your development artifacts into visual diagrams.',
-        icon: 'tabler:file-download',
-      },
-      {
-        title: 'Conversational',
-        description: 'Iterate like pair programming. Describe changes in plain English, diagrams created instantly.',
-        icon: 'tabler:message-circle',
-      },
-    ]}
-  />
-
-  <!-- Testimonials Section ******************* -->
-
-  <Testimonials
-    title="Words from real customers"
-    tagline="Testimonials"
-    testimonials={testimonials}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-gray-50 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-slate-900/5 dark:to-gray-900/10"></div>
-    </Fragment>
-  </Testimonials>
-
-  <!-- FAQ Section ******************* -->
-
-  <FAQs
-    title="Frequently Asked Questions"
-    subtitle="Learn how AI-powered diagram generation works and why we use D2"
-    tagline="FAQs"
-    classes={{ container: 'max-w-6xl' }}
-    items={faqItems}
-  />
-
-  <!-- CallToAction Widget *********** -->
-
-  <CallToAction
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Start designing like you think',
-        href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
-        icon: 'tabler:arrow-right',
-      },
-    ]}
-  >
-    <Fragment slot="title">
-      Ready to Experience the Future of Diagramming?</span>
-    </Fragment>
-
-   <Fragment slot="subtitle">
-      Join developers who've discovered the power of conversational diagram creation.<!-- <br class="hidden md:inline" />
-      Start building like you think. -->
-    </Fragment>
-
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"></div>
-    </Fragment>
-  </CallToAction>
+      <Fragment slot="bg">
+        <div class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"></div>
+      </Fragment>
+    </CallToAction>
+  </Layout>
 </PostHogLayout>
