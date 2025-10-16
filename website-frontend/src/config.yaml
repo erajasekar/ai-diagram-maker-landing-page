@@ -19,7 +19,7 @@ metadata:
   openGraph:
     site_name: AI Diagram Generator for Software Architecture, UML & Flowcharts
     images:
-      - url: '~/assets/images/og-social-image.jpeg'
+      - url: '~/assets/images/og-social-image.png'
         width: 1200
         height: 628
     type: website
