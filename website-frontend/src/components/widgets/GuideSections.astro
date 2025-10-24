@@ -1,0 +1,40 @@
+---
+import Image from '~/components/common/Image.astro';
+
+export interface GuideSection {
+  id: string;
+  title: string;
+  subsections: {
+    title: string;
+    description: string;
+    image: string;
+    alt: string;
+  }[];
+}
+
+export interface Props {
+  sections: GuideSection[];
+}
+
+const { sections } = Astro.props;
+---
+
+{
+  sections.map((section) => (
+    <section id={section.id} class="mb-16">
+      <h2 class="text-3xl font-semibold text-gray-900 dark:text-white mb-8 border-b border-gray-200 dark:border-gray-700 pb-4">
+        {section.title}
+      </h2>
+
+      {section.subsections.map((subsection) => (
+        <div class="mb-12">
+          <h3 class="text-2xl font-medium text-gray-800 dark:text-gray-200 mb-4">{subsection.title}</h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">{subsection.description}</p>
+          <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
+            <Image src={subsection.image} alt={subsection.alt} class="w-full rounded-lg shadow-lg" loading="lazy" />
+          </div>
+        </div>
+      ))}
+    </section>
+  ))
+}

@@ -1,0 +1,294 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import GuideSections from '~/components/widgets/GuideSections.astro';
+
+const metadata = {
+  title: 'How to Use AI Diagram Maker - Complete User Guide',
+  description:
+    'Learn how to create, edit, and manage diagrams with AI Diagram Maker. Step-by-step guide covering all features including prompts, code editing, export, workspaces, and more.',
+  keywords:
+    'AI diagram maker tutorial, how to use diagram generator, D2 diagrams guide, AI diagramming tutorial, diagram creation guide',
+};
+
+const sections = [
+  {
+    id: 'creating-diagram-prompt',
+    title: '1. Creating diagram using prompt',
+    subsections: [
+      {
+        title: '1.1 Empty interface without any prompt',
+        description:
+          'Start with our clean, empty interface designed for creating diagrams. This is where you begin your diagram creation journey.',
+        image: '/images/docs/docs1.1.png',
+        alt: 'Empty diagram creation interface',
+      },
+      {
+        title: '1.2 Creating diagram with prompt submission',
+        description:
+          'Enter your diagram description in natural language and click submit to generate your diagram. Our AI understands plain English descriptions.',
+        image: '/images/docs/docs1.2.png',
+        alt: 'Prompt input interface with example',
+      },
+    ],
+  },
+  {
+    id: 'editing-followup',
+    title: '2. Editing it using follow up message',
+    subsections: [
+      {
+        title: '2.1 Editing with follow-up messages',
+        description:
+          'Continue the conversation with the AI by typing what changes you want to make to your diagram. Simply describe the modifications you need.',
+        image: '/images/docs/docs2.1.png',
+        alt: 'Follow-up message editing interface',
+      },
+    ],
+  },
+  {
+    id: 'editing-code',
+    title: '3. Quickly editing it by directly editing d2 code',
+    subsections: [
+      {
+        title: '3.1 Navigate to code mode ',
+        description: 'Switch to code view to directly edit the underlying D2 diagram code.',
+        image: '/images/docs/docs3.1.png',
+        alt: 'Code editing mode interface',
+      },
+      {
+        title: '3.2 Edit Using d2 code',
+        description: 'By editing the D2 diagram code for precise modifications and advanced customization.',
+        image: '/images/docs/docs3.2.png',
+        alt: 'Code editing mode interface',
+      },
+    ],
+  },
+  {
+    id: 'fullscreen-view',
+    title: '4. Looking at diagram in full screen mode',
+    subsections: [
+      {
+        title: '4.1 Navigate to full screen mode',
+        description:
+          'Click the full screen button located in the top-right corner to expand your diagram for better visibility and detailed examination.',
+        image: '/images/docs/docs4.1.png',
+        alt: 'Full screen mode navigation',
+      },
+      {
+        title: '4.2 View diagram in full screen',
+        description: 'Enjoy your diagram in full screen mode for optimal viewing and detailed analysis of your work.',
+        image: '/images/docs/docs4.2.png',
+        alt: 'Full screen diagram view',
+      },
+    ],
+  },
+  {
+    id: 'zoom-controls',
+    title: '5. Zooming in and out',
+    subsections: [
+      {
+        title: '5.1 Zoom controls in full screen mode',
+        description:
+          'Use the zoom in and zoom out buttons in full screen mode to adjust the diagram size for optimal viewing and detailed examination.',
+        image: '/images/docs/docs5.1.png',
+        alt: 'Zoom in and out controls',
+      },
+    ],
+  },
+  {
+    id: 'exporting',
+    title: '6. Exporting to svg or png',
+    subsections: [
+      {
+        title: '6.1 Export options',
+        description:
+          'Download your diagrams in SVG or PNG formats for use in documents, presentations, or web content.',
+        image: '/images/docs/docs6.1.png',
+        alt: 'Export menu with format options',
+      },
+      {
+        title: '6.2 PNG aspect ratios',
+        description:
+          'Choose from multiple aspect ratios for PNG exports: Original Size, 1:1 (Square), 4:3 (Standard), 16:9 (Widescreen), A4 Landscape, A4 Portrait.',
+        image: '/images/docs/docs6.2.png',
+        alt: 'PNG export aspect ratio options',
+      },
+    ],
+  },
+  {
+    id: 'opening-diagrams',
+    title: '7. Opening existing diagrams',
+    subsections: [
+      {
+        title: '7.1 Navigate to open diagram option',
+        description: 'Click the "Open Diagram" option in the top-left menu to browse and access your saved diagrams.',
+        image: '/images/docs/docs7.1.png',
+        alt: 'Open diagram menu option',
+      },
+      {
+        title: '7.2 Diagram library with search',
+        description:
+          'Browse your diagram collection with a search bar to quickly find and open previously created diagrams.',
+        image: '/images/docs/docs7.2.png',
+        alt: 'Diagram library with search',
+      },
+    ],
+  },
+  {
+    id: 'dashboard-view',
+    title: '8. Going to dashboard to see all diagrams',
+    subsections: [
+      {
+        title: '8.1 Navigate to dashboard',
+        description:
+          'Access the dashboard from the top navigation to view all your created diagrams and manage your workspace.',
+        image: '/images/docs/docs8.1.png',
+        alt: 'Dashboard navigation option',
+      },
+      {
+        title: '8.2 View recent diagrams',
+        description: 'View your recently created diagrams in the dashboard for quick access and continued editing.',
+        image: '/images/docs/docs8.2.png',
+        alt: 'Recent diagrams in dashboard',
+      },
+    ],
+  },
+  {
+    id: 'creating-workspace',
+    title: '9. Creating new workspace',
+    subsections: [
+      {
+        title: '9.1 Navigate to dashboard section',
+        description: 'Go to the dashboard section to access workspace management features.',
+        image: '/images/docs/docs9.1.png',
+        alt: 'Dashboard section navigation',
+      },
+      {
+        title: '9.2 Create workspace option',
+        description:
+          'Find and click the option to create a new workspace for organizing your diagrams by project or category.',
+        image: '/images/docs/docs9.2.png',
+        alt: 'Create new workspace option',
+      },
+      {
+        title: '9.3 Switch between workspaces',
+        description: 'Easily switch between different workspaces to manage multiple diagram collections separately.',
+        image: '/images/docs/docs9.3.png',
+        alt: 'Workspace switching interface',
+      },
+    ],
+  },
+  {
+    id: 'selecting-workspace',
+    title: '10. Selecting workspace when creating diagrams to organize diagrams by workspace',
+    subsections: [
+      {
+        title: '10.1 Select workspace during creation',
+        description:
+          'When creating a new diagram, choose from your existing workspaces to keep your work organized by project or category.',
+        image: '/images/docs/docs10.1.png',
+        alt: 'Workspace selection during diagram creation',
+      },
+      {
+        title: '10.2 Edit diagram name',
+        description:
+          'Customize your diagram name in the top-left corner for better organization within your selected workspace.',
+        image: '/images/docs/docs10.2.png',
+        alt: 'Diagram name editing option',
+      },
+    ],
+  },
+  {
+    id: 'version-navigation',
+    title: '11. Navigating to previous version of diagram',
+    subsections: [
+      {
+        title: '11.1 Version navigation controls for paid users',
+        description:
+          'Use the version control buttons to navigate back and forth through previous versions of your diagram. This is a paid feature.',
+        image: '/images/docs/docs11.1.png',
+        alt: 'Version navigation controls',
+      },
+    ],
+  },
+  {
+    id: 'revert-version',
+    title: '12. Reverting to older version',
+    subsections: [
+      {
+        title: '12.1 Revert option for paid users',
+        description:
+          'Return to a previous version of your diagram. This feature clears chat history and is available for paid users only.',
+        image: '/images/docs/docs12.1.png',
+        alt: 'Revert to older version option',
+      },
+    ],
+  },
+  {
+    id: 'upload-creation',
+    title: '13. Creating diagram by uploading image or document',
+    subsections: [
+      {
+        title: '13.1 Upload and generate',
+        description: 'Upload an image or document, add a prompt, and generate a diagram based on the visual content.',
+        image: '/images/docs/docs13.1.png',
+        alt: 'Upload interface for diagram creation',
+      },
+    ],
+  },
+  {
+    id: 'clear-chat-history',
+    title: '14. Clear chat history',
+    subsections: [
+      {
+        title: '14.1 Clear history option',
+        description:
+          'Clear your chat history while preserving the diagram to reduce token usage. This option is available in code mode.',
+        image: '/images/docs/docs14.1.png',
+        alt: 'Clear chat history option',
+      },
+    ],
+  },
+  {
+    id: 'account-credits',
+    title: '15. Clicking at user profile account to see available credits',
+    subsections: [
+      {
+        title: '15.1 Navigate to account section',
+        description: 'Click your profile icon in the top navigation to access the account menu options.',
+        image: '/images/docs/docs15.1.png',
+        alt: 'Profile icon navigation',
+      },
+      {
+        title: '15.2 View account details',
+        description:
+          'Select "Account" from the menu to view your account details including email, current plan, available credits, account status, and last updated information.',
+        image: '/images/docs/docs15.2.png',
+        alt: 'Account details and credits view',
+      },
+    ],
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">How to Use AI Diagram Maker</h1>
+      <p class="text-xl text-gray-600 dark:text-gray-300">
+        Master all the features of our AI-powered diagram creation tool with this comprehensive guide.
+      </p>
+    </div>
+
+    <GuideSections sections={sections} />
+
+    <div class="text-center mt-16">
+      <p class="text-gray-600 dark:text-gray-300 mb-4">Need more help? Check out our FAQ or contact support.</p>
+      <a
+        href="/contact"
+        class="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors"
+      >
+        Get Support
+      </a>
+    </div>
+  </div>
+</Layout>
