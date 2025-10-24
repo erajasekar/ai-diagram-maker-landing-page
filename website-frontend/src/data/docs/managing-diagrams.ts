@@ -1,4 +1,4 @@
-import type { GuideSection } from '~/components/widgets/GuideSections.astro';
+import type { GuideSection } from '~/components/widgets/guide-sections/types';
 
 export const managingDiagramsSections: GuideSection[] = [
     {

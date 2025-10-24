@@ -1,4 +1,4 @@
-import type { GuideSection } from '~/components/widgets/GuideSections.astro';
+import type { GuideSection } from '~/components/widgets/guide-sections/types';
 import { diagramCreationSections } from './diagram-creation';
 import { viewingExportingSections } from './viewing-exporting';
 import { managingDiagramsSections } from './managing-diagrams';
