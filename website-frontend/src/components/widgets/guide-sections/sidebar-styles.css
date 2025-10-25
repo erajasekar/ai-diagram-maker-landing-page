@@ -536,15 +536,31 @@
     }
 
     .section-navigation {
-        flex-direction: column;
+        flex-direction: row;
         gap: 1rem;
+        justify-content: space-between;
     }
 
     .nav-button {
         justify-content: center;
+        padding: 0.5rem;
+        min-width: 40px;
+        width: 40px;
+        height: 40px;
+        font-size: 0;
+        border-radius: 50%;
+    }
+
+    .nav-button span {
+        display: none;
+    }
+
+    .nav-button svg {
+        width: 1.25rem;
+        height: 1.25rem;
     }
 
     .next-button {
-        margin-left: 0;
+        margin-left: auto;
     }
 }
