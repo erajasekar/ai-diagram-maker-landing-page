@@ -1,6 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import GuideSections from '~/components/widgets/guide-sections/index.astro';
+import SidebarGuide from '~/components/widgets/guide-sections/SidebarGuide.astro';
 import { allDocSections } from '~/data/docs';
 
 const metadata = {
@@ -15,24 +15,5 @@ const sections = allDocSections;
 ---
 
 <Layout metadata={metadata}>
-  <div class="max-w-4xl mx-auto px-4 py-8">
-    <div class="text-center mb-12">
-      <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">How to Use AI Diagram Maker</h1>
-      <p class="text-xl text-gray-600 dark:text-gray-300">
-        Master all the features of our AI-powered diagram creation tool with this comprehensive guide.
-      </p>
-    </div>
-
-    <GuideSections sections={sections} />
-
-    <div class="text-center mt-16">
-      <p class="text-gray-600 dark:text-gray-300 mb-4">Need more help? Check out our FAQ or contact support.</p>
-      <a
-        href="/contact"
-        class="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors"
-      >
-        Get Support
-      </a>
-    </div>
-  </div>
+  <SidebarGuide sections={sections} />
 </Layout>
