@@ -11,8 +11,17 @@ export const headerData = {
       href: getPermalink('/pricing'),
     },
     {
-      text: 'Contact',
-      href: getPermalink('/contact'),
+      text: 'Support',
+      links: [
+        {
+          text: 'User Guide',
+          href: getPermalink('/docs'),
+        },
+        {
+          text: 'Contact',
+          href: getPermalink('/contact'),
+        }
+      ]
     },
     {
       text: 'Free Tools',
