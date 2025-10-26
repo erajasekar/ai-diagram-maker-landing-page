@@ -1,31 +1,57 @@
 ---
 import Image from '~/components/common/Image.astro';
 import type { GuideSection, Props } from './types.ts';
-import './sidebar-styles.css';
 
 const { sections }: Props = Astro.props;
 ---
 
-<div class="docs-container">
+<style>
+  .content-section {
+    display: none;
+  }
+  .content-section.active {
+    display: block;
+  }
+  .nav-section-button.active {
+    background: linear-gradient(to right, #397e9e, #0fadbc) !important;
+    color: white !important;
+    border-left-color: #0fadbc !important;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3) !important;
+  }
+  .nav-section-button.active svg {
+    color: white !important;
+  }
+  
+  /* Hide scrollbar for sidebar */
+  aside::-webkit-scrollbar {
+    display: none;
+  }
+  aside {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+
+<div class="flex min-h-screen bg-gradient-to-br from-slate-50 to-slate-200 dark:from-gray-900 dark:to-gray-800">
   <!-- Left Sidebar -->
-  <aside class="docs-sidebar">
-    <div class="sidebar-header">
-      <h2 class="sidebar-title">Documentation</h2>
-      <p class="sidebar-subtitle">AI Diagram Maker Guide</p>
+  <aside class="w-80 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 shadow-lg flex flex-col sticky top-0 h-screen overflow-y-auto scrollbar-hide">
+    <div class="p-6 pb-4 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-navy-900 to-brand-600 text-white">
+      <h2 class="text-xl font-bold mb-2">User Guide</h2>
+      <p class="text-sm opacity-90 m-0">Simple, instant, conversational</p>
     </div>
 
-    <nav class="sidebar-nav">
+    <nav class="flex-1 py-4">
       {
         sections.map((section: GuideSection, index: number) => (
-          <div class="nav-section">
+          <div class="mb-1">
             <button
-              class="nav-section-button"
+              class="nav-section-button w-full flex items-center p-4 bg-transparent border-0 text-left cursor-pointer transition-all duration-300 border-l-4 border-transparent hover:bg-gradient-to-r hover:from-navy-900 hover:to-brand-600 hover:text-white hover:border-blue-500 hover:translate-x-1"
               data-section={section.id}
               onclick={`showSection('${section.id}')`}
             >
-              <span class="nav-section-number">{index + 1}</span>
-              <span class="nav-section-title">{section.title.replace(/^\d+\.\s*/, '')}</span>
-              <svg class="nav-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <span class="text-sm font-medium mr-2">{index + 1}</span>
+              <span class="flex-1 text-sm font-medium">{section.title.replace(/^\d+\.\s*/, '')}</span>
+              <svg class="w-4 h-4 text-gray-400 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
               </svg>
             </button>
@@ -34,9 +60,9 @@ const { sections }: Props = Astro.props;
       }
     </nav>
 
-    <div class="sidebar-footer">
-      <a href="/contact" class="support-link">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="p-4 border-t border-gray-200 dark:border-gray-700">
+      <a href="/contact" class="flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
         </svg>
         Need Help?
@@ -45,46 +71,58 @@ const { sections }: Props = Astro.props;
   </aside>
 
   <!-- Main Content Area -->
-  <main class="docs-content">
+  <main class="flex-1 overflow-y-auto bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
     <!-- Welcome Section (shown by default) -->
-    <div id="welcome-section" class="content-section active">
-      <div class="welcome-header">
-        <h1 class="welcome-title">How to Use AI Diagram Maker</h1>
-        <p class="welcome-description">
-          Master all the features of our AI-powered diagram creation tool with this comprehensive guide.
-          Click on any section in the sidebar to get started.
-        </p>
-      </div>
+    <div id="welcome-section" class="content-section active p-8 min-h-screen flex items-center justify-center">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Hero Section -->
+        <div class="mb-12">
+          <div class="inline-flex items-center justify-center w-10 h-10 bg-gradient-to-r from-navy-900 to-brand-600 rounded-full mb-8">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+          </div>
+          <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+            How to use AI Diagram Maker
+          </h1>
+          <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+            Transform your ideas into professional diagrams with our AI-powered tool.
+            Create stunning visuals in seconds with natural language prompts.
+          </p>
+        </div>
 
-      <div class="quick-overview">
-        <h2 class="overview-title">Quick Overview</h2>
-        <div class="overview-grid">
-          <div class="overview-card">
-            <div class="card-icon">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-              </svg>
-            </div>
-            <h3>AI-Powered Creation</h3>
-            <p>Create diagrams using natural language prompts</p>
+        
+
+        <!-- CTA Button -->
+        <div class="flex justify-center">
+          <button
+            class="group flex items-center px-5 py-3 bg-gradient-to-r from-navy-900 to-brand-600 text-white rounded-xl hover:from-navy-800 hover:to-brand-500 transition-all duration-300 text-md font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105"
+            onclick={`showSection('${sections[0].id}')`}
+          >
+            Get Started Now
+            <svg class="w-6 h-6 ml-3 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Stats or additional info -->
+        <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div>
+            <div class="text-2xl font-bold text-gray-900 dark:text-white">1000+</div>
+            <div class="text-sm text-gray-600 dark:text-gray-400">Diagrams Created</div>
           </div>
-          <div class="overview-card">
-            <div class="card-icon">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-              </svg>
-            </div>
-            <h3>Direct Code Editing</h3>
-            <p>Edit D2 code directly for precise control</p>
+          <div>
+            <div class="text-2xl font-bold text-gray-900 dark:text-white">50+</div>
+            <div class="text-sm text-gray-600 dark:text-gray-400">Diagram Types</div>
           </div>
-          <div class="overview-card">
-            <div class="card-icon">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-              </svg>
-            </div>
-            <h3>Multiple Export Formats</h3>
-            <p>Export to SVG, PNG with different aspect ratio</p>
+          <div>
+            <div class="text-2xl font-bold text-gray-900 dark:text-white">24/7</div>
+            <div class="text-sm text-gray-600 dark:text-gray-400">AI Support</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-gray-900 dark:text-white">Free</div>
+            <div class="text-sm text-gray-600 dark:text-gray-400">Basic Plan</div>
           </div>
         </div>
       </div>
@@ -93,27 +131,27 @@ const { sections }: Props = Astro.props;
     <!-- Dynamic Content Sections -->
     {
       sections.map((section: GuideSection) => (
-        <div id={`${section.id}-content`} class="content-section">
-          <div class="section-header">
-            <h1 class="section-title">{section.title}</h1>
-            <p class="section-description">
+        <div id={`${section.id}-content`} class="content-section p-8">
+          <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">{section.title}</h1>
+            <p class="text-gray-600 dark:text-gray-300 text-lg">
               Learn how to {section.title.toLowerCase().replace(/^\d+\.\s*/, '')} with step-by-step instructions.
             </p>
           </div>
 
-          <div class="subsections-container">
+          <div class="space-y-8">
             {
               section.subsections.map((subsection, subIndex: number) => (
-                <div class="subsection-card" style={`animation-delay: ${subIndex * 0.1}s`}>
-                  <div class="subsection-header">
-                    <h3 class="subsection-title">{subsection.title}</h3>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+                  <div class="mb-4">
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">{subsection.title}</h3>
                   </div>
-                  <p class="subsection-description">{subsection.description}</p>
-                  <div class="subsection-image-container">
+                  <p class="text-gray-600 dark:text-gray-300 mb-4">{subsection.description}</p>
+                  <div class="rounded-lg overflow-hidden">
                     <img
                       src={subsection.image}
                       alt={subsection.alt}
-                      class="subsection-image"
+                      class="w-full h-auto"
                       loading="lazy"
                     />
                   </div>
@@ -123,13 +161,13 @@ const { sections }: Props = Astro.props;
           </div>
 
           <!-- Navigation between sections -->
-          <div class="section-navigation">
+          <div class="flex justify-between mt-8">
             {sections.findIndex(s => s.id === section.id) > 0 && (
               <button
-                class="nav-button prev-button"
+                class="flex items-center px-4 py-2 bg-gradient-to-r from-navy-900 to-brand-600 text-white rounded-lg hover:from-navy-800 hover:to-brand-500 transition-all duration-200"
                 onclick={`showSection('${sections[sections.findIndex(s => s.id === section.id) - 1].id}')`}
               >
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                 </svg>
                 Previous
@@ -137,11 +175,11 @@ const { sections }: Props = Astro.props;
             )}
             {sections.findIndex(s => s.id === section.id) < sections.length - 1 && (
               <button
-                class="nav-button next-button"
+                class="flex items-center px-4 py-2 bg-gradient-to-r from-navy-900 to-brand-600 text-white rounded-lg hover:from-navy-800 hover:to-brand-500 transition-all duration-200 ml-auto"
                 onclick={`showSection('${sections[sections.findIndex(s => s.id === section.id) + 1].id}')`}
               >
                 Next
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
               </button>
@@ -180,7 +218,7 @@ const { sections }: Props = Astro.props;
     }
 
     // Smooth scroll to top of content
-    document.querySelector('.docs-content')?.scrollTo({ top: 0, behavior: 'smooth' });
+    document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // Initialize with welcome section
