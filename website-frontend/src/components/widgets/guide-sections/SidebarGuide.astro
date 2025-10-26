@@ -1,5 +1,4 @@
 ---
-import Image from '~/components/common/Image.astro';
 import type { GuideSection, Props } from './types.ts';
 
 const { sections }: Props = Astro.props;
@@ -22,7 +21,6 @@ const { sections }: Props = Astro.props;
     color: white !important;
   }
   
-  /* Hide scrollbar for sidebar */
   aside::-webkit-scrollbar {
     display: none;
   }
@@ -33,7 +31,6 @@ const { sections }: Props = Astro.props;
 </style>
 
 <div class="flex min-h-screen bg-gradient-to-br from-slate-50 to-slate-200 dark:from-gray-900 dark:to-gray-800">
-  <!-- Left Sidebar -->
   <aside class="w-80 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 shadow-lg flex flex-col sticky top-0 h-screen overflow-y-auto scrollbar-hide">
     <div class="p-6 pb-4 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-navy-900 to-brand-600 text-white">
       <h2 class="text-xl font-bold mb-2">User Guide</h2>
@@ -72,10 +69,8 @@ const { sections }: Props = Astro.props;
 
   <!-- Main Content Area -->
   <main class="flex-1 overflow-y-auto bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-    <!-- Welcome Section (shown by default) -->
     <div id="welcome-section" class="content-section active p-8 min-h-screen flex items-center justify-center">
       <div class="max-w-4xl mx-auto text-center">
-        <!-- Hero Section -->
         <div class="mb-12">
           <div class="inline-flex items-center justify-center w-10 h-10 bg-gradient-to-r from-navy-900 to-brand-600 rounded-full mb-8">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -93,7 +88,6 @@ const { sections }: Props = Astro.props;
 
         
 
-        <!-- CTA Button -->
         <div class="flex justify-center">
           <button
             class="group flex items-center px-5 py-3 bg-gradient-to-r from-navy-900 to-brand-600 text-white rounded-xl hover:from-navy-800 hover:to-brand-500 transition-all duration-300 text-md font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105"
@@ -106,7 +100,6 @@ const { sections }: Props = Astro.props;
           </button>
         </div>
 
-        <!-- Stats or additional info -->
         <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div>
             <div class="text-2xl font-bold text-gray-900 dark:text-white">1000+</div>
@@ -128,7 +121,6 @@ const { sections }: Props = Astro.props;
       </div>
     </div>
 
-    <!-- Dynamic Content Sections -->
     {
       sections.map((section: GuideSection) => (
         <div id={`${section.id}-content`} class="content-section p-8">
@@ -178,7 +170,6 @@ const { sections }: Props = Astro.props;
             }
           </div>
 
-          <!-- Navigation between sections -->
           <div class="flex justify-between mt-8">
             {sections.findIndex(s => s.id === section.id) > 0 && (
               <button
@@ -211,21 +202,17 @@ const { sections }: Props = Astro.props;
 
 <script>
   function showSection(sectionId: string) {
-    // Hide all content sections
     document.querySelectorAll('.content-section').forEach(section => {
       section.classList.remove('active');
     });
 
-    // Show selected section
     const targetSection = document.getElementById(`${sectionId}-content`);
     if (targetSection) {
       targetSection.classList.add('active');
     } else {
-      // Show welcome section if no specific section found
       document.getElementById('welcome-section')?.classList.add('active');
     }
 
-    // Update sidebar active state
     document.querySelectorAll('.nav-section-button').forEach(button => {
       button.classList.remove('active');
     });
@@ -235,15 +222,12 @@ const { sections }: Props = Astro.props;
       activeButton.classList.add('active');
     }
 
-    // Smooth scroll to top of content
     document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Initialize with welcome section
   document.addEventListener('DOMContentLoaded', () => {
     showSection('welcome');
   });
 
-  // Make function globally available
   (window as any).showSection = showSection;
 </script>
