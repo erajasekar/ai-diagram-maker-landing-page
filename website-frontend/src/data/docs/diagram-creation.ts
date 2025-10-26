@@ -4,6 +4,7 @@ export const diagramCreationSections: GuideSection[] = [
     {
         id: 'diagram-creation',
         title: 'Diagram Creation',
+        description: 'Master the art of creating stunning diagrams from simple text descriptions. Learn how to transform your ideas into professional visuals using our AI-powered platform.',
         subsections: [
             {
                 title: '1.1 Home page access',
@@ -50,6 +51,7 @@ export const diagramCreationSections: GuideSection[] = [
     {
         id: 'editing-options',
         title: 'Editing Options',
+        description: 'Discover powerful editing tools to refine and perfect your diagrams. Make precise adjustments, add details, and customize your creations with intuitive controls.',
         subsections: [
             {
                 title: '2.1 Enter editing message',
@@ -66,20 +68,38 @@ export const diagramCreationSections: GuideSection[] = [
             {
                 title: '2.3 Navigate to code mode',
                 description: 'Switch to code view to directly edit the underlying D2 diagram code for maximum control and precision. This mode gives you access to the raw D2 syntax, allowing you to make fine-tuned adjustments that may not be possible through natural language prompts. Perfect for advanced users who want complete customization of their diagrams.',
-                image: '/images/docs/docs3.1.png',
+                image: '/images/docs/docs2.3.png',
                 alt: 'Code editing mode interface',
             },
             {
                 title: '2.4 Edit Using d2 code',
                 description: 'Take full control by editing the D2 diagram code directly for precise modifications and advanced customization. Leverage the power of D2\'s syntax to create complex layouts, custom styling, and intricate relationships that go beyond what natural language can achieve. This approach is ideal for technical diagrams requiring exact specifications and professional presentation.',
-                image: '/images/docs/docs3.2.png',
+                image: '/images/docs/docs2.4.png',
                 alt: 'Code editing mode interface',
             },
             {
                 title: '2.5 Copy D2 code to external sites',
-                description: 'You can copy the generated D2 code and paste it into external D2 visualization tools to view and share your diagrams. Popular options include the [official D2 playground](https://d2lang.com/tour/) and the [interactive editor](https://play.d2lang.com/).',
+                description: 'You can copy the generated D2 code and paste it into external D2 visualization tools to view and share your diagrams. Popular options include:',
                 image: '',
                 alt: '',
+                links: [
+                    {
+                        text: 'Official D2 Playground',
+                        url: 'https://d2lang.com/tour/'
+                    },
+                    {
+                        text: 'Interactive Editor',
+                        url: 'https://play.d2lang.com/'
+                    },
+                    {
+                        text: 'D2 GitHub Repository',
+                        url: 'https://github.com/terrastruct/d2'
+                    },
+                    {
+                        text: 'D2 Documentation',
+                        url: 'https://d2lang.com/'
+                    }
+                ]
             },
         ],
     },
