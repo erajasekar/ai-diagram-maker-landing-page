@@ -66,7 +66,7 @@ export const managingDiagramsSections: GuideSection[] = [
                 alt: 'Create new workspace option',
             },
             {
-                title: '7.3 How do I switch between workspaces?',
+                title: '7.3 How do I filter diagrams by workspace?',
                 description: 'Filter diagrams by workspace to manage multiple collections separately. Work on different projects without mixing diagrams.',
                 image: '/images/docs/docs7.3.png',
                 alt: 'Workspace switching interface',
@@ -79,7 +79,7 @@ export const managingDiagramsSections: GuideSection[] = [
                 alt: 'Workspace selection during diagram creation',
             },
             {
-                title: '7.5 How do I rename a diagram?',
+                title: '7.5 How do I change title of a diagram?',
                 description:
                     'Click the diagram title in the top-left corner to edit. Use descriptive names for better organization and searchability.',
                 image: '/images/docs/docs7.5.png',

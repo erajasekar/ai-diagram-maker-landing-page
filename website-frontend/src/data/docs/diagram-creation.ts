@@ -79,7 +79,7 @@ export const diagramCreationSections: GuideSection[] = [
             },
             {
                 title: '2.5 Where can I learn more about D2?',
-                description: 'Copy the generated D2 code and paste it into external D2 visualization tools. Popular resources include:',
+                description: 'You can enhance your diagrams by learning D2 syntax or embed them directly in your documentation:',
                 image: '',
                 alt: '',
                 links: [
@@ -88,7 +88,7 @@ export const diagramCreationSections: GuideSection[] = [
                         url: 'https://d2lang.com/'
                     },
                     {
-                        text: 'D2 plugins to embed D2 diagrams',
+                        text: 'D2 Plugins - Embed D2 diagrams',
                         url: 'https://github.com/terrastruct/d2?tab=readme-ov-file#community-plugins'
                     }
                 ]
