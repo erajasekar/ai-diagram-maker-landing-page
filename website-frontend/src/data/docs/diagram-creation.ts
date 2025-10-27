@@ -28,7 +28,7 @@ export const diagramCreationSections: GuideSection[] = [
                 alt: 'Prompt input interface with example',
             },
             {
-                title: '1.4 What happens after I submit my text prompt?',
+                title: '1.4 How does the AI generate my diagram?',
                 description:
                     'Your text description transforms into a professional diagram in seconds with proper spacing, connections, and styling. The result is ready for further refinement or direct use.',
                 image: '/images/docs/docs1.4.png',
@@ -60,7 +60,7 @@ export const diagramCreationSections: GuideSection[] = [
                 alt: 'Follow-up message editing interface',
             },
             {
-                title: '2.2 What happens after I submit editing instructions?',
+                title: '2.2 How does the AI apply my edits?',
                 description: 'The AI processes your editing message and generates the updated diagram. The system remembers your diagram\'s context and applies intelligent refinements.',
                 image: '/images/docs/docs2.2.png',
                 alt: 'Follow-up message editing interface',
