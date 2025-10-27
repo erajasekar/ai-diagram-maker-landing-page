@@ -3,7 +3,7 @@ import type { GuideSection } from '~/components/widgets/guide-sections/types';
 export const diagramCreationSections: GuideSection[] = [
     {
         id: 'diagram-creation',
-        title: 'Diagram Creation',
+        title: 'How to Create Diagrams',
         description: 'Create professional diagrams from text descriptions or images using AI.',
         subsections: [
             {
