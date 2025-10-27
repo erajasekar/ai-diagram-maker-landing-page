@@ -24,7 +24,7 @@ export const advancedFeaturesSections: GuideSection[] = [
     },
     {
         id: 'account-credits',
-        title: 'Account',
+        title: 'Manage Account',
         description: 'Manage your account settings and track your usage. Learn about credits, billing, and account management features available to premium users.',
         subsections: [
             {
@@ -34,7 +34,7 @@ export const advancedFeaturesSections: GuideSection[] = [
                 alt: 'Profile icon navigation',
             },
             {
-                title: '9.2 View account details',
+                title: '9.2 View account usage',
                 description:
                     'Select "Account" from the menu to view your account details including email, current plan, available credits, account status, and last updated information. This comprehensive dashboard shows your usage statistics, billing history, and account health. Monitor your credits and plan details to ensure uninterrupted service.',
                 image: '/images/docs/docs9.2.png',
@@ -44,7 +44,7 @@ export const advancedFeaturesSections: GuideSection[] = [
     },
     {
         id: 'user-tips',
-        title: 'User Tips',
+        title: 'Tips and Tricks',
         description: 'Discover helpful tips and best practices for getting the most out of our diagram creation tool. Learn shortcuts and techniques to enhance your productivity.',
         subsections: [
             {

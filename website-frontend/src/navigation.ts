@@ -15,7 +15,7 @@ export const headerData = {
       links: [
         {
           text: 'User Guide',
-          href: getPermalink('/docs'),
+          href: getPermalink('/user-guide'),
         },
         {
           text: 'Contact',
@@ -77,7 +77,7 @@ export const footerData = {
       links: [
         { text: 'Contact', href: getPermalink('/contact') },
         { text: 'Discord Community', href: 'https://discord.gg/jadEKsDY' },
-        { text: 'Docs', href: getPermalink('/docs') },
+        { text: 'Docs', href: getPermalink('/user-guide') },
         { text: 'Community Forum', href: '#' },
         { text: 'Professional Services', href: '#' },
       ],

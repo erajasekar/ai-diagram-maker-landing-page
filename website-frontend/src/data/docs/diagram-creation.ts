@@ -4,24 +4,24 @@ export const diagramCreationSections: GuideSection[] = [
     {
         id: 'diagram-creation',
         title: 'Diagram Creation',
-        description: 'Master the art of creating stunning diagrams from simple text descriptions. Learn how to transform your ideas into professional visuals using our AI-powered platform.',
+        description: 'Learn how to create diagrams effortlessly using our AI-powered tool. Follow these steps to generate professional diagrams from simple text descriptions or image uploads.',
         subsections: [
             {
-                title: '1.1 Home page access',
+                title: '1.1 Getting Started',
                 description:
                     'Start your diagram creation journey from our home page. Click "Get Started" in the navigation bar or use the prominent "Start Diagramming" button to begin. The system will guide you through a secure login process to access all features and ensure your work is saved to your personal account.',
                 image: '/images/docs/docs1.1.png',
                 alt: 'Home page with Get Started options',
             },
             {
-                title: '1.2 Empty canvas interface',
+                title: '1.2 Diagram creation conversation interface',
                 description:
                     'After login, you\'re presented with a clean, empty canvas ready for your creative input. This distraction-free environment provides all the tools you need while maintaining focus on your diagram creation. The interface is designed to be intuitive, with clear prompts and helpful guidance for first-time users.',
                 image: '/images/docs/docs1.2.png',
                 alt: 'Empty canvas interface',
             },
             {
-                title: '1.3 Creating diagram with prompt submission',
+                title: '1.3 Creating diagram from prompt',
                 description:
                     'Simply type your diagram requirements in natural language - describe the relationships, components, and layout you need. Our advanced AI interprets your description and generates professional diagrams instantly, supporting complex workflows, system architectures, and data flows with intelligent auto-layout. No technical expertise required - just describe what you want to visualize.',
                 image: '/images/docs/docs1.3.png',
@@ -35,7 +35,7 @@ export const diagramCreationSections: GuideSection[] = [
                 alt: 'Generated diagram result',
             },
             {
-                title: '1.5 Upload image and type prompt',
+                title: '1.5 Create diagram from image',
                 description: 'Upload an image or document and add a descriptive prompt to initiate the diagram creation process. This feature allows you to digitize hand-drawn sketches, import from other tools, or recreate diagrams from photos and scanned documents by providing both visual input and textual guidance.',
                 image: '/images/docs/docs1.5.png',
                 alt: 'Upload interface for diagram creation',
@@ -78,26 +78,18 @@ export const diagramCreationSections: GuideSection[] = [
                 alt: 'Code editing mode interface',
             },
             {
-                title: '2.5 Copy D2 code to external sites',
+                title: '2.5 D2 resources',
                 description: 'You can copy the generated D2 code and paste it into external D2 visualization tools to view and share your diagrams. Popular options include:',
                 image: '',
                 alt: '',
                 links: [
                     {
-                        text: 'Official D2 Playground',
-                        url: 'https://d2lang.com/tour/'
-                    },
-                    {
-                        text: 'Interactive Editor',
-                        url: 'https://play.d2lang.com/'
-                    },
-                    {
-                        text: 'D2 GitHub Repository',
-                        url: 'https://github.com/terrastruct/d2'
-                    },
-                    {
-                        text: 'D2 Documentation',
+                        text: 'D2 Language Reference',
                         url: 'https://d2lang.com/'
+                    },
+                    {
+                        text: 'D2 plugins to embed D2 diagrams',
+                        url: 'https://github.com/terrastruct/d2?tab=readme-ov-file#community-plugins'
                     }
                 ]
             },

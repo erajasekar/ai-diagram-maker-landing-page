@@ -66,24 +66,24 @@ export const managingDiagramsSections: GuideSection[] = [
                 alt: 'Create new workspace option',
             },
             {
-                title: '7.3 Switch between workspaces',
-                description: 'Easily switch between different workspaces to manage multiple diagram collections separately. This flexibility allows you to work on different projects or categories without mixing diagrams. Seamlessly transition between contexts while maintaining organization and focus on specific work areas.',
+                title: '7.3 Filter diagram by workspaces',
+                description: 'Easily filter diagrams by their associated workspaces to manage multiple diagram collections separately. This flexibility allows you to work on different projects or categories without mixing diagrams. Seamlessly transition between contexts while maintaining organization and focus on specific work areas.',
                 image: '/images/docs/docs7.3.png',
                 alt: 'Workspace switching interface',
             },
             {
-                title: '7.4 Select workspace during creation',
+                title: '7.4 Select workspace for diagram',
                 description:
                     'When creating a new diagram, choose from your existing workspaces to keep your work organized by project or category. This ensures each diagram is automatically filed in the appropriate location, making future retrieval and management much easier. Maintain a clean, logical structure from the moment of creation.',
                 image: '/images/docs/docs7.4.png',
                 alt: 'Workspace selection during diagram creation',
             },
             {
-                title: '7.5 Edit diagram name',
+                title: '7.5  Edit diagram title',
                 description:
-                    'Customize your diagram name in the top-left corner for better organization within your selected workspace. Choose descriptive, meaningful names that make it easy to identify diagrams at a glance. Good naming conventions improve searchability and help team members understand diagram content quickly.',
+                    'Customize your diagram title in the top-left corner for better organization within your selected workspace. Choose descriptive, meaningful titles that make it easy to identify diagrams at a glance. Good naming conventions improve searchability and help team members understand diagram content quickly.',
                 image: '/images/docs/docs7.5.png',
-                alt: 'Diagram name editing option',
+                alt: 'Diagram title editing option',
             },
         ],
     },
