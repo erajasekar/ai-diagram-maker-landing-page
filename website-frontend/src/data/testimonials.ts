@@ -26,4 +26,11 @@ export const testimonials: Testimonial[] = [
     image: '/images/testimonials/dhineshwar-thangavelan.jpg',
     highlight: 'quickly give a snapshot from whatever I throw at it',
   },
+  {
+    testimonial: 'Honestly, this AI diagram tool has been a game-changer for me and my team. We used to spend hours trying to make sense of complex systems in other design tools, but now it only takes minutes — and the diagrams look way cleaner and more professional. It seriously feels like we\'ve got a designer working right alongside us.',
+    name: 'Riazuddin Mohideen',
+    job: 'Riazuddin Mohideen',
+    image: '/images/testimonials/riazuddin-mohideen.jpg',
+    highlight: 'only takes minutes — and the diagrams look way cleaner and more professional',
+  },
 ];
