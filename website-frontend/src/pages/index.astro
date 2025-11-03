@@ -25,8 +25,10 @@ import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro
 
 const metadata = {
   title: 'Generate Software Architecture & Flow Diagrams with AI | AI Diagram Maker',
-  description: 'Create professional software architecture, UML, and flow diagrams in seconds with AI. Just type your idea in plain English no drag-and-drop required.',
-  keywords: 'AI diagram generator, software architecture diagrams, D2 diagrams, diagram as code, flow chart maker, UML diagram generator, AI diagramming tool, sequence diagram maker, architecture visualization, natural language to diagram, conversational diagramming, diagram IDE, developer tools, D2 language, declarative diagramming, PlantUML alternative, Mermaid alternative, infrastructure diagrams, system architecture, microservices diagrams, database schema diagrams, AI-powered visualization, code to diagram, text to diagram converter, automatic diagram generation, AI architecture tool',
+  description:
+    'Create professional software architecture, UML, and flow diagrams in seconds with AI. Just type your idea in plain English no drag-and-drop required.',
+  keywords:
+    'AI diagram generator, software architecture diagrams, D2 diagrams, diagram as code, flow chart maker, UML diagram generator, AI diagramming tool, sequence diagram maker, architecture visualization, natural language to diagram, conversational diagramming, diagram IDE, developer tools, D2 language, declarative diagramming, PlantUML alternative, Mermaid alternative, infrastructure diagrams, system architecture, microservices diagrams, database schema diagrams, AI-powered visualization, code to diagram, text to diagram converter, automatic diagram generation, AI architecture tool',
   ignoreTitleTemplate: true,
 };
 
@@ -34,44 +36,50 @@ const metadata = {
 const faqItems = [
   {
     title: 'How does AI generate diagrams from text?',
-    description: 'Our AI agent uses advanced language models to understand your natural language descriptions and converts them into structured diagram code. The AI analyzes your requirements, identifies components and relationships, then generates clean D2 code that represents your architecture visually.',
+    description:
+      'Our AI agent uses advanced language models to understand your natural language descriptions and converts them into structured diagram code. The AI analyzes your requirements, identifies components and relationships, then generates clean D2 code that represents your architecture visually.',
   },
   {
     title: 'What is D2 and why do you use it?',
-    description: 'D2 (Declarative Diagramming) is a modern diagram-as-code language that\'s perfect for AI generation. We chose D2 because it has simple, intuitive syntax that\'s easy for AI to generate, powerful automatic layout engines that handle positioning and alignment, flexible styling and theming options, and integrations with popular tools like Confluence, Obsidian, and many developer workflows.',
+    description:
+      "D2 (Declarative Diagramming) is a modern diagram-as-code language that's perfect for AI generation. We chose D2 because it has simple, intuitive syntax that's easy for AI to generate, powerful automatic layout engines that handle positioning and alignment, flexible styling and theming options, and integrations with popular tools like Confluence, Obsidian, and many developer workflows.",
   },
   {
     title: 'Can I edit the generated diagrams?',
-    description: 'Absolutely! You can switch to code view to see and edit the underlying D2 code directly, or simply chat with the AI to request changes in natural language. The AI understands context and can modify existing diagrams based on your feedback, making iterative improvements easy.',
+    description:
+      'Absolutely! You can switch to code view to see and edit the underlying D2 code directly, or simply chat with the AI to request changes in natural language. The AI understands context and can modify existing diagrams based on your feedback, making iterative improvements easy.',
   },
   {
     title: 'What types of diagrams can I create?',
-    description: 'You can create any type of software architecture diagram including system architecture, microservices, database schemas, network diagrams, flowcharts, sequence diagrams, and more. The AI is trained to understand various architectural patterns and can generate appropriate visual representations.',
+    description:
+      'You can create any type of software architecture diagram including system architecture, microservices, database schemas, network diagrams, flowcharts, sequence diagrams, and more. The AI is trained to understand various architectural patterns and can generate appropriate visual representations.',
   },
   {
     title: 'Do I need to learn D2 syntax?',
-    description: 'Not at all! The AI handles all the D2 code generation for you. You just describe what you want in plain English. However, if you want to make manual tweaks, D2\'s syntax is very readable and easy to learn. You can reference the D2 documentation for advanced customizations.',
+    description:
+      "Not at all! The AI handles all the D2 code generation for you. You just describe what you want in plain English. However, if you want to make manual tweaks, D2's syntax is very readable and easy to learn. You can reference the D2 documentation for advanced customizations.",
   },
   {
     title: 'How does this compare to traditional diagramming tools?',
-    description: 'Traditional tools require manual drag-and-drop, complex UI navigation, and design skills. Our AI approach lets you focus on the architecture itself rather than tool mechanics. You get professional-looking diagrams instantly, with automatic layout and styling, plus the ability to iterate through conversation rather than manual editing.',
+    description:
+      'Traditional tools require manual drag-and-drop, complex UI navigation, and design skills. Our AI approach lets you focus on the architecture itself rather than tool mechanics. You get professional-looking diagrams instantly, with automatic layout and styling, plus the ability to iterate through conversation rather than manual editing.',
+  },
+  {
+    title: 'Can I generate diagrams from my code repository?',
+    description:
+      'Yes! Our Code to Diagram feature can analyze GitHub public repositories and automatically generate architecture diagrams. Simply provide a public GitHub repository URL and AI will visualize the codebase structure. Note: This feature currently works only with public repositories, not private ones.',
   },
 ];
 
 // Breadcrumb items for navigation
-const breadcrumbItems = [
-  { name: 'Home', url: '/' },
-];
+const breadcrumbItems = [{ name: 'Home', url: '/' }];
 ---
 
 <Layout metadata={metadata}>
   <!-- Structured Data for SEO -->
   <Fragment slot="structured-data">
     <WebSiteSchema />
-    <SoftwareApplicationSchema 
-      name="AI Diagram Maker"
-      description={metadata.description}
-    />
+    <SoftwareApplicationSchema name="AI Diagram Maker" description={metadata.description} />
     <FAQPageSchema items={faqItems} />
     <VideoObjectSchema
       name="AI Diagram Maker Demo - Create Diagrams with Natural Language"
@@ -85,13 +93,13 @@ const breadcrumbItems = [
   </Fragment>
 
   <!-- Video Resource Hints for Optimal Loading -->
-  <VideoResourceHints 
+  <VideoResourceHints
     slot="head"
     videoSrc="~/assets/images/product-animation.mp4"
     posterSrc="~/assets/images/product-animation-poster.png"
     priority={true}
   />
-  
+
   <!-- Hero Widget ******************* -->
 
   <Hero
@@ -104,42 +112,34 @@ const breadcrumbItems = [
       },
       { text: 'Watch Demo', href: '#demo' },
     ]}
-    image={{ 
-      src: '~/assets/images/product-animation.mp4', 
+    image={{
+      src: '~/assets/images/product-animation.mp4',
       alt: 'AI Diagram Maker Demo - API Diagram Creation',
       isVideo: true,
       poster: '~/assets/images/product-animation-poster.png',
       priority: true,
-      quality: 'high'
+      quality: 'high',
     }}
   >
-    <Fragment slot="title">
-      AI-Powered Diagram Generation
-    </Fragment>
+    <Fragment slot="title"> AI-Powered Diagram Generation </Fragment>
 
-    <Fragment slot="heroTagline">
-      Describe ~ Design ~ Refine
-    </Fragment>
+    <Fragment slot="heroTagline"> Describe ~ Design ~ Refine </Fragment>
 
-    <Fragment slot="subtitle">
-      Conversational diagram creation for modern development workflows
-    </Fragment>
+    <Fragment slot="subtitle"> Conversational diagram creation for modern development workflows </Fragment>
   </Hero>
 
-  
   <!-- Tool Comparison Section **************** -->
 
   <ToolComparison>
-    <Fragment slot="title">
-      Stop Wasting Time With Diagram Tools
-    </Fragment>
+    <Fragment slot="title"> Stop Wasting Time With Diagram Tools </Fragment>
 
-    <Fragment slot="subtitle">
-      From 30 minutes to 20 seconds. See the difference
-    </Fragment>
+    <Fragment slot="subtitle"> From 30 minutes to 20 seconds. See the difference </Fragment>
 
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-brand-50/30 to-navy-50 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-brand-900/5 dark:to-navy-900/10"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-slate-50 via-brand-50/30 to-navy-50 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-brand-900/5 dark:to-navy-900/10"
+      >
+      </div>
     </Fragment>
   </ToolComparison>
 
@@ -149,13 +149,12 @@ const breadcrumbItems = [
 
   <!-- Demo Section - Demo Widget ******************* -->
 
-  <Demo
-    id="demo"
-    tagline="See It In Action"
-    youtubeId="iU6p9yy_2Ng"
-  >
+  <Demo id="demo" tagline="See It In Action" youtubeId="iU6p9yy_2Ng">
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-gray-50 to-slate-100 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-gray-900/5 dark:to-slate-800/10"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-slate-50 via-gray-50 to-slate-100 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-gray-900/5 dark:to-slate-800/10"
+      >
+      </div>
     </Fragment>
   </Demo>
 
@@ -172,30 +171,33 @@ const breadcrumbItems = [
         src: '~/assets/images/product-showcase/order-system-er-example.png',
         alt: 'E-Commerce Database ER Diagram showing Customers, Orders, Products, and OrderItems entities with relationships',
         title: 'Database ER Diagram',
-        description: 'Complex entity relationships with proper cardinality and constraints'
+        description: 'Complex entity relationships with proper cardinality and constraints',
       },
       {
         src: '~/assets/images/product-showcase/payment-processing-example.png',
         alt: 'Payment Processing Microservices Sequence Diagram showing Web Client, Order Service, and Payment Gateway interactions',
         title: 'Sequence Diagram',
-        description: 'Microservices communication flow with detailed message exchanges'
+        description: 'Microservices communication flow with detailed message exchanges',
       },
       {
         src: '~/assets/images/product-showcase/aws-datapipeline-example-1.png',
         alt: 'AWS Data Processing Pipeline showing data ingestion, ETL processing, and analytics with AWS services',
         title: 'AWS Data Pipeline',
-        description: 'Cloud architecture diagram with S3, Lambda, and data warehouse integration'
+        description: 'Cloud architecture diagram with S3, Lambda, and data warehouse integration',
       },
       {
         src: '~/assets/images/product-showcase/order-processing-flowchart-example.png',
         alt: 'Order and Inventory Processing System flowchart showing complete workflow from order placement to confirmation',
         title: 'Order Processing Flowchart',
-        description: 'Business process flow with decision points and inventory management logic'
-      }
+        description: 'Business process flow with decision points and inventory management logic',
+      },
     ]}
   >
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-navy-50 dark:bg-gradient-to-br dark:from-brand-900/10 dark:via-slate-900/5 dark:to-navy-900/10"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-navy-50 dark:bg-gradient-to-br dark:from-brand-900/10 dark:via-slate-900/5 dark:to-navy-900/10"
+      >
+      </div>
     </Fragment>
   </ProductShowcase>
 
@@ -214,13 +216,15 @@ const breadcrumbItems = [
       },
       {
         title: 'Git-Native',
-        description: 'Diagram-as-code lives in your repo. Track changes, review diffs, and collaborate through your existing workflow. <span class="inline-flex items-center px-2 py-1 bg-brand-100 dark:bg-brand-900/30 text-brand-800 dark:text-brand-300 text-xs font-medium rounded-full ml-2">Coming Soon</span>',
+        description:
+          'Diagram-as-code lives in your repo. Track changes, review diffs, and collaborate through your existing workflow. <span class="inline-flex items-center px-2 py-1 bg-brand-100 dark:bg-brand-900/30 text-brand-800 dark:text-brand-300 text-xs font-medium rounded-full ml-2">Coming Soon</span>',
         icon: 'tabler:code',
       },
       {
         title: 'Code-to-Diagram',
-        description: 'Import existing code, docs, or notes. AI transforms your development artifacts into visual diagrams.',
-        icon: 'tabler:file-download',
+        description:
+          'Generate diagrams from GitHub public repositories. AI analyzes your codebase and creates architecture diagrams automatically.',
+        icon: 'tabler:brand-github',
       },
       {
         title: 'Conversational',
@@ -232,13 +236,12 @@ const breadcrumbItems = [
 
   <!-- Testimonials Section ******************* -->
 
-  <Testimonials
-    title="Words from real customers"
-    tagline="Testimonials"
-    testimonials={testimonials}
-  >
+  <Testimonials title="Words from real customers" tagline="Testimonials" testimonials={testimonials}>
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-gray-50 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-slate-900/5 dark:to-gray-900/10"></div>
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-gray-50 dark:bg-gradient-to-br dark:from-slate-900/10 dark:via-slate-900/5 dark:to-gray-900/10"
+      >
+      </div>
     </Fragment>
   </Testimonials>
 
@@ -264,17 +267,18 @@ const breadcrumbItems = [
       },
     ]}
   >
-    <Fragment slot="title">
-      Ready to Experience the Future of Diagramming?</span>
-    </Fragment>
-
-   <Fragment slot="subtitle">
-      Join developers who've discovered the power of conversational diagram creation.<!-- <br class="hidden md:inline" />
-      Start building like you think. -->
-    </Fragment>
-
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"></div>
-    </Fragment>
+    <Fragment slot="title"> Ready to Experience the Future of Diagramming?</Fragment>
   </CallToAction>
+
+  <Fragment slot="subtitle">
+    Join developers who've discovered the power of conversational diagram creation.<!-- <br class="hidden md:inline" />
+      Start building like you think. -->
+  </Fragment>
+
+  <Fragment slot="bg">
+    <div
+      class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"
+    >
+    </div>
+  </Fragment>
 </Layout>
