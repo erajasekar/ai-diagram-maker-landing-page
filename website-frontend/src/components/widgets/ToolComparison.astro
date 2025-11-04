@@ -127,7 +127,7 @@ const aiSteps = [
       <div class="max-w-6xl mx-auto">
         <div class="grid md:grid-cols-2 gap-8">
           <!-- Traditional Tools Column -->
-          <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 border border-slate-200 dark:border-slate-700 intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+          <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 border border-slate-200 dark:border-slate-700 intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade flex flex-col h-full">
             <div class="mb-8">
               <div class="inline-flex items-center gap-2 px-4 py-2 bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300 text-sm font-semibold rounded-full mb-4">
                 <Icon name="tabler:x" class="w-4 h-4" />
@@ -157,10 +157,24 @@ const aiSteps = [
               <div class="text-4xl md:text-5xl font-bold text-red-600 dark:text-red-400">30+ min</div>
               <div class="text-sm font-medium text-muted dark:text-slate-400 mt-2 uppercase tracking-wide">Average Time Per Diagram</div>
             </div>
+             <!-- YouTube Video Embed -->
+            <div class="mt-6 mt-auto">
+              <div class="relative w-full rounded-xl overflow-hidden shadow-lg" style="padding-bottom: 56.25%;">
+                <iframe 
+                  class="absolute top-0 left-0 w-full h-full"
+                  src="https://www.youtube.com/embed/YX8UzRG1zFY" 
+                  title="Traditional Diagram Tool Demo" 
+                  frameborder="0" 
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                  referrerpolicy="strict-origin-when-cross-origin" 
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
           </div>
 
           <!-- AI Diagram Maker Column -->
-          <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 border border-brand-200 dark:border-brand-900/50 intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+          <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 border border-brand-200 dark:border-brand-900/50 intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade flex flex-col h-full">
             <div class="mb-8">
               <div class="inline-flex items-center gap-2 px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 text-sm font-semibold rounded-full mb-4">
                 <Icon name="tabler:sparkles" class="w-4 h-4" />
@@ -220,9 +234,22 @@ const aiSteps = [
               ))}
             </div>
 
-            <div class="mt-8 p-6 bg-gradient-to-br from-green-50 to-brand-50 dark:from-green-900/20 dark:to-brand-900/20 rounded-xl text-center border border-green-200 dark:border-green-900/50">
+            <div class="mt-8 p-6 bg-gradient-to-br from-green-50 to-brand-50 dark:from-green-900/20 dark:to-brand-900/20 rounded-xl text-center border border-green-200 dark:border-green-900/50 mb-5">
               <div class="text-4xl md:text-5xl font-bold text-green-600 dark:text-green-400">20 sec</div>
               <div class="text-sm font-medium text-muted dark:text-slate-400 mt-2 uppercase tracking-wide">Average Time Per Diagram</div>
+            </div>
+            <div class="mt-6 mt-auto">
+              <div class="relative w-full rounded-xl overflow-hidden shadow-lg" style="padding-bottom: 56.25%;">
+                <iframe 
+                  class="absolute top-0 left-0 w-full h-full"
+                  src="https://www.youtube.com/embed/_jz-YH8l5nk" 
+                  title="AI Diagram Maker Demo" 
+                  frameborder="0" 
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                  referrerpolicy="strict-origin-when-cross-origin" 
+                  allowfullscreen>
+                </iframe>
+              </div>
             </div>
           </div>
         </div>
