@@ -8,12 +8,7 @@ interface Props {
   bg?: string;
 }
 
-const {
-  id = 'features',
-  isDark = false,
-  classes = {},
-  bg = await Astro.slots.render('bg'),
-} = Astro.props;
+const { id = 'features', isDark = false, classes = {}, bg = await Astro.slots.render('bg') } = Astro.props;
 
 const features = [
   {
@@ -25,6 +20,11 @@ const features = [
     title: 'Create from attachments',
     description: 'Upload images, documents, or notes. AI transforms them into structured diagrams.',
     icon: 'tabler:file-upload',
+  },
+  {
+    title: 'Code to diagram',
+    description: 'Generate diagrams from GitHub public repositories. Visualize your codebase architecture.',
+    icon: 'tabler:brand-github',
   },
   {
     title: 'Automatic layout & styling',
@@ -64,11 +64,14 @@ const features = [
   bg={bg}
 >
   <Fragment slot="content">
-    Everything you need to visualize complex systems without the complexity of traditional tools. 
-    Create, edit, export, and track changes—all through a simple conversational interface.
+    Everything you need to visualize complex systems without the complexity of traditional tools. Create, edit, export,
+    and track changes—all through a simple conversational interface.
   </Fragment>
 
   <Fragment slot="bg">
-    <div class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"
+    >
+    </div>
   </Fragment>
 </Content>

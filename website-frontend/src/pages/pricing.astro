@@ -11,7 +11,8 @@ import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro
 
 const metadata = {
   title: 'Pricing',
-  description: 'Simple, transparent pricing for AI-powered diagram generation. Start free or upgrade to advanced features.',
+  description:
+    'Simple, transparent pricing for AI-powered diagram generation. Start free or upgrade to advanced features.',
 };
 
 // Pricing data structure
@@ -22,41 +23,46 @@ const pricingPlans = [
     monthlyPrice: 0,
     yearlyPrice: 0,
     items: [
-    {
+      {
         description: 'AI diagram generation',
-        icon: 'tabler:check'
+        icon: 'tabler:check',
       },
       {
         description: 'AI diagram editing',
-        icon: 'tabler:check'
+        icon: 'tabler:check',
       },
       {
         description: 'Export diagram code, svg or png',
-        icon: 'tabler:check'
+        icon: 'tabler:check',
       },
       {
         description: 'Automatic layout and styling',
-        icon: 'tabler:check'
+        icon: 'tabler:check',
       },
       {
         description: 'Create diagram from document',
-        icon: 'tabler:check'
+        icon: 'tabler:check',
       },
       {
-        description: '10 AI credits/month',
+        description: 'Code to diagram (GitHub public repos)',
         icon: 'tabler:check',
-        tooltip: 'Each credit lets you generate or edit a diagram. Simple usage-based pricing.'
+        tooltip: 'Generate diagrams from public GitHub repositories',
+      },
+      {
+        description: '20 AI credits/month',
+        icon: 'tabler:check',
+        tooltip: 'Each credit lets you generate or edit a diagram. Simple usage-based pricing.',
       },
       {
         description: 'No diagram revision history',
         icon: 'tabler:x',
-        isNegative: true
-      }
+        isNegative: true,
+      },
     ],
     callToAction: {
-      text: 'Get Started Free'
+      text: 'Get Started Free',
     },
-    hasRibbon: false
+    hasRibbon: false,
   },
   {
     title: 'Plus',
@@ -67,31 +73,31 @@ const pricingPlans = [
     items: [
       {
         description: 'Everything in Basic',
-        icon: 'tabler:check'
+        icon: 'tabler:check',
       },
       {
-        description: '100 AI credits/month',
+        description: '200 AI credits/month',
         icon: 'tabler:check',
-        tooltip: 'Each credit lets you generate or edit a diagram. Simple usage-based pricing.'
+        tooltip: 'Each credit lets you generate or edit a diagram. Simple usage-based pricing.',
       },
       {
         description: 'Diagram revision history 30 days',
-        icon: 'tabler:check'
+        icon: 'tabler:check',
       },
       {
         description: 'Priority support',
-        icon: 'tabler:check'
+        icon: 'tabler:check',
       },
       {
         description: 'Early access to new features',
-        icon: 'tabler:check'
-      }
+        icon: 'tabler:check',
+      },
     ],
     callToAction: {
-      text: 'Get Plus'
+      text: 'Get Plus',
     },
     hasRibbon: true,
-    ribbonTitle: 'Most Popular'
+    ribbonTitle: 'Most Popular',
   },
   {
     title: 'Max',
@@ -102,51 +108,60 @@ const pricingPlans = [
     items: [
       {
         description: 'Everything in Basic',
-        icon: 'tabler:check'
+        icon: 'tabler:check',
       },
       {
-        description: '250 AI credits/month',
+        description: '500 AI credits/month',
         icon: 'tabler:check',
-        tooltip: 'Each credit lets you generate or edit a diagram. Simple usage-based pricing.'
+        tooltip: 'Each credit lets you generate or edit a diagram. Simple usage-based pricing.',
       },
       {
         description: 'Diagram revision history 90 days',
-        icon: 'tabler:check'
+        icon: 'tabler:check',
       },
       {
         description: 'Priority support',
-        icon: 'tabler:check'
+        icon: 'tabler:check',
       },
       {
         description: 'Early access to new features',
-        icon: 'tabler:check'
-      }
+        icon: 'tabler:check',
+      },
     ],
     callToAction: {
-      text: 'Get Max'
+      text: 'Get Max',
     },
-    hasRibbon: false
-  }
+    hasRibbon: false,
+  },
 ];
 
 // FAQ data structure
 const faqItems = [
   {
     title: 'How are credits calculated?',
-    description: 'Credits are based on AI token usage. Currently, 1,000 tokens equal 1 credit. This may change in the future based on AI model costs and improvements.'
+    description:
+      'Credits are based on AI token usage. Currently, 1,000 tokens equal 1 credit. This may change in the future based on AI model costs and improvements.',
   },
   {
     title: 'How can I check my credit balance?',
-    description: 'You can view your AI credit usage and remaining balance transparently in your account dashboard at any time.'
+    description:
+      'You can view your AI credit usage and remaining balance transparently in your account dashboard at any time.',
   },
   {
     title: 'When do AI credits reset?',
-    description: 'AI credits automatically reset monthly on your billing cycle date. For example, if you started on the 15th, your credits reset on the 15th of each month.'
+    description:
+      'AI credits automatically reset monthly on your billing cycle date. For example, if you started on the 15th, your credits reset on the 15th of each month.',
   },
   {
     title: 'What happens if I use all my credits?',
-    description: 'Currently, you\'ll need to wait for your credits to reset at the end of your billing cycle. We\'re working on adding the option to purchase additional credits for immediate use.'
-  }
+    description:
+      "Currently, you'll need to wait for your credits to reset at the end of your billing cycle. We're working on adding the option to purchase additional credits for immediate use.",
+  },
+  {
+    title: 'Does the Code to Diagram feature work with private repositories?',
+    description:
+      'Currently, the Code to Diagram feature only supports public GitHub repositories. You can provide a public repository URL, and our AI will analyze it to generate architecture diagrams automatically.',
+  },
 ];
 
 // Breadcrumb items
@@ -163,8 +178,8 @@ const breadcrumbItems = [
       name="AI Diagram Maker"
       description={metadata.description}
       offers={{
-        price: "5.00",
-        priceCurrency: "USD"
+        price: '5.00',
+        priceCurrency: 'USD',
       }}
     />
     <FAQPageSchema items={faqItems} />
@@ -181,10 +196,7 @@ const breadcrumbItems = [
 
   <!-- Pricing Widget ******************* -->
 
-  <PricingWithToggle
-    prices={pricingPlans}
-    showEarlyAccessNotice={true}
-  />
+  <PricingWithToggle prices={pricingPlans} showEarlyAccessNotice={true} />
 
   <!-- FAQs Widget ******************* -->
 
@@ -194,5 +206,4 @@ const breadcrumbItems = [
     columns={1}
     items={faqItems}
   />
-
 </Layout>
