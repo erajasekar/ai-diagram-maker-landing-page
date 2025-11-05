@@ -7,14 +7,14 @@ export const advancedFeaturesSections: GuideSection[] = [
         description: 'Track changes and revert to previous versions (premium feature).',
         subsections: [
             {
-                title: '8.1 How do I view previous versions?',
+                title: '9.1 How do I view previous versions?',
                 description:
                     'Use version control buttons to navigate through previous versions of your diagram. This premium feature allows you to review the evolution of your work (paid users only).',
                 image: '/images/docs/docs8.1.png',
                 alt: 'Version navigation controls',
             },
             {
-                title: '8.2 How do I revert to an older version?',
+                title: '9.2 How do I revert to an older version?',
                 description:
                     'Click revert to restore a previous version. This clears chat history and restores your diagram to an earlier state (premium feature for paid users).',
                 image: '/images/docs/docs8.2.png',
@@ -28,13 +28,13 @@ export const advancedFeaturesSections: GuideSection[] = [
         description: 'View account details, credits, and billing information.',
         subsections: [
             {
-                title: '9.1 Where are my account settings?',
+                title: '10.1 Where are my account settings?',
                 description: 'Click your profile icon in the top-right corner to access account settings, billing information, and preferences.',
                 image: '/images/docs/docs9.1.png',
                 alt: 'Profile icon navigation',
             },
             {
-                title: '9.2 How do I check my credits and usage?',
+                title: '10.2 How do I check my credits and usage?',
                 description:
                     'Select "Account" from the menu to view email, current plan, available credits, and billing history. Monitor your usage to ensure uninterrupted service.',
                 image: '/images/docs/docs9.2.png',
@@ -48,7 +48,7 @@ export const advancedFeaturesSections: GuideSection[] = [
         description: 'Discover helpful tips and best practices for enhancing productivity.',
         subsections: [
             {
-                title: '10.1 How do I reduce token usage?',
+                title: '11.1 How do I reduce token usage?',
                 description:
                     'Clear chat history in code mode to reduce token usage while preserving your diagram. This helps manage AI context efficiently and saves costs during long sessions.',
                 image: '/images/docs/docs10.1.png',
