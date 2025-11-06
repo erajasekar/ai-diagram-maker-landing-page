@@ -50,84 +50,63 @@ export const diagramCreationSections: GuideSection[] = [
     },
     {
         id: 'code-to-diagram',
-        title: 'How do I create diagrams from repositories?',
+        title: 'Creating Diagrams from Source Code',
         description: 'Generate architecture diagrams and visualizations directly from your GitHub repositories.',
         subsections: [
             {
-                title: '2.1 How do I access the code analysis feature?',
+                title: '2.1 Access the code analysis feature',
                 description:
                     'Navigate to the code icon in the bottom left corner of the interface. This opens the repository connection wizard that allows you to analyze your codebase and generate architectural diagrams automatically.',
                 image: '/images/docs/docs2.1.png',
                 alt: 'Code analysis navigation button',
             },
             {
-                title: '2.2 How do I select repository type?',
+                title: '2.2 Select repository type',
                 description:
                     'Choose between Public or Private repository access. Public repositories can be accessed without authentication, while Private repository support (coming soon) will allow you to connect your authenticated GitHub account for private codebase analysis.',
                 image: '/images/docs/docs2.2.png',
                 alt: 'Repository type selection interface',
             },
             {
-                title: '2.3 Where do I enter the repository URL?',
+                title: '2.3 Enter the repository URL',
                 description:
-                    'Enter your GitHub repository URL in the format: https://github.com/owner/repository. The system will validate the URL and prepare to fetch your repository structure for analysis.',
+                    'Enter your GitHub repository URL in the format: https://github.com/owner/repository (e.g., https://github.com/jonatandb/todo-app-react-typescript). The system will validate the URL, connect to GitHub, and retrieve the repository structure for analysis.',
                 image: '/images/docs/docs2.3.png',
-                alt: 'Empty repository URL input field',
-            },
-            {
-                title: '2.4 What happens after I enter the repository URL?',
-                description:
-                    'Once you provide a valid repository URL (e.g., https://github.com/jonatandb/todo-app-react-typescript), the system connects to GitHub and retrieves the repository structure, preparing it for file selection and analysis.',
-                image: '/images/docs/docs2.4.png',
                 alt: 'Repository URL entered in input field',
             },
             {
-                title: '2.5 How do I select files for diagram generation?',
+                title: '2.4 Select files for the diagram',
                 description:
-                    'The system displays all repository files and folders with their sizes. You can review which files are included or excluded by default. The interface shows a summary of included/excluded files and total count to help you understand what will be analyzed.',
-                image: '/images/docs/docs2.5.png',
-                alt: 'Repository file list with selection options',
-            },
-            {
-                title: '2.6 Can I customize which files to include?',
-                description:
-                    'Yes! Click on individual files or folders to include or exclude them from analysis. You can expand directories to selectively include specific files. This gives you complete control over what code the AI analyzes, allowing you to focus on relevant components while excluding build files, dependencies, or other non-essential code.',
-                image: '/images/docs/docs2.6.png',
+                    'After the repository files are listed, choose which files to include or exclude from the analysis. Click on individual files or folders to toggle their selection. You can expand directories to selectively include specific files. Image files and other non-code assets are typically excluded as they are not needed for diagram creation. The credit usage is updated based on the files you include, giving you control over what code the AI analyzes.',
+                image: '/images/docs/docs2.4.png',
                 alt: 'File inclusion/exclusion interface',
             },
             {
-                title: '2.7 What diagram types can I generate?',
+                title: '2.5 Choose diagram type',
                 description:
                     'Choose from multiple diagram types to visualize your code: Flowchart (process flows and decision trees), Sequence Diagram (component interactions), ERD (database schema and relationships), UML Class Diagram (class structures and relationships), or System Architecture (high-level system components and interactions). Select the type that best represents your visualization needs.',
-                image: '/images/docs/docs2.7.png',
+                image: '/images/docs/docs2.5.png',
                 alt: 'Diagram type selection interface',
             },
             {
-                title: '2.8 What are instruction templates?',
+                title: '2.6 Select instruction template',
                 description:
                     'Instruction templates provide predefined prompts optimized for different architectural views: Simple System Architecture (main components and interactions), Layered System Architecture (architectural layers and boundaries), Dependency Architecture (component dependencies), or File Directory Architecture (folder and file structure). These templates help the AI understand exactly what kind of diagram you want to generate.',
-                image: '/images/docs/docs2.8.png',
+                image: '/images/docs/docs2.6.png',
                 alt: 'Instruction template selection dropdown',
             },
             {
-                title: '2.9 Can I write custom instructions?',
+                title: '2.7 Write custom instructions (optional)',
                 description:
-                    'Absolutely! Select "Custom Instructions" to write your own specific requirements for diagram generation. Describe exactly what you want to visualize, which components to focus on, what relationships to highlight, or any specific architectural patterns to emphasize. This gives you complete flexibility in how your codebase is visualized.',
-                image: '/images/docs/docs2.9.png',
+                    'Select "Custom Instructions" to write your own specific requirements for diagram generation. Describe exactly what you want to visualize, which components to focus on, what relationships to highlight, or any specific architectural patterns to emphasize. This gives you complete flexibility in how your codebase is visualized.',
+                image: '/images/docs/docs2.7.png',
                 alt: 'Custom instruction text input field',
             },
             {
-                title: '2.10 How does the system analyze my code?',
-                description:
-                    'After configuration, the AI examines your repository structure, analyzes file relationships, understands code patterns, and processes your instructions. This intelligent analysis phase typically takes a few moments, depending on repository size and complexity.',
-                image: '/images/docs/docs2.10.png',
-                alt: 'Code analysis progress indicator',
-            },
-            {
-                title: '2.11 What does the generated diagram look like?',
+                title: '2.8 View the generated diagram',
                 description:
                     'The AI generates a professional architecture diagram based on your repository analysis and instructions. The diagram visualizes your codebase structure with proper component hierarchy, clear relationships, and intelligent layout. You can further refine the diagram using prompts or code editing, just like any other diagram in the platform.',
-                image: '/images/docs/docs2.11.png',
+                image: '/images/docs/docs2.8.png',
                 alt: 'Generated repository architecture diagram',
             },
         ],
