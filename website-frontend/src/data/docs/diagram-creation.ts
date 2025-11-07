@@ -51,7 +51,7 @@ export const diagramCreationSections: GuideSection[] = [
     {
         id: 'code-to-diagram',
         title: 'Creating Diagrams from Source Code',
-        description: 'Generate architecture diagrams and visualizations directly from your GitHub repositories.',
+        description: 'Follow the step-by-step guide below to create architecture diagrams and visualizations from your source code.',
         subsections: [
             {
                 title: '2.1 Access the code analysis feature',
@@ -70,14 +70,14 @@ export const diagramCreationSections: GuideSection[] = [
             {
                 title: '2.3 Enter the repository URL',
                 description:
-                    'Enter your GitHub repository URL in the format: https://github.com/owner/repository (e.g., https://github.com/jonatandb/todo-app-react-typescript). The system will validate the URL, connect to GitHub, and retrieve the repository structure for analysis.',
+                    'Enter your GitHub repository URL in the format: https://github.com/owner/repository (e.g., https://github.com/jonatandb/todo-app-react-typescript). The tool will validate the URL, connect to GitHub, and retrieve the repository structure for analysis.',
                 image: '/images/docs/docs2.3.png',
                 alt: 'Repository URL entered in input field',
             },
             {
                 title: '2.4 Select files for the diagram',
                 description:
-                    'After the repository files are listed, choose which files to include or exclude from the analysis. Click on individual files or folders to toggle their selection. You can expand directories to selectively include specific files. Image files and other non-code assets are typically excluded as they are not needed for diagram creation. The credit usage is updated based on the files you include, giving you control over what code the AI analyzes.',
+                    'After the repository files are listed, choose which files to include or exclude from the analysis. AI credit tokens are calculated based on token usage, which increases with the number and size of source code files selected. To reduce token consumption and costs, only include the minimum required files needed to create your diagram. Exclude unnecessary files such as images, configuration files, test code, build artifacts, and generated code that are not needed for diagram creation. Click on individual files or folders to toggle their selection, and expand directories to selectively include specific files. ',
                 image: '/images/docs/docs2.4.png',
                 alt: 'File inclusion/exclusion interface',
             },
@@ -98,14 +98,14 @@ export const diagramCreationSections: GuideSection[] = [
             {
                 title: '2.7 Write custom instructions (optional)',
                 description:
-                    'Select "Custom Instructions" to write your own specific requirements for diagram generation. Describe exactly what you want to visualize, which components to focus on, what relationships to highlight, or any specific architectural patterns to emphasize. This gives you complete flexibility in how your codebase is visualized.',
+                    'If the pre-built instruction templates don\'t fit your needs, select "Custom Instructions" to write your own specific requirements for diagram generation. Describe exactly what you want to visualize, which components to focus on, what relationships to highlight, or any specific architectural patterns to emphasize. This gives you complete flexibility in how your codebase is visualized.',
                 image: '/images/docs/docs2.7.png',
                 alt: 'Custom instruction text input field',
             },
             {
                 title: '2.8 View the generated diagram',
                 description:
-                    'The AI generates a professional architecture diagram based on your repository analysis and instructions. The diagram visualizes your codebase structure with proper component hierarchy, clear relationships, and intelligent layout. You can further refine the diagram using prompts or code editing, just like any other diagram in the platform.',
+                    'The AI generates a professional architecture diagram based on your repository analysis and instructions. The diagram visualizes your codebase structure with proper component hierarchy, clear relationships, and intelligent layout. You can further refine the diagram using prompts or code editing, just like any other diagram.',
                 image: '/images/docs/docs2.8.png',
                 alt: 'Generated repository architecture diagram',
             },
