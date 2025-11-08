@@ -67,10 +67,10 @@ const checkoutUrls = {
   <!-- Pricing Toggle -->
   <div class="flex justify-center mb-10">
     <div class="flex items-center bg-gray-100 dark:bg-gray-800 p-1 rounded-lg">
-      <button id="monthly-btn" class="px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 bg-white dark:bg-gray-700 text-primary shadow-sm">
+      <button id="monthly-btn" data-ph-label="pricing-toggle-monthly" class="px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 bg-white dark:bg-gray-700 text-primary shadow-sm">
         Monthly
       </button>
-      <button id="yearly-btn" class="px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
+      <button id="yearly-btn" data-ph-label="pricing-toggle-yearly" class="px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
         Yearly
         <span class="ml-1 px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400 text-xs rounded-full">Save 20%</span>
       </button>
@@ -189,6 +189,7 @@ const checkoutUrls = {
                       href={monthlyCheckoutUrl}
                       data-monthly-url={monthlyCheckoutUrl}
                       data-yearly-url={yearlyCheckoutUrl}
+                      data-ph-label={`pricing-${title?.toLowerCase()}-plan`}
                       class={`w-full py-3 px-6 rounded-lg font-medium transition-colors text-center block ${
                         hasRibbon 
                           ? 'bg-blue-600 text-white hover:bg-blue-700' 
