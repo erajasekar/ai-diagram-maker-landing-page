@@ -10,6 +10,7 @@ const {
   icon = '',
   class: className = '',
   type,
+  'data-ph-label': phLabel,
   ...rest
 } = Astro.props;
 
@@ -19,11 +20,15 @@ const variants = {
   tertiary: 'btn btn-tertiary',
   link: 'cursor-pointer hover:text-primary',
 };
+
+// Add PostHog label for better filtering
+const trackingAttrs: Record<string, string> = {};
+if (phLabel) trackingAttrs['data-ph-label'] = phLabel;
 ---
 
 {
   type === 'button' || type === 'submit' || type === 'reset' ? (
-    <button type={type} class={twMerge(variants[variant] || '', className)} {...rest}>
+    <button type={type} class={twMerge(variants[variant] || '', className)} {...trackingAttrs} {...rest}>
       <Fragment set:html={text} />
       {icon && <Icon name={icon} class="w-5 h-5 ml-1 -mr-1.5 rtl:mr-1 rtl:-ml-1.5 inline-block" />}
     </button>
@@ -31,6 +36,7 @@ const variants = {
     <a
       class={twMerge(variants[variant] || '', className)}
       {...(target ? { target: target, rel: 'noopener noreferrer' } : {})}
+      {...trackingAttrs}
       {...rest}
     >
       <Fragment set:html={text} />

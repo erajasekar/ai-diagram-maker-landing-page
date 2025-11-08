@@ -45,7 +45,12 @@ export const headerData = {
       ]
     }
   ],
-  actions: [{ text: 'Get Started', href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new`, target: '_blank' }],
+  actions: [{ 
+    text: 'Get Started', 
+    href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new`, 
+    target: '_blank',
+    'data-ph-label': 'header-get-started',
+  }],
 };
 
 export const footerData = {

@@ -109,8 +109,13 @@ const breadcrumbItems = [{ name: 'Home', url: '/' }];
         text: 'Start Diagramming',
         href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
         icon: 'tabler:arrow-right',
+        'data-ph-label': 'hero-cta-start-diagramming',
       },
-      { text: 'Watch Demo', href: '#demo' },
+      { 
+        text: 'Watch Demo', 
+        href: '#demo',
+        'data-ph-label': 'hero-cta-watch-demo',
+      },
     ]}
     image={{
       src: '~/assets/images/product-animation.mp4',
@@ -264,6 +269,7 @@ const breadcrumbItems = [{ name: 'Home', url: '/' }];
         text: 'Start designing like you think',
         href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
         icon: 'tabler:arrow-right',
+        'data-ph-label': 'bottom-cta-start-designing',
       },
     ]}
   >
