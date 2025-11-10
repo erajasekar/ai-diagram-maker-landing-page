@@ -8,7 +8,7 @@ export function generateSignUpPromptHTML(options: {
   buttonId?: string;
 }): string {
   const {
-    title = 'Get 20 free AI credits per month',
+    title = 'Get 50 free AI credits per month',
     subtitle = '',
     buttonId = 'login-button',
   } = options;
