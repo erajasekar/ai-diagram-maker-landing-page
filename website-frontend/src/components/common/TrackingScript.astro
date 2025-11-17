@@ -1,0 +1,207 @@
+---
+/**
+ * Cross-domain user acquisition tracking script
+ * Captures first-touch attribution data and stores in a cookie
+ * Cookie is accessible across .aidiagrammaker.com domain
+ */
+---
+
+<script is:inline>
+  (function () {
+    'use strict';
+
+    // Cookie utility functions
+    const CookieUtils = {
+      /**
+       * Get a cookie value by name
+       * @param {string} name - Cookie name
+       * @returns {string|null} Cookie value or null if not found
+       */
+      getCookie: function (name) {
+        const nameEQ = name + '=';
+        const ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+          let c = ca[i];
+          while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+          if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+        }
+        return null;
+      },
+
+      /**
+       * Set a cookie with specified parameters
+       * @param {string} name - Cookie name
+       * @param {string} value - Cookie value
+       * @param {Object} options - Cookie options
+       */
+      setCookie: function (name, value, options) {
+        options = options || {};
+
+        let cookieString = name + '=' + encodeURIComponent(value);
+
+        if (options.maxAge) {
+          cookieString += '; max-age=' + options.maxAge;
+        }
+
+        if (options.domain) {
+          cookieString += '; domain=' + options.domain;
+        }
+
+        if (options.path) {
+          cookieString += '; path=' + options.path;
+        }
+
+        if (options.sameSite) {
+          cookieString += '; samesite=' + options.sameSite;
+        }
+
+        if (options.secure) {
+          cookieString += '; secure';
+        }
+
+        document.cookie = cookieString;
+      },
+    };
+
+    // UTM parameter parser
+    const UTMParser = {
+      /**
+       * Extract UTM parameters from URL
+       * @param {string} url - URL to parse (defaults to current location)
+       * @returns {Object} Object containing UTM parameters
+       */
+      parseUTMParams: function (url) {
+        url = url || window.location.href;
+        const urlObj = new URL(url);
+        const params = urlObj.searchParams;
+
+        return {
+          utm_source: params.get('utm_source') || null,
+          utm_medium: params.get('utm_medium') || null,
+          utm_campaign: params.get('utm_campaign') || null,
+          utm_term: params.get('utm_term') || null,
+          utm_content: params.get('utm_content') || null,
+        };
+      },
+
+      /**
+       * Extract affiliate code from URL
+       * @param {string} url - URL to parse (defaults to current location)
+       * @returns {string|null} Affiliate code or null if not present
+       */
+      parseAffiliateCode: function (url) {
+        url = url || window.location.href;
+        const urlObj = new URL(url);
+        return urlObj.searchParams.get('aff') || null;
+      },
+    };
+
+    // Acquisition tracking initialization
+    const AcquisitionTracking = {
+      COOKIE_NAME: 'acquisition_tracking',
+      COOKIE_MAX_AGE: 2592000, // 30 days in seconds
+
+      /**
+       * Get the appropriate cookie domain based on environment
+       * @returns {string|null} Cookie domain or null for localhost
+       */
+      getCookieDomain: function () {
+        const hostname = window.location.hostname;
+
+        // For localhost, don't set domain (browser will use localhost)
+        if (hostname === 'localhost' || hostname === '127.0.0.1') {
+          return null;
+        }
+
+        // For local testing with custom hosts file
+        if (hostname.includes('local.aidiagrammaker.com')) {
+          return '.local.aidiagrammaker.com';
+        }
+
+        // For production, use the root domain
+        return '.aidiagrammaker.com';
+      },
+
+      /**
+       * Initialize tracking on page load
+       */
+      init: function () {
+        // Check if cookie already exists (first-touch attribution)
+        const existingCookie = CookieUtils.getCookie(this.COOKIE_NAME);
+
+        if (existingCookie) {
+          // Cookie already exists, don't overwrite
+          console.debug('Acquisition tracking cookie already exists');
+          return;
+        }
+
+        // Capture tracking data
+        const trackingData = this.captureTrackingData();
+
+        // Create cookie
+        this.createTrackingCookie(trackingData);
+
+        console.debug('Acquisition tracking initialized:', trackingData);
+      },
+
+      /**
+       * Capture all tracking data
+       * @returns {Object} Tracking data object
+       */
+      captureTrackingData: function () {
+        const utmParams = UTMParser.parseUTMParams();
+        const affiliateCode = UTMParser.parseAffiliateCode();
+
+        return {
+          referrer: document.referrer || null,
+          landing_page: window.location.href,
+          timestamp: new Date().toISOString(),
+          utm_source: utmParams.utm_source,
+          utm_medium: utmParams.utm_medium,
+          utm_campaign: utmParams.utm_campaign,
+          utm_term: utmParams.utm_term,
+          utm_content: utmParams.utm_content,
+          affiliateCode: affiliateCode,
+        };
+      },
+
+      /**
+       * Create and set the tracking cookie
+       * @param {Object} data - Tracking data to store
+       */
+      createTrackingCookie: function (data) {
+        const jsonValue = JSON.stringify(data);
+
+        // Determine if we're in production (HTTPS)
+        const isProduction = window.location.protocol === 'https:';
+
+        // Get appropriate domain
+        const domain = this.getCookieDomain();
+
+        const cookieOptions = {
+          path: '/',
+          maxAge: this.COOKIE_MAX_AGE,
+          sameSite: 'Lax',
+          secure: isProduction,
+        };
+
+        // Only set domain if not localhost
+        if (domain) {
+          cookieOptions.domain = domain;
+        }
+
+        CookieUtils.setCookie(this.COOKIE_NAME, jsonValue, cookieOptions);
+      },
+    };
+
+    // Run initialization when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        AcquisitionTracking.init();
+      });
+    } else {
+      // DOM is already ready
+      AcquisitionTracking.init();
+    }
+  })();
+</script>
