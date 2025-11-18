@@ -13,7 +13,7 @@ import Analytics from '~/components/common/Analytics.astro';
 import AnalyticsBody from '~/components/common/AnalyticsBody.astro';
 import BasicScripts from '~/components/common/BasicScripts.astro';
 import LemonSqueezyAffiliate from '~/components/common/LemonSqueezyAffiliate.astro';
-import TrackingScript from '~/components/common/TrackingScript.astro';
+import UserTrackingScript from '~/components/common/UserTrackingScript.astro';
 
 // Comment the line below to disable View Transitions
 import { ClientRouter } from 'astro:transitions';
@@ -39,7 +39,7 @@ const { language, textDirection } = I18N;
     <SiteVerification />
     <Analytics />
     <LemonSqueezyAffiliate />
-    <TrackingScript />
+    <UserTrackingScript />
 
     <!-- Structured Data Slot -->
     <slot name="structured-data" />
