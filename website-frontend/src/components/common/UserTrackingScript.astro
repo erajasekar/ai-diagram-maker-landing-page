@@ -19,12 +19,12 @@
       COOKIE_MAX_AGE: 2592000, // 30 days in seconds
       COOKIE_PATH: '/',
       COOKIE_SAME_SITE: 'Lax',
-      
+
       // Domain configuration
       PRODUCTION_DOMAIN: '.aidiagrammaker.com',
       LOCAL_TEST_DOMAIN: '.local.aidiagrammaker.com',
       LOCALHOST_NAMES: ['localhost', '127.0.0.1'],
-      
+
       // URL parameter names
       PARAM_UTM_SOURCE: 'utm_source',
       PARAM_UTM_MEDIUM: 'utm_medium',
@@ -32,7 +32,7 @@
       PARAM_UTM_TERM: 'utm_term',
       PARAM_UTM_CONTENT: 'utm_content',
       PARAM_AFFILIATE_CODE: 'aff',
-      
+
       // Tracking data field names
       FIELD_REFERRER: 'referrer',
       FIELD_LANDING_PAGE: 'landing_page',
@@ -43,7 +43,7 @@
       FIELD_UTM_TERM: 'utm_term',
       FIELD_UTM_CONTENT: 'utm_content',
       FIELD_AFFILIATE_CODE: 'affiliateCode',
-      
+
       // Protocol
       PROTOCOL_HTTPS: 'https:',
     };
@@ -188,12 +188,12 @@
         const affiliateCode = UTMParser.parseAffiliateCode();
 
         return {
-          [CONFIG.FIELD_REFERRER]: document.referrer || null,
+          [CONFIG.FIELD_REFERRER]: document.referrer || 'direct',
           [CONFIG.FIELD_LANDING_PAGE]: window.location.href,
           [CONFIG.FIELD_TIMESTAMP]: new Date().toISOString(),
-          [CONFIG.FIELD_UTM_SOURCE]: utmParams[CONFIG.FIELD_UTM_SOURCE],
-          [CONFIG.FIELD_UTM_MEDIUM]: utmParams[CONFIG.FIELD_UTM_MEDIUM],
-          [CONFIG.FIELD_UTM_CAMPAIGN]: utmParams[CONFIG.FIELD_UTM_CAMPAIGN],
+          [CONFIG.FIELD_UTM_SOURCE]: utmParams[CONFIG.FIELD_UTM_SOURCE] || 'direct',
+          [CONFIG.FIELD_UTM_MEDIUM]: utmParams[CONFIG.FIELD_UTM_MEDIUM] || 'direct',
+          [CONFIG.FIELD_UTM_CAMPAIGN]: utmParams[CONFIG.FIELD_UTM_CAMPAIGN] || 'direct',
           [CONFIG.FIELD_UTM_TERM]: utmParams[CONFIG.FIELD_UTM_TERM],
           [CONFIG.FIELD_UTM_CONTENT]: utmParams[CONFIG.FIELD_UTM_CONTENT],
           [CONFIG.FIELD_AFFILIATE_CODE]: affiliateCode,
