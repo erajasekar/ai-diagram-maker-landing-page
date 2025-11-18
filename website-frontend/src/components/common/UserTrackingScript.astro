@@ -10,6 +10,44 @@
   (function () {
     'use strict';
 
+    // ========================================
+    // Configuration Constants
+    // ========================================
+    const CONFIG = {
+      // Cookie configuration
+      COOKIE_NAME: 'acquisition_tracking',
+      COOKIE_MAX_AGE: 2592000, // 30 days in seconds
+      COOKIE_PATH: '/',
+      COOKIE_SAME_SITE: 'Lax',
+      
+      // Domain configuration
+      PRODUCTION_DOMAIN: '.aidiagrammaker.com',
+      LOCAL_TEST_DOMAIN: '.local.aidiagrammaker.com',
+      LOCALHOST_NAMES: ['localhost', '127.0.0.1'],
+      
+      // URL parameter names
+      PARAM_UTM_SOURCE: 'utm_source',
+      PARAM_UTM_MEDIUM: 'utm_medium',
+      PARAM_UTM_CAMPAIGN: 'utm_campaign',
+      PARAM_UTM_TERM: 'utm_term',
+      PARAM_UTM_CONTENT: 'utm_content',
+      PARAM_AFFILIATE_CODE: 'aff',
+      
+      // Tracking data field names
+      FIELD_REFERRER: 'referrer',
+      FIELD_LANDING_PAGE: 'landing_page',
+      FIELD_TIMESTAMP: 'timestamp',
+      FIELD_UTM_SOURCE: 'utm_source',
+      FIELD_UTM_MEDIUM: 'utm_medium',
+      FIELD_UTM_CAMPAIGN: 'utm_campaign',
+      FIELD_UTM_TERM: 'utm_term',
+      FIELD_UTM_CONTENT: 'utm_content',
+      FIELD_AFFILIATE_CODE: 'affiliateCode',
+      
+      // Protocol
+      PROTOCOL_HTTPS: 'https:',
+    };
+
     // Cookie utility functions
     const CookieUtils = {
       /**
@@ -76,11 +114,11 @@
         const params = urlObj.searchParams;
 
         return {
-          utm_source: params.get('utm_source') || null,
-          utm_medium: params.get('utm_medium') || null,
-          utm_campaign: params.get('utm_campaign') || null,
-          utm_term: params.get('utm_term') || null,
-          utm_content: params.get('utm_content') || null,
+          [CONFIG.FIELD_UTM_SOURCE]: params.get(CONFIG.PARAM_UTM_SOURCE) || null,
+          [CONFIG.FIELD_UTM_MEDIUM]: params.get(CONFIG.PARAM_UTM_MEDIUM) || null,
+          [CONFIG.FIELD_UTM_CAMPAIGN]: params.get(CONFIG.PARAM_UTM_CAMPAIGN) || null,
+          [CONFIG.FIELD_UTM_TERM]: params.get(CONFIG.PARAM_UTM_TERM) || null,
+          [CONFIG.FIELD_UTM_CONTENT]: params.get(CONFIG.PARAM_UTM_CONTENT) || null,
         };
       },
 
@@ -92,15 +130,12 @@
       parseAffiliateCode: function (url) {
         url = url || window.location.href;
         const urlObj = new URL(url);
-        return urlObj.searchParams.get('aff') || null;
+        return urlObj.searchParams.get(CONFIG.PARAM_AFFILIATE_CODE) || null;
       },
     };
 
     // Acquisition tracking initialization
     const AcquisitionTracking = {
-      COOKIE_NAME: 'acquisition_tracking',
-      COOKIE_MAX_AGE: 2592000, // 30 days in seconds
-
       /**
        * Get the appropriate cookie domain based on environment
        * @returns {string|null} Cookie domain or null for localhost
@@ -109,17 +144,17 @@
         const hostname = window.location.hostname;
 
         // For localhost, don't set domain (browser will use localhost)
-        if (hostname === 'localhost' || hostname === '127.0.0.1') {
+        if (CONFIG.LOCALHOST_NAMES.includes(hostname)) {
           return null;
         }
 
         // For local testing with custom hosts file
         if (hostname.includes('local.aidiagrammaker.com')) {
-          return '.local.aidiagrammaker.com';
+          return CONFIG.LOCAL_TEST_DOMAIN;
         }
 
         // For production, use the root domain
-        return '.aidiagrammaker.com';
+        return CONFIG.PRODUCTION_DOMAIN;
       },
 
       /**
@@ -127,7 +162,7 @@
        */
       init: function () {
         // Check if cookie already exists (first-touch attribution)
-        const existingCookie = CookieUtils.getCookie(this.COOKIE_NAME);
+        const existingCookie = CookieUtils.getCookie(CONFIG.COOKIE_NAME);
 
         if (existingCookie) {
           // Cookie already exists, don't overwrite
@@ -153,15 +188,15 @@
         const affiliateCode = UTMParser.parseAffiliateCode();
 
         return {
-          referrer: document.referrer || null,
-          landing_page: window.location.href,
-          timestamp: new Date().toISOString(),
-          utm_source: utmParams.utm_source,
-          utm_medium: utmParams.utm_medium,
-          utm_campaign: utmParams.utm_campaign,
-          utm_term: utmParams.utm_term,
-          utm_content: utmParams.utm_content,
-          affiliateCode: affiliateCode,
+          [CONFIG.FIELD_REFERRER]: document.referrer || null,
+          [CONFIG.FIELD_LANDING_PAGE]: window.location.href,
+          [CONFIG.FIELD_TIMESTAMP]: new Date().toISOString(),
+          [CONFIG.FIELD_UTM_SOURCE]: utmParams[CONFIG.FIELD_UTM_SOURCE],
+          [CONFIG.FIELD_UTM_MEDIUM]: utmParams[CONFIG.FIELD_UTM_MEDIUM],
+          [CONFIG.FIELD_UTM_CAMPAIGN]: utmParams[CONFIG.FIELD_UTM_CAMPAIGN],
+          [CONFIG.FIELD_UTM_TERM]: utmParams[CONFIG.FIELD_UTM_TERM],
+          [CONFIG.FIELD_UTM_CONTENT]: utmParams[CONFIG.FIELD_UTM_CONTENT],
+          [CONFIG.FIELD_AFFILIATE_CODE]: affiliateCode,
         };
       },
 
@@ -173,15 +208,15 @@
         const jsonValue = JSON.stringify(data);
 
         // Determine if we're in production (HTTPS)
-        const isProduction = window.location.protocol === 'https:';
+        const isProduction = window.location.protocol === CONFIG.PROTOCOL_HTTPS;
 
         // Get appropriate domain
         const domain = this.getCookieDomain();
 
         const cookieOptions = {
-          path: '/',
-          maxAge: this.COOKIE_MAX_AGE,
-          sameSite: 'Lax',
+          path: CONFIG.COOKIE_PATH,
+          maxAge: CONFIG.COOKIE_MAX_AGE,
+          sameSite: CONFIG.COOKIE_SAME_SITE,
           secure: isProduction,
         };
 
@@ -190,7 +225,7 @@
           cookieOptions.domain = domain;
         }
 
-        CookieUtils.setCookie(this.COOKIE_NAME, jsonValue, cookieOptions);
+        CookieUtils.setCookie(CONFIG.COOKIE_NAME, jsonValue, cookieOptions);
       },
     };
 
