@@ -203,10 +203,34 @@ const { sections }: Props = Astro.props;
     }
 
     document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    // Update URL hash without triggering page reload
+    if (history.pushState) {
+      history.pushState(null, '', `#${sectionId}`);
+    } else {
+      window.location.hash = sectionId;
+    }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    showSection('welcome');
+    // Check if there's a hash in the URL
+    const hash = window.location.hash.substring(1); // Remove the # symbol
+    
+    if (hash && document.getElementById(`${hash}-content`)) {
+      showSection(hash);
+    } else {
+      showSection('welcome');
+    }
+  });
+
+  // Handle browser back/forward navigation
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash.substring(1);
+    if (hash && document.getElementById(`${hash}-content`)) {
+      showSection(hash);
+    } else {
+      showSection('welcome');
+    }
   });
 
   (window as any).showSection = showSection;
