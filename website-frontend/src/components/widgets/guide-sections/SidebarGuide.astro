@@ -20,7 +20,7 @@ const { sections }: Props = Astro.props;
   .nav-section-button.active svg {
     color: white !important;
   }
-  
+
   aside::-webkit-scrollbar {
     display: none;
   }
@@ -31,8 +31,12 @@ const { sections }: Props = Astro.props;
 </style>
 
 <div class="flex min-h-screen bg-gradient-to-br from-slate-50 to-slate-200 dark:from-gray-900 dark:to-gray-800">
-  <aside class="w-80 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 shadow-lg flex flex-col sticky top-0 h-screen overflow-y-auto scrollbar-hide">
-    <div class="p-6 pb-4 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-navy-900 to-brand-600 text-white">
+  <aside
+    class="w-80 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 shadow-lg flex flex-col sticky top-0 h-screen overflow-y-auto scrollbar-hide"
+  >
+    <div
+      class="p-6 pb-4 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-navy-900 to-brand-600 text-white"
+    >
       <h2 class="text-xl font-bold mb-2">User Guide</h2>
     </div>
 
@@ -47,8 +51,13 @@ const { sections }: Props = Astro.props;
             >
               <span class="text-sm font-medium mr-2">{index + 1}</span>
               <span class="flex-1 text-sm font-medium">{section.title.replace(/^\d+\.\s*/, '')}</span>
-              <svg class="w-4 h-4 text-gray-400 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              <svg
+                class="w-4 h-4 text-gray-400 transition-transform duration-300 group-hover:translate-x-1"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>
             </button>
           </div>
@@ -57,9 +66,17 @@ const { sections }: Props = Astro.props;
     </nav>
 
     <div class="p-4 border-t border-gray-200 dark:border-gray-700">
-      <a href="/contact" class="flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">
+      <a
+        href="/contact"
+        class="flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200"
+      >
         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+          ></path>
         </svg>
         Need Help?
       </a>
@@ -67,25 +84,32 @@ const { sections }: Props = Astro.props;
   </aside>
 
   <!-- Main Content Area -->
-  <main class="flex-1 overflow-y-auto bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+  <main
+    class="flex-1 overflow-y-auto bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900"
+  >
     <div id="welcome-section" class="content-section active p-8 min-h-screen flex items-center justify-center">
       <div class="max-w-4xl mx-auto text-center">
         <div class="mb-12">
-          <div class="inline-flex items-center justify-center w-10 h-10 bg-gradient-to-r from-navy-900 to-brand-600 rounded-full mb-8">
+          <div
+            class="inline-flex items-center justify-center w-10 h-10 bg-gradient-to-r from-navy-900 to-brand-600 rounded-full mb-8"
+          >
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+              ></path>
             </svg>
           </div>
           <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
             How to use AI Diagram Maker
           </h1>
           <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Master the art of creating stunning diagrams from simple text descriptions. 
-            Learn how to transform your ideas into professional visuals using our AI-powered platform.
+            Master the art of creating stunning diagrams from simple text descriptions. Learn how to transform your
+            ideas into professional visuals using our AI-powered platform.
           </p>
         </div>
-
-        
 
         <div class="flex justify-center">
           <button
@@ -93,7 +117,12 @@ const { sections }: Props = Astro.props;
             onclick={`showSection('${sections[0].id}')`}
           >
             Get Started Now
-            <svg class="w-6 h-6 ml-3 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              class="w-6 h-6 ml-3 group-hover:translate-x-1 transition-transform duration-300"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
             </svg>
           </button>
@@ -106,70 +135,61 @@ const { sections }: Props = Astro.props;
         <div id={`${section.id}-content`} class="content-section p-8">
           <div class="mb-8">
             <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">{section.title}</h1>
-            <p class="text-gray-600 dark:text-gray-300 text-lg">
-              {section.description}
-            </p>
+            <p class="text-gray-600 dark:text-gray-300 text-lg">{section.description}</p>
           </div>
 
           <div class="space-y-8">
-            {
-              section.subsections.map((subsection, subIndex: number) => (
-                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
-                  <div class="mb-4">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">{subsection.title}</h3>
-                  </div>
-                  <p class="text-gray-600 dark:text-gray-300 mb-4">{subsection.description}</p>
-                  {subsection.links && subsection.links.length > 0 && (
-                    <div class="mb-4">
-                      <ul class="space-y-2">
-                        {subsection.links.map((link) => (
-                          <li>
-                            <a
-                              href={link.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline transition-colors duration-200"
-                            >
-                              {link.text}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  <div class="rounded-lg overflow-hidden">
-                    <img
-                      src={subsection.image}
-                      alt={subsection.alt}
-                      class="w-full h-auto"
-                      loading="lazy"
-                    />
-                  </div>
+            {section.subsections.map((subsection, subIndex: number) => (
+              <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+                <div class="mb-4">
+                  <h3 class="text-xl font-semibold text-gray-900 dark:text-white">{subsection.title}</h3>
                 </div>
-              ))
-            }
+                <p class="text-gray-600 dark:text-gray-300 mb-4">{subsection.description}</p>
+                {subsection.links && subsection.links.length > 0 && (
+                  <div class="mb-4">
+                    <ul class="space-y-2">
+                      {subsection.links.map((link) => (
+                        <li>
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline transition-colors duration-200"
+                          >
+                            {link.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div class="rounded-lg overflow-hidden">
+                  <img src={subsection.image} alt={subsection.alt} class="w-full h-auto" loading="lazy" />
+                </div>
+              </div>
+            ))}
           </div>
 
           <div class="flex justify-between mt-8">
-            {sections.findIndex(s => s.id === section.id) > 0 && (
+            {sections.findIndex((s) => s.id === section.id) > 0 && (
               <button
                 class="flex items-center px-4 py-2 bg-gradient-to-r from-navy-900 to-brand-600 text-white rounded-lg hover:from-navy-800 hover:to-brand-500 transition-all duration-200"
-                onclick={`showSection('${sections[sections.findIndex(s => s.id === section.id) - 1].id}')`}
+                onclick={`showSection('${sections[sections.findIndex((s) => s.id === section.id) - 1].id}')`}
               >
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                 </svg>
                 Previous
               </button>
             )}
-            {sections.findIndex(s => s.id === section.id) < sections.length - 1 && (
+            {sections.findIndex((s) => s.id === section.id) < sections.length - 1 && (
               <button
                 class="flex items-center px-4 py-2 bg-gradient-to-r from-navy-900 to-brand-600 text-white rounded-lg hover:from-navy-800 hover:to-brand-500 transition-all duration-200 ml-auto"
-                onclick={`showSection('${sections[sections.findIndex(s => s.id === section.id) + 1].id}')`}
+                onclick={`showSection('${sections[sections.findIndex((s) => s.id === section.id) + 1].id}')`}
               >
                 Next
                 <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                 </svg>
               </button>
             )}
@@ -182,7 +202,7 @@ const { sections }: Props = Astro.props;
 
 <script>
   function showSection(sectionId: string) {
-    document.querySelectorAll('.content-section').forEach(section => {
+    document.querySelectorAll('.content-section').forEach((section) => {
       section.classList.remove('active');
     });
 
@@ -193,7 +213,7 @@ const { sections }: Props = Astro.props;
       document.getElementById('welcome-section')?.classList.add('active');
     }
 
-    document.querySelectorAll('.nav-section-button').forEach(button => {
+    document.querySelectorAll('.nav-section-button').forEach((button) => {
       button.classList.remove('active');
     });
 
@@ -203,7 +223,7 @@ const { sections }: Props = Astro.props;
     }
 
     document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' });
-    
+
     // Update URL hash without triggering page reload
     if (history.pushState) {
       history.pushState(null, '', `#${sectionId}`);
@@ -215,7 +235,7 @@ const { sections }: Props = Astro.props;
   document.addEventListener('DOMContentLoaded', () => {
     // Check if there's a hash in the URL
     const hash = window.location.hash.substring(1); // Remove the # symbol
-    
+
     if (hash && document.getElementById(`${hash}-content`)) {
       showSection(hash);
     } else {
