@@ -14,9 +14,13 @@
     // Configuration Constants
     // ========================================
     const CONFIG = {
-      // Cookie configuration
+      // Cookie names
       COOKIE_NAME: 'acquisition_tracking',
+      CONSENT_COOKIE_NAME: 'acquisition_tracking_consent',
+
+      // Cookie configuration
       COOKIE_MAX_AGE: 2592000, // 30 days in seconds
+      CONSENT_MAX_AGE: 31536000, // 1 year in seconds
       COOKIE_PATH: '/',
       COOKIE_SAME_SITE: 'Lax',
 
@@ -46,6 +50,10 @@
 
       // Protocol
       PROTOCOL_HTTPS: 'https:',
+
+      // Consent values
+      CONSENT_ACCEPTED: 'accepted',
+      CONSENT_REJECTED: 'rejected',
     };
 
     // Cookie utility functions
@@ -161,6 +169,14 @@
        * Initialize tracking on page load
        */
       init: function () {
+        // Only initialize tracking automatically if consent already accepted
+        const consent = CookieUtils.getCookie(CONFIG.CONSENT_COOKIE_NAME);
+
+        if (consent !== CONFIG.CONSENT_ACCEPTED) {
+          console.debug('Acquisition tracking waiting for consent');
+          return;
+        }
+
         // Check if cookie already exists (first-touch attribution)
         const existingCookie = CookieUtils.getCookie(CONFIG.COOKIE_NAME);
 
@@ -227,7 +243,19 @@
 
         CookieUtils.setCookie(CONFIG.COOKIE_NAME, jsonValue, cookieOptions);
       },
+
+      // Called by cookie consent component when user accepts
+      tryInitAfterConsent: function () {
+        const existingCookie = CookieUtils.getCookie(CONFIG.COOKIE_NAME);
+        if (existingCookie) return;
+        const trackingData = this.captureTrackingData();
+        this.createTrackingCookie(trackingData);
+        console.debug('Acquisition tracking initialized after consent:', trackingData);
+      },
     };
+
+    // Expose to window for cookie consent to call
+    window.AcquisitionTracking = AcquisitionTracking;
 
     // Run initialization when DOM is ready
     if (document.readyState === 'loading') {
