@@ -18,7 +18,10 @@
     "check:prettier": "prettier --check .",
     "fix": "npm run fix:eslint && npm run fix:prettier",
     "fix:eslint": "eslint --fix .",
-    "fix:prettier": "prettier -w ."
+    "fix:prettier": "prettier -w .",
+    "compare-meta": "node scripts/compare-meta-tags.js",
+    "compare-meta:verbose": "node scripts/compare-meta-tags.js --verbose",
+    "check:seo": "npm run compare-meta"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.12",
