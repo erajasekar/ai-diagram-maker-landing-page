@@ -61,18 +61,46 @@ export const diagramCreationSections: GuideSection[] = [
                 alt: 'Code analysis navigation button',
             },
             {
-                title: '2.2 Select repository type',
+                title: '2.2.1 Select repository type - Public Repository',
                 description:
-                    'Choose between Public or Private repository access. Public repositories can be accessed without authentication, while Private repository support (coming soon) will allow you to connect your authenticated GitHub account for private codebase analysis.',
-                image: '/images/docs/docs2.2.png',
-                alt: 'Repository type selection interface',
+                    'Choose "Public Repository" to access any public GitHub repository without authentication. This option allows you to analyze open-source codebases and generate diagrams instantly.',
+                image: '/images/docs/docs2.2.1.png',
+                alt: 'Public repository type selected',
             },
             {
-                title: '2.3 Enter the repository URL',
+                title: '2.2.2 Enter the repository URL (Public)',
                 description:
                     'Enter your GitHub repository URL in the format: https://github.com/owner/repository (e.g., https://github.com/jonatandb/todo-app-react-typescript). The tool will validate the URL, connect to GitHub, and retrieve the repository structure for analysis.',
-                image: '/images/docs/docs2.3.png',
+                image: '/images/docs/docs2.2.2.png',
                 alt: 'Repository URL entered in input field',
+            },
+            {
+                title: '2.3.1 Select repository type - Private Repository',
+                description:
+                    'Choose "Private Repository" to connect your GitHub account and access private repositories. This requires authentication and repository permissions.',
+                image: '/images/docs/docs2.3.1.png',
+                alt: 'Private repository type selected',
+            },
+            {
+                title: '2.3.2 Connect GitHub Account (Private)',
+                description:
+                    'Click "Connect GitHub" to authorize AI Diagram Maker to access your private repositories. You\'ll be redirected to GitHub to grant the necessary permissions. Your tokens are never stored, and you control which repositories to grant access to.',
+                image: '/images/docs/docs2.3.2.png',
+                alt: 'GitHub account connection interface',
+            },
+            {
+                title: '2.3.3 Select Repository Access (Private)',
+                description:
+                    'Choose whether to grant access to all repositories or only select specific repositories. Select "All repositories" for full access, or choose "Only select repositories" to limit access to specific repos. This is a one-time setup process.',
+                image: '/images/docs/docs2.3.3.png',
+                alt: 'Repository access selection interface',
+            },
+            {
+                title: '2.3.4 Choose Project Repository (Private)',
+                description:
+                    'After clicking "Install", select which repository you want to generate a diagram from. You can browse through your connected repositories and choose the one you need. You can also connect another GitHub account if needed.',
+                image: '/images/docs/docs2.3.4.png',
+                alt: 'Project repository selection interface',
             },
             {
                 title: '2.4 Select files for the diagram',
