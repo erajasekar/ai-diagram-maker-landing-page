@@ -51,7 +51,7 @@ export const diagramCreationSections: GuideSection[] = [
     {
         id: 'code-to-diagram',
         title: 'Creating Diagrams from Source Code',
-        description: 'Follow the step-by-step guide below to create architecture diagrams and visualizations from your source code.',
+        description: 'Follow the step-by-step guide below to create architecture diagrams and visualizations from your source code. You can either follow the steps for public repositories (sections 2.2.1-2.2.2) or the steps for private repositories (sections 2.3.1-2.3.4) based on your needs.',
         subsections: [
             {
                 title: '2.1 Access the code analysis feature',
