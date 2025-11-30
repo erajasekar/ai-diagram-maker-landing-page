@@ -142,7 +142,7 @@ export const diagramCreationSections: GuideSection[] = [
     {
         id: 'editing-options',
         title: 'How do I edit my diagrams?',
-        description: 'Refine your diagrams using AI prompts or direct code editing.',
+        description: 'Refine your diagrams using AI prompts, canvas interactions, or direct code editing.',
         subsections: [
             {
                 title: '3.1 How do I edit using text prompts?',
@@ -151,25 +151,31 @@ export const diagramCreationSections: GuideSection[] = [
                 alt: 'Follow-up message editing interface',
             },
             {
-                title: '3.2 How does the AI apply my edits?',
-                description: 'The AI processes your editing message and generates the updated diagram. The system remembers your diagram\'s context and applies intelligent refinements.',
+                title: '3.2 How do I switch to code editing?',
+                description: 'Switch to code view to edit the D2 diagram code directly for maximum control and precision. This mode provides access to raw D2 syntax for fine-tuned adjustments.',
                 image: '/images/docs/docs3.2.png',
-                alt: 'Follow-up message editing interface',
+                alt: 'Code editing mode interface',
             },
             {
-                title: '3.3 How do I switch to code editing?',
-                description: 'Switch to code view to edit the D2 diagram code directly for maximum control and precision. This mode provides access to raw D2 syntax for fine-tuned adjustments.',
+                title: '3.3 How do I edit the D2 code?',
+                description: 'Edit D2 code directly for precise modifications. Use D2 syntax to create complex layouts, custom styling, and intricate relationships. Ideal for technical diagrams requiring exact specifications.',
                 image: '/images/docs/docs3.3.png',
                 alt: 'Code editing mode interface',
             },
             {
-                title: '3.4 How do I edit the D2 code?',
-                description: 'Edit D2 code directly for precise modifications. Use D2 syntax to create complex layouts, custom styling, and intricate relationships. Ideal for technical diagrams requiring exact specifications.',
+                title: '3.4 How do I use View mode to interact with the Canvas?',
+                description: 'Switch to View mode on the canvas to interact with the rendered diagram. In View mode you can drag and reposition created diagrams and pan the canvas to inspect layout and spacing.',
                 image: '/images/docs/docs3.4.png',
-                alt: 'Code editing mode interface',
+                alt: 'Canvas view mode where diagram can be dragged',
             },
             {
-                title: '3.5 Where can I learn more about D2?',
+                title: '3.5 How do I use Edit mode to modify elements on the Canvas?',
+                description: 'Switch to Edit mode to select and modify diagram elements. Selecting a shape or text highlights the corresponding element for in-place edits. The canvas highlights the selected component so you can easily update labels, styles, or positions.',
+                image: '/images/docs/docs3.5.png',
+                alt: 'Canvas edit mode showing selection and highlights',
+            },
+            {
+                title: '3.7 Where can I learn more about D2?',
                 description: 'You can enhance your diagrams by learning D2 syntax or embed them directly in your documentation:',
                 image: '',
                 alt: '',
