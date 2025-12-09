@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { SITE } from 'astrowind:config';
-import { getHomePermalink } from '~/utils/permalinks';
+import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 interface Link {
   text?: string;
@@ -44,40 +44,56 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
           <li class="mb-2">
             <a
               class="text-muted hover:text-gray-700 hover:underline dark:text-gray-400 transition duration-150 ease-in-out"
-              href={secondaryLinks.find(link => link.text === 'Blog')?.href || '#'}
+              href={secondaryLinks.find((link) => link.text === 'Blog')?.href || '#'}
             >
               Blog
             </a>
           </li>
-          {secondaryLinks.filter(link => link.text === 'Affiliate - Earn 30%').map(({ text, href, target }) => (
-            <li class="mb-2">
-              <a
-                class="text-muted hover:text-gray-700 hover:underline dark:text-gray-400 transition duration-150 ease-in-out"
-                href={href}
-                target={target}
-                rel={target === '_blank' ? 'noopener noreferrer' : undefined}
-              >
-                {text}
-              </a>
-            </li>
-          ))}
+          <li class="mb-2">
+            <a
+              class="text-muted hover:text-gray-700 hover:underline dark:text-gray-400 transition duration-150 ease-in-out"
+              href={secondaryLinks.find((link) => link.text === 'Glossary')?.href || getPermalink('/glossary')}
+            >
+              Glossary
+            </a>
+          </li>
+          {
+            secondaryLinks
+              .filter((link) => link.text === 'Affiliate - Earn 30%')
+              .map(({ text, href, target }) => (
+                <li class="mb-2">
+                  <a
+                    class="text-muted hover:text-gray-700 hover:underline dark:text-gray-400 transition duration-150 ease-in-out"
+                    href={href}
+                    target={target}
+                    rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+                  >
+                    {text}
+                  </a>
+                </li>
+              ))
+          }
         </ul>
       </div>
       <div class="col-span-6 md:col-span-3 lg:col-span-2">
         <div class="dark:text-gray-300 font-medium mb-2">Legal</div>
         <ul class="text-sm">
-          {secondaryLinks.filter(link => link.text !== 'Blog' && link.text !== 'Affiliate - Earn 30%').map(({ text, href, target }) => (
-            <li class="mb-2">
-              <a
-                class="text-muted hover:text-gray-700 hover:underline dark:text-gray-400 transition duration-150 ease-in-out"
-                href={href}
-                target={target}
-                rel={target === '_blank' ? 'noopener noreferrer' : undefined}
-              >
-                {text}
-              </a>
-            </li>
-          ))}
+          {
+            secondaryLinks
+              .filter((link) => link.text !== 'Blog' && link.text !== 'Affiliate - Earn 30%')
+              .map(({ text, href, target }) => (
+                <li class="mb-2">
+                  <a
+                    class="text-muted hover:text-gray-700 hover:underline dark:text-gray-400 transition duration-150 ease-in-out"
+                    href={href}
+                    target={target}
+                    rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+                  >
+                    {text}
+                  </a>
+                </li>
+              ))
+          }
         </ul>
       </div>
     </div>
@@ -89,23 +105,22 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
         socialLinks?.length ? (
           <ul class="flex mb-4 md:mb-0 mt-4 md:mt-0 -ml-2 md:ml-0 rtl:ml-0 rtl:-mr-2">
             {socialLinks.map(({ ariaLabel, href, text, icon }) => (
-                <li>
-                  <a
-                    class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
-                    aria-label={ariaLabel}
-                    href={href}
-                  >
-                    {icon && <Icon name={icon} class="w-5 h-5" />}
-                    <Fragment set:html={text} />
-                  </a>
-                </li>
-              ))}
+              <li>
+                <a
+                  class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
+                  aria-label={ariaLabel}
+                  href={href}
+                >
+                  {icon && <Icon name={icon} class="w-5 h-5" />}
+                  <Fragment set:html={text} />
+                </a>
+              </li>
+            ))}
           </ul>
         ) : (
           ''
         )
       }
-
     </div>
   </div>
 </footer>
