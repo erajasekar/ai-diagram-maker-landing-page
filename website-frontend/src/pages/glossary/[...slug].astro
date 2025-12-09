@@ -1,0 +1,73 @@
+---
+import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
+import merge from 'lodash.merge';
+import type { ImageMetadata } from 'astro';
+import Layout from '~/layouts/PageLayout.astro';
+import SinglePost from '~/components/blog/SinglePost.astro';
+import ToBlogLink from '~/components/blog/ToBlogLink.astro';
+
+import { getCanonical, getPermalink } from '~/utils/permalinks';
+import { getStaticPathsGlossaryPost } from '~/utils/glossary';
+import { findImage } from '~/utils/images';
+import type { MetaData } from '~/types';
+import RelatedPosts from '~/components/blog/RelatedPosts.astro';
+
+// Schema.org structured data
+import ArticleSchema from '~/components/schema/ArticleSchema.astro';
+import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
+
+export const prerender = true;
+
+export const getStaticPaths = (async () => {
+  return await getStaticPathsGlossaryPost();
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { post } = Astro.props as Props;
+
+const url = getCanonical(getPermalink(post.permalink, 'page'));
+const image = (await findImage(post.image)) as ImageMetadata | string | undefined;
+
+const metadata = merge(
+  {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      type: 'article',
+      ...(image
+        ? { images: [{ url: image, width: (image as ImageMetadata)?.width, height: (image as ImageMetadata)?.height }] }
+        : {}),
+    },
+  },
+  { ...(post?.metadata ? { ...post.metadata, canonical: post.metadata?.canonical || url } : {}) }
+) as MetaData;
+
+// Breadcrumb items for glossary post
+const breadcrumbItems = [
+  { name: 'Home', url: '/' },
+  { name: 'Glossary', url: '/glossary' },
+  { name: post.title, url: url },
+];
+
+// Get image URL for schema
+const imageUrl = image
+  ? typeof image === 'string'
+    ? image
+    : new URL((image as ImageMetadata).src, Astro.site).href
+  : undefined;
+---
+
+<Layout metadata={metadata}>
+  <!-- Structured Data for Glossary Post -->
+  <Fragment slot="structured-data">
+    <ArticleSchema post={post} url={url} image={imageUrl} />
+    <BreadcrumbListSchema items={breadcrumbItems} />
+  </Fragment>
+
+  <SinglePost post={{ ...post, image: image }} url={url}>
+    {post.Content ? <post.Content /> : <Fragment set:html={post.content || ''} />}
+  </SinglePost>
+  <ToBlogLink href="/glossary" />
+  <RelatedPosts post={post} />
+</Layout>

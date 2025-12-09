@@ -45,9 +45,9 @@ export const headerData = {
       ]
     }
   ],
-  actions: [{ 
-    text: 'Get Started', 
-    href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new`, 
+  actions: [{
+    text: 'Get Started',
+    href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new`,
     target: '_blank',
     'data-ph-label': 'header-get-started',
   }],
@@ -92,6 +92,7 @@ export const footerData = {
       links: [
         { text: 'About', href: '#' },
         { text: 'Blog', href: '#' },
+        { text: 'Glossary', href: getPermalink('/glossary') },
         { text: 'Careers', href: '#' },
         { text: 'Press', href: '#' },
         { text: 'Inclusion', href: '#' },
@@ -104,6 +105,7 @@ export const footerData = {
     { text: 'Terms', href: getPermalink('/terms') },
     { text: 'Privacy Policy', href: getPermalink('/privacy') },
     { text: 'Blog', href: getBlogPermalink() },
+    { text: 'Glossary', href: getPermalink('/glossary') },
     { text: 'Affiliate - Earn 30%', href: 'https://aidiagrammaker.lemonsqueezy.com/affiliates', target: '_blank' },
   ],
   socialLinks: [
