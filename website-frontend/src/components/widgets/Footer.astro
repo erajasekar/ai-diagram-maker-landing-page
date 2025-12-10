@@ -80,7 +80,7 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
         <ul class="text-sm">
           {
             secondaryLinks
-              .filter((link) => link.text !== 'Blog' && link.text !== 'Affiliate - Earn 30%')
+              .filter((link) => link.text !== 'Blog' && link.text !== 'Affiliate - Earn 30%' && link.text !== 'Glossary')
               .map(({ text, href, target }) => (
                 <li class="mb-2">
                   <a
