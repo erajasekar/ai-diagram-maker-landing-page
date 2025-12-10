@@ -1,0 +1,133 @@
+---
+import type { Post } from '~/types';
+import Image from '~/components/common/Image.astro';
+import { findImage } from '~/utils/images';
+import { getPermalink } from '~/utils/permalinks';
+
+export interface Props {
+  posts: Array<Post>;
+}
+
+const { posts = [] } = Astro.props as any;
+
+// derive tag list for pills
+const tagsSet = new Set<string>();
+posts.forEach((p: Post) => {
+  if (Array.isArray(p.tags)) p.tags.forEach((t) => tagsSet.add(t.title));
+});
+const tags = ['All', ...Array.from(tagsSet)];
+
+// Preload images for cards
+const postsWithImage = await Promise.all(posts.map(async (p: Post) => ({ ...p, _image: await findImage(p.image) })));
+---
+
+<style is:global>
+  .glossary-pills {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .glossary-pill {
+    padding: 0.5rem 0.75rem;
+    border-radius: 9999px;
+    background: #f3f4f6;
+    color: #111827;
+    cursor: pointer;
+  }
+  .glossary-pill.active {
+    background: #1f2937;
+    color: #fff;
+  }
+</style>
+
+<div class="space-y-8">
+  <nav class="glossary-pills my-4">
+    {
+      tags.map((t) => (
+        <button class="glossary-pill" type="button" data-tag={t}>
+          {t}
+        </button>
+      ))
+    }
+  </nav>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="glossary-grid">
+    {
+      postsWithImage.map((post: any) => (
+        <article
+          class="glossary-card bg-white dark:bg-slate-800 rounded shadow-sm overflow-hidden"
+          data-tags={(post.tags || []).map((tg: any) => tg.title).join(' ')}
+        >
+          <a class="block" href={getPermalink(post.permalink, 'page')}>
+            {post._image ? (
+              <div class="h-48 overflow-hidden bg-gray-200 dark:bg-slate-700">
+                <Image
+                  src={post._image as any}
+                  class="w-full h-full object-cover"
+                  widths={[400, 800]}
+                  width={800}
+                  sizes="(max-width: 900px) 400px, 800px"
+                  alt={post.title}
+                />
+              </div>
+            ) : (
+              <div class="h-48 bg-gray-100 dark:bg-slate-700" />
+            )}
+          </a>
+          <div class="p-4">
+            <a
+              class="block text-lg font-semibold mb-2 hover:text-primary dark:hover:text-blue-400"
+              href={getPermalink(post.permalink, 'page')}
+            >
+              {post.title}
+            </a>
+            {post.excerpt && <p class="text-sm text-muted dark:text-slate-400 mb-3">{post.excerpt}</p>}
+            <div class="flex flex-wrap gap-2">
+              {post.tags &&
+                post.tags.map((tag: any) => (
+                  <span class="text-xs bg-gray-100 dark:bg-slate-700 px-2 py-1 rounded">{tag.title}</span>
+                ))}
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <script>
+    // querySelectorAll returns NodeListOf<Element> — cast to HTMLElement[] for TS-safe DOM usage
+    const pills = Array.from(document.querySelectorAll('.glossary-pill')) as HTMLElement[];
+    const cards = Array.from(document.querySelectorAll('.glossary-card')) as HTMLElement[];
+
+    function setActive(el: HTMLElement) {
+      pills.forEach((p) => p.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function filterBy(tag: string | null) {
+      if (!tag) return;
+      cards.forEach((c) => {
+        if (tag === 'All') {
+          c.style.display = '';
+          return;
+        }
+        const tags = c.getAttribute('data-tags') || '';
+        c.style.display = tags.split(' ').includes(tag) ? '' : 'none';
+      });
+    }
+
+    pills.forEach((p) => {
+      p.addEventListener('click', () => {
+        const tag = p.getAttribute('data-tag');
+        setActive(p);
+        filterBy(tag);
+      });
+    });
+
+    // activate 'All' on load
+    const first = document.querySelector('.glossary-pill[data-tag="All"]') as HTMLElement | null;
+    if (first) {
+      setActive(first);
+    }
+  </script>
+</div>
