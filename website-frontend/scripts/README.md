@@ -240,3 +240,103 @@ For issues or questions about this tool:
 **Purpose:** Diagnose and prevent SEO meta tag issues  
 **Related:** SEO_FIX_SUMMARY.md
 
+---
+
+## Canonical URLs Tool
+
+Scripts for fixing and verifying canonical URLs in blog posts.
+
+### fix-canonical-urls-v2.js
+
+Automatically fixes canonical URLs in all blog post MDX files to match Astro's actual URL generation pattern.
+
+**Features:**
+- ✅ Fixes incorrect nested paths (removes `/ultimate-guide-ai-diagram-generation/` prefix)
+- ✅ Correctly handles ampersands (&) by removing them (not converting to "and")
+- ✅ Updates wrong path prefixes (e.g., `/faq/` → `/blog/`)
+- ✅ Processes all 33 blog posts
+- ✅ Generates output files for verification
+
+**Usage:**
+```bash
+node scripts/fix-canonical-urls-v2.js
+```
+
+**Output Files:**
+- `canonical-urls.txt` - List of all production canonical URLs
+- `local-urls.txt` - List of all localhost URLs for testing
+
+**Example Fix:**
+```diff
+File: "History & Version Control.mdx"
+- canonical: https://aidiagrammaker.com/blog/history-and-version-control
++ canonical: https://aidiagrammaker.com/blog/history-version-control
+```
+
+### verify-urls.js
+
+Verifies all blog post URLs are accessible and return HTTP 200 (not 404).
+
+**Features:**
+- 🔍 Tests all canonical URLs on localhost:4321
+- 📊 Generates detailed JSON report
+- ✅ Reports success/failure statistics
+- 🚨 Highlights any 404 errors
+
+**Usage:**
+```bash
+# Step 1: Make sure dev server is running
+npm run dev
+
+# Step 2: Verify URLs (in another terminal)
+node scripts/verify-urls.js --verify
+
+# Or just generate the local URLs list without verification
+node scripts/verify-urls.js
+```
+
+**Output Files:**
+- `url-verification-report.json` - Detailed verification results with status codes
+
+**Example Output:**
+```
+🔍 Starting URL verification...
+
+Testing 33 URLs on localhost:4321
+
+[1/33] Checking 10-common-diagramming-mistakes... ✅ 200
+[2/33] Checking 7-best-ai-diagram-generators-2025... ✅ 200
+...
+[33/33] Checking visualizing-api-flow... ✅ 200
+
+================================================================================
+📊 SUMMARY
+================================================================================
+✅ Success: 33/33
+❌ Failures: 0/33
+
+🎉 All URLs are working correctly!
+```
+
+### Documentation Files
+
+- **CANONICAL_URLS_FIX_SUMMARY.md** - Complete summary of all canonical URL fixes
+  - Lists all 14 modified files
+  - Explains the two main issues fixed
+  - Verification results
+  
+- **README-canonical-urls.md** - Technical documentation
+  - URL mapping pattern
+  - Slugification rules
+  - Examples and usage
+
+---
+
+## Other Tools
+
+### install-d2.sh
+Installation script for the D2 diagram tool and its dependencies.
+
+### verify-links.sh
+Verifies that all internal and external links in the site are valid and not broken.
+
