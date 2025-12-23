@@ -50,7 +50,7 @@ export const advancedFeaturesSections: GuideSection[] = [
             {
                 title: '12.1 How do I reduce token usage?',
                 description:
-                    'Clear chat history in code mode to reduce token usage while preserving your diagram. This helps manage AI context efficiently and saves costs during long sessions.',
+                    'Minimize token consumption and costs with these strategies:\n\n• <a href="/user-guide#widget-panel-editing" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline">Use the Edit Panel</a> – Modify labels, shapes, colors, and connections visually without consuming tokens\n\n• <a href="/user-guide#editing-options" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline">Edit D2 Code Directly</a> – Make precise code changes for elements not available in the edit panel\n\n• Pre-process Documents – Extract key information using Claude or ChatGPT first, then use focused prompts instead of uploading large documents\n\n• Clear Chat History – Remove conversation history while preserving your diagram to reduce context size',
                 image: '/images/docs/docs12.1.png',
                 alt: 'Clear chat history option',
             },
