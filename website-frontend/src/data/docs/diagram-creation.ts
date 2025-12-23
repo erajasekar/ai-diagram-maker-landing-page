@@ -140,7 +140,7 @@ export const diagramCreationSections: GuideSection[] = [
         ],
     },
     {
-        id: 'editing-options',
+        id: 'edit-using-code',
         title: 'How do I edit diagrams using code?',
         description: 'Refine your diagrams using AI prompts, canvas interactions, or direct code editing.',
         subsections: [
