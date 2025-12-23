@@ -3,7 +3,7 @@ import type { GuideSection } from '~/components/widgets/guide-sections/types';
 export const diagramCreationSections: GuideSection[] = [
     {
         id: 'diagram-creation',
-        title: 'How to Create Diagrams ?',
+        title: 'How do I create diagrams?',
         description: 'Create professional diagrams from text descriptions or images using AI.',
         subsections: [
             {
@@ -50,7 +50,7 @@ export const diagramCreationSections: GuideSection[] = [
     },
     {
         id: 'code-to-diagram',
-        title: 'Creating Diagrams from Source Code',
+        title: 'How do I create diagrams from source code?',
         description: 'Follow the step-by-step guide below to create architecture diagrams and visualizations from your source code. You can either follow the steps for public repositories (sections 2.2.1-2.2.2) or the steps for private repositories (sections 2.3.1-2.3.4) based on your needs.',
         subsections: [
             {
@@ -141,7 +141,7 @@ export const diagramCreationSections: GuideSection[] = [
     },
     {
         id: 'editing-options',
-        title: 'How do I edit my diagrams?',
+        title: 'How do I edit diagrams using code?',
         description: 'Refine your diagrams using AI prompts, canvas interactions, or direct code editing.',
         subsections: [
             {
@@ -194,7 +194,7 @@ export const diagramCreationSections: GuideSection[] = [
     },
     {
         id: 'widget-panel-editing',
-        title: 'How do I edit through the widget panel?',
+        title: 'How do I edit diagrams using the edit widget?',
         description: 'Use the widget panel to visually edit nodes, connections, and markdown elements without writing code.',
         subsections: [
             {

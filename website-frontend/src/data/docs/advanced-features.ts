@@ -44,7 +44,7 @@ export const advancedFeaturesSections: GuideSection[] = [
     },
     {
         id: 'user-tips',
-        title: 'What tips can improve my workflow?',
+        title: 'How can I improve my workflow?',
         description: 'Discover helpful tips and best practices for enhancing productivity.',
         subsections: [
             {
