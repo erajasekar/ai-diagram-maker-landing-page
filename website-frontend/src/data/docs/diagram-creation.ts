@@ -192,4 +192,53 @@ export const diagramCreationSections: GuideSection[] = [
             },
         ],
     },
+    {
+        id: 'widget-panel-editing',
+        title: 'How do I edit through the widget panel?',
+        description: 'Use the widget panel to visually edit nodes, connections, and markdown elements without writing code.',
+        subsections: [
+            {
+                title: '4.1 How do I edit node label and shape?',
+                description: 'Click any node element to select it. The widget panel displays controls to change the label text and shape type. This example uses a flowchart diagram to demonstrate changing node properties visually.',
+                image: '/images/docs/docs4.1.png',
+                alt: 'Widget panel showing label and shape editing controls for flowchart node',
+            },
+            {
+                title: '4.2 How do I change node styles (fill color, stroke color, stroke width)?',
+                description: 'Select a node element to access the style controls in the widget panel. You can change the fill color (background), stroke color (border), and stroke width. This example uses a sequence diagram to show how style changes affect the appearance.',
+                image: '/images/docs/docs4.2.png',
+                alt: 'Widget panel showing fill color, stroke color, and stroke width controls for sequence diagram node',
+            },
+            {
+                title: '4.3 How do I change table node colors (heading and row)?',
+                description: 'For table-style nodes in ER diagrams, select the node to access table-specific style controls. The widget panel lets you change the heading color and row color independently, allowing you to customize database entity appearance.',
+                image: '/images/docs/docs4.3.png',
+                alt: 'Widget panel showing heading color and row color controls for ER diagram table node',
+            },
+            {
+                title: '4.4 How do I edit nested element properties?',
+                description: 'For architecture diagrams with nested elements, click a parent container to reveal accordion controls in the widget panel. Expand the accordion to access nested children and modify their label, shape, fill color, stroke color, and stroke width individually.',
+                image: '/images/docs/docs4.4.png',
+                alt: 'Widget panel showing accordion with nested element properties for architecture diagram',
+            },
+            {
+                title: '4.5 How do I change connection type and label?',
+                description: 'Click any connection (edge) to select it. The widget panel displays controls to change the connection type: Forward (→), Backward (←), Bidirectional (↔), or Undirected (--). You can also edit the connection label directly. This example uses a UML diagram.',
+                image: '/images/docs/docs4.5.png',
+                alt: 'Widget panel showing connection type and label editing controls for UML diagram',
+            },
+            {
+                title: '4.6 How do I change connection styles (line color, line style, stroke width)?',
+                description: 'Select any connection to access style controls for lines. The widget panel allows you to change line color, line style (solid, dashed, dotted), and stroke width. This example uses an architecture diagram to demonstrate connection styling.',
+                image: '/images/docs/docs4.6.png',
+                alt: 'Widget panel showing line color, line style, and stroke width controls for architecture diagram connection',
+            },
+            {
+                title: '4.7 How do I edit markdown content and styles?',
+                description: 'Click a markdown element to select it. The widget panel provides a text editor for markdown content, plus style controls to change the background color and border color. This example uses an architecture diagram with embedded markdown annotations.',
+                image: '/images/docs/docs4.7.png',
+                alt: 'Widget panel showing markdown editor with background color and border color controls for architecture diagram',
+            },
+        ],
+    },
 ];

@@ -7,23 +7,23 @@ export const viewingExportingSections: GuideSection[] = [
         description: 'View diagrams in full-screen mode with zoom controls.',
         subsections: [
             {
-                title: '4.1 How do I enter full-screen mode?',
+                title: '5.1 How do I enter full-screen mode?',
                 description:
                     'Click the full-screen button in the top-right corner to expand your diagram for better visibility.',
-                image: '/images/docs/docs4.1.png',
+                image: '/images/docs/docs5.1.png',
                 alt: 'Full screen mode navigation',
             },
             {
-                title: '4.2 What can I do in full-screen mode?',
+                title: '5.2 What can I do in full-screen mode?',
                 description: 'In full-screen mode, you can examine every detail, connection, and element with enhanced clarity. The expanded view is ideal for presentations, detailed analysis, and reviewing complex diagrams.',
-                image: '/images/docs/docs4.2.png',
+                image: '/images/docs/docs5.2.png',
                 alt: 'Full screen diagram view',
             },
             {
-                title: '4.3 How do I zoom in full-screen mode?',
+                title: '5.3 How do I zoom in full-screen mode?',
                 description:
                     'Use zoom buttons to adjust diagram size for optimal viewing. Focus on specific sections or view the complete overview. Controls maintain diagram quality at any zoom level.',
-                image: '/images/docs/docs4.3.png',
+                image: '/images/docs/docs5.3.png',
                 alt: 'Zoom in and out controls',
             },
         ],
@@ -34,17 +34,17 @@ export const viewingExportingSections: GuideSection[] = [
         description: 'Export diagrams as SVG or PNG in various formats.',
         subsections: [
             {
-                title: '5.1 What export formats are available?',
+                title: '6.1 What export formats are available?',
                 description:
                     'Download diagrams as SVG (scalable for printing) or PNG (pixel-perfect for digital use). Choose the format that suits your needs.',
-                image: '/images/docs/docs5.1.png',
+                image: '/images/docs/docs6.1.png',
                 alt: 'Export menu with format options',
             },
             {
-                title: '5.2 What aspect ratios can I choose for PNG?',
+                title: '6.2 What aspect ratios can I choose for PNG?',
                 description:
                     'Choose from multiple aspect ratios: Original Size, 1:1 (Square), 4:3 (Standard), 16:9 (Widescreen), A4 Landscape, A4 Portrait. Each ratio optimizes your diagram for different use cases.',
-                image: '/images/docs/docs5.2.png',
+                image: '/images/docs/docs6.2.png',
                 alt: 'PNG export aspect ratio options',
             },
         ],
