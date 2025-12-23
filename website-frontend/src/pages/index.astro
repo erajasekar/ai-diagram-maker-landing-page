@@ -67,7 +67,7 @@ const faqItems = [
   {
     title: 'Can I generate diagrams from my code repository?',
     description:
-      'Yes! Our Code to Diagram feature can analyze GitHub public repositories and automatically generate architecture diagrams. Simply provide a public GitHub repository URL and AI will visualize the codebase structure. Note: This currently only supports public repositories. Private repository support is coming soon.',
+      'Yes! Our Code to Diagram feature can analyze both public and private GitHub repositories and automatically generate architecture diagrams. Simply provide a GitHub repository URL (public repos work without authentication, private repos require GitHub authentication). AI will visualize the codebase structure instantly.',
   },
 ];
 
@@ -228,7 +228,7 @@ const breadcrumbItems = [{ name: 'Home', url: '/' }];
       {
         title: 'Code-to-Diagram',
         description:
-          'Generate diagrams from GitHub public repositories. AI analyzes your codebase and creates architecture diagrams automatically.',
+          'Generate diagrams from GitHub repositories (public and private). AI analyzes your codebase and creates architecture diagrams automatically.',
         icon: 'tabler:brand-github',
       },
       {
