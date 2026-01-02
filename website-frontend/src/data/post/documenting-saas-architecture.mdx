@@ -58,6 +58,17 @@ You give the AI that prompt, and in a few seconds, it gives you back a complete 
 
 *Figure: Diagram generated from the prompt message.*
 
+**Diagram explanation**
+
+- **React Frontend → Node.js API Gateway:** The user-facing single-page app sends HTTPS requests to a centralized API gateway which terminates incoming traffic and routes requests to backend services.
+- **API Gateway routes:** In the diagram the gateway forwards traffic on logical routes such as `/users`, `/payments`, and `/notifications` to the appropriate microservice.
+- **Backend Services (microservices container):** Three services—**User Service**, **Payment Service**, and **Notification Service**—are grouped to indicate they are independent deployable services that together form the platform backend.
+- **Data stores:** The **User Service** and **Payment Service** persist data to the primary **MongoDB** database (user profiles, payment records). The diagram shows those connections as the primary data flow for CRUD and record storage.
+- **Redis cache:** The **Payment Service** also connects to a **Redis** cache used for session management and short‑lived state (e.g., session tokens, rate limiting, or transient payment state).
+- **External API:** Payment processing is delegated to an external provider (shown as the **Stripe API**). The Payment Service calls Stripe to complete charges; Stripe is depicted off to the side as a third‑party dependency.
+
+This layout is intended to be a high‑level, accurate mapping of the system: frontend → gateway → grouped backend services → persistence and external APIs.
+
 ## Method 2: The Code-to-Diagram Approach (For Ultimate Accuracy) ##
 Now, this second method is the real game changer for documenting an existing system. This is how you get a diagram that is not just an illustration, but a genuine reflection of your actual, deployed code.
 
