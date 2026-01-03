@@ -47,7 +47,23 @@ What's really incredible about this is that you don't even need to spend time cl
 
 You can simply copy your notes, paste them into AIDiagramMaker, and add a very simple instruction at the beginning.
 
-**Prompt:** "Create a flowchart from these notes about our new customer support process." (Followed by pasting the raw notes from above).
+**Prompt:** "Create a flowchart from these notes about our new customer support process."
+
+- Customer submits a support ticket via web portal
+- Ticket is auto-assigned to a Tier 1 agent
+- Agent checks the knowledge base for known issues
+- If it's a known issue, send the KB link and close the ticket
+- If it's new, agent attempts resolution; if resolved within 1 hour, close the ticket
+- If not resolved in 1 hour, escalate to a Tier 2 engineer
+- Tier 2 fixes the issue, notifies the customer, and closes the ticket
+
+![Customer Support Process Flowchart](~/assets/images/blog/Customer_Support_Process_Flowchart.png)
+
+**Diagram Explanation:**
+- The flowchart visually maps the customer support ticket process from submission to resolution.
+- Decision points (like "Known Issue?" and "Resolved Within 1 Hour?") are clearly shown, making the escalation path easy to follow.
+- Each step and outcome is explicit, helping teams quickly align on the process and spot any gaps before implementation.
+
 
 ### The Polished Diagram (The "After") ###
 You hit enter, and a few seconds later, a high quality [flowchart](/glossary/flowchart) appears. It's not just a guess; the AI has correctly parsed the logic from your notes.
