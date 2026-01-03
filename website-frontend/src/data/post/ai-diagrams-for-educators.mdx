@@ -48,6 +48,14 @@ This is perhaps the most obvious benefit. The hours you used to spend creating d
 
 Suddenly, a task that might have taken half an hour is done in thirty seconds, and the result is clean, professional, and consistent with all your other materials.
 
+![UML Vehicle Class Diagram](~/assets/images/blog/Vehicle_Class_Hierarchy.png)
+
+This UML diagram illustrates inheritance and class responsibilities in a concise example:
+
+- **`Vehicle` (superclass):** shared attributes like `brand`, `model`, `year` and common methods such as `start()` and `stop()`.
+- **`Car` and `Bicycle` (subclasses):** extend `Vehicle` with specific fields and behaviors (e.g., `Car` adds `numDoors` and `openTrunk()`, `Bicycle` adds `numGears` and `ringBell()`).
+- **Teaching tip:** Ask students to add a method to each subclass and explain how polymorphism lets code treat `Vehicle` instances uniformly while subclasses provide specialized behavior.
+
 ### 3. Innovative Student Assignments ###
 This is where things get really interesting. You can flip the model. Instead of asking your students to draw a diagram of a process, you can ask them to write a perfectly clear, step by step description of it. Their submission is the text itself. You can then grade them based on how accurately the AI can generate a correct diagram from their description.
 
@@ -71,6 +79,15 @@ You could simply type the following prompt into AIDiagramMaker:
 **Prompt:** "Create a flowchart for a simple program that checks if a student's grade is greater than or equal to 50. If it is, show 'Pass'. If not, show 'Fail'."
 
 In seconds, the AI will generate a perfect flowchart. It will have an oval for the start, a rectangle for the input, a diamond for the "grade >= 50?" decision, and two separate paths leading to the "Pass" and "Fail" outcomes. It's simple, clear, and takes almost no effort.
+
+![Student Grade Check Flowchart](~/assets/images/blog/Student_Grade_Check_Flowchart.png)
+
+This flowchart demonstrates a basic conditional control flow used to teach boolean logic:
+
+- **Input:** read the student's numeric grade.
+- **Decision:** test `grade >= 50` (diamond node) to branch execution.
+- **Outcomes:** follow the "Pass" path if true, otherwise the "Fail" path; both converge to the end node.
+- **Teaching tip:** Have students convert the flowchart to pseudocode or a small function and trace it with sample grades to verify behavior.
 
 Explore more about: [AI Flowchart Diagram](/glossary/flowchart)
 

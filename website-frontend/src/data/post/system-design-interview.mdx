@@ -48,12 +48,29 @@ You always want to start simple. As you begin explaining your initial, high leve
 
 In a few seconds, a simple, clean three component diagram appears on the screen. It's not detailed, but it's a starting point. It shows the interviewer you can think in broad strokes before diving into the weeds.
 
+![URL Shortening — High Level](~/assets/images/blog/url_shortening_service_architecture1.png)
+
+
+This simple view is ideal for the opening of a whiteboard explanation: introduce the actors and the major system boundaries before diving into internals.
+
+**Diagram note (high-level):**
+- **Browser → Web Server (shorten request):** The client submits a long URL to the shortening endpoint. This high-level diagram highlights the initial write request and the overall system boundary to use when opening the discussion.
+
 ### Step 2: Adding Write-Path Details ###
 The interviewer will probably ask you to elaborate. "Okay, tell me more about what happens when a user wants to create a new short URL." As you explain the logic for the "write path," you refine the diagram.
 
 **Follow-up Prompt:** "Expand on the web server. Add a 'Hash Generator' component that creates a short URL. The server then writes the short URL and the long URL to a SQL database."
 
 The diagram instantly updates. The web server now contains a new component, and the flow is more specific. You didn't have to erase anything. You just described the next layer of detail.
+
+![URL Shortening — Write Path (hash generator)](~/assets/images/blog/url_shortening_service_architecture2.png)
+
+
+This view focuses on the write path: how the service generates a compact token, checks for collisions, and persists the mapping for future redirects.
+
+**Diagram note (write path):**
+- **Hash Generator:** The shortening service delegates to a hash generator to produce a compact token (short URL). The generated token should be checked for collisions before persisting.
+- **Persistence (url_mappings):** The short/long mapping is stored in a database table (example schema: `id, short_url, long_url, created_at`). The write path stores the mapping and returns the short URL to the user.
 
 ### Step 3: Detailing the Read-Path (Redirection) ###
 Next, the conversation will naturally shift to the "read path." What happens when someone actually clicks on the shortened link? You explain the redirect flow, and update the diagram once more.
@@ -62,6 +79,17 @@ Next, the conversation will naturally shift to the "read path." What happens whe
 
 
 The diagram now includes this second critical flow. You could even use a follow up prompt to say "Make the lines for the redirect flow a different color" to make it even clearer.
+
+![URL Shortening — Complete Flow (shorten + redirect)](~/assets/images/blog/url_shortening_service_architecture3.png)
+
+
+This complete diagram shows end-to-end behavior and is perfect for discussing operational considerations like caching, rate limiting, and database scaling.
+
+**Diagram note (complete flow):**
+- **Redirect Service (read path):** When a short URL is requested, the redirect service looks up the long URL by `short_url` and issues an HTTP 301 redirect back to the client's browser.
+- **Operational concerns shown in the diagrams:** Add caching for hot redirects, rate limiting on create endpoints, monitoring for collision rates, and a background job for cleanup/analytics as indicated by the complete flow diagram.
+
+These images illustrate progressive refinement: start high level, add write-path internals, then show the full request/redirect lifecycle — exactly the pattern to use in live verbal whiteboarding.
 
 ## Why This is a Game-Changer for Interviews ##
 Using a tool like this is more than just a neat trick; it's a strategic advantage.
