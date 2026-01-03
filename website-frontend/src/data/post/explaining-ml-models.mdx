@@ -51,6 +51,20 @@ You can simply describe the process, step by step, including any loops or decisi
 ### The Instant Diagram ###
 In just a few seconds, the AI will process that description and generate a complete flowchart. What's amazing is how well it understands the logic. It will correctly create the sequential steps, but it will also create the diamond shaped decision box for "If accuracy is good?" and draw the two separate paths, one leading to deployment and the other looping back to the training step. It perfectly visualizes the iterative nature of model training.
 
+
+![Machine Learning Pipeline Flowchart](~/assets/images/blog/machine_learning_pipeline_flowchart.png)
+
+**Diagram explanation**
+
+- **Image Data Ingestion:** Raw labeled images are loaded from storage (datasets, S3, etc.) as the pipeline entry point.
+- **Data Preprocessing:** Images are normalized and prepared — the diagram highlights sub‑steps for **Image Resizing** and **Data Augmentation** (random crops, flips, color jitter) to increase robustness.
+- **Model Training (CNN):** Preprocessed batches are fed to a Convolutional Neural Network for training. The diagram shows this as a central processing block where weights are updated across epochs.
+- **Model Evaluation:** After a training run, the model is evaluated on a held‑out validation/test set to compute metrics like accuracy.
+- **Decision: Accuracy Good?** A decision node branches the flow: if the metric meets the target, the model proceeds to deployment; otherwise the diagram shows a loop back to `Model Training` for additional epochs or hyperparameter tuning.
+- **Model Deployment (API):** When ready, the trained model is packaged and served behind an API endpoint so applications can call it for inference.
+
+This short explanation mirrors the approach used in the SaaS architecture post: pair the visual with concise bullets that map each labeled element to real system responsibilities and data flow. Use the diagram to trace end‑to‑end flow and to identify where to add monitoring, data versioning, or validation checks.
+
 ## Detailing a Neural Network Architecture ##
 This approach is not just for high level workflows. You can also use it to get more specific and visualize the architecture of the model itself. This is something that is notoriously difficult to draw by hand.
 
@@ -61,6 +75,20 @@ Let's say you wanted to show the layers of your image classification model. You 
 
 ### The Resulting Architecture Diagram ###
 The output will be a clean, layered diagram that clearly shows the flow of data through the neural network. Each layer is distinct and labeled correctly. A diagram like this would be perfect for a research paper, a presentation to your team, or just for your own documentation.
+
+
+![Convolutional Neural Network Architecture](~/assets/images/blog/convolutional_neural_network_architecture.png)
+
+**Diagram explanation**
+
+- **Input Image:** The model accepts an input image (e.g., 224×224 RGB) which is passed into the network.
+- **Convolutional + ReLU layers:** Two convolutional layers extract hierarchical features (edges → textures → shapes). Each convolution is followed by a ReLU activation to introduce nonlinearity.
+- **Max Pooling layers:** After each convolution block a max pooling layer reduces spatial resolution, controls overfitting, and reduces compute for subsequent layers.
+- **Flatten:** The final feature maps are flattened into a 1‑D vector to prepare for dense classification layers.
+- **Fully Connected Layer:** Dense layers learn higher‑level combinations of features and map them toward class scores.
+- **Softmax Output:** The final layer uses a Softmax activation to produce class probabilities for the classification task.
+
+This explanation mirrors the concise style used in the SaaS architecture post: pair the visual with short bullets that map each label to the component's responsibility and data flow. Use this diagram when explaining model structure, expected input shapes, and where to add regularization or monitoring hooks.
 
 ## Why AI Diagramming is a Superpower for ML Teams ##
 This ability to create visuals so quickly is more than just a convenience. It's a kind of superpower for ML teams.

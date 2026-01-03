@@ -49,6 +49,19 @@ The beauty of an AI powered tool is that you don't need to know the complex synt
 ### The Output ###
 After you enter that prompt, the tool gets to work. In a few seconds, it will generate a perfectly formatted sequence diagram. You'll see the three "lifelines" it created automatically: one for the Client, one for the Authentication Service, and one for the User Database. You'll also see the horizontal arrows representing the messages, the API calls and responses, all arranged in the correct chronological order from top to bottom. It's clean, it's accurate, and it took almost no effort.
 
+
+![API Authentication Sequence Diagram](~/assets/images/blog/api_authentication_sequence1.png)
+
+**Diagram explanation**
+
+- **Client → Auth Service (/login):** The client submits credentials to the `/login` endpoint. This is the entry point for authentication requests.
+- **Auth Service → User Database (validate):** The Auth Service queries the User Database to verify the username/password and fetch any needed user metadata.
+- **User Database → Auth Service (user data):** The database returns the user record (or an error if not found/invalid). The diagram shows this as the synchronous response.
+- **Auth Service (generate JWT):** On successful validation the Auth Service creates a signed JWT (or session token) containing claims used for later authorization checks.
+- **Auth Service → Client (token):** The JWT is returned to the client, which stores it (e.g., localStorage or cookie) and includes it in the `Authorization` header for subsequent requests.
+
+Use this diagram to trace the authentication handshake, identify where to add logging and rate limiting, and to show where token validation or revocation hooks should be implemented.
+
 ## Expanding the Diagram for Subsequent Authenticated Requests ## 
 But what about the next step? The whole point of getting a token is to use it. A great diagramming tool should make it easy to add to your work.
 
@@ -57,6 +70,19 @@ Let's continue our scenario. The user is now logged in, and they want to view th
 **Follow-up Prompt:** "Now, add a second part to the flow. The Client makes a GET request to a '/profile' endpoint on a Profile Service, including the JWT in the Authorization header. The Profile Service validates the token and returns the user's profile data."
 
 The diagram will instantly update. It will add a new lifeline for the Profile Service and show the second sequence of events happening after the first. Your diagram now tells a much more complete story of the entire authentication and authorization process.
+
+
+![Expanded Authentication + Profile Flow](~/assets/images/blog/api_authentication_sequence2.png)
+
+**Second-part explanation**
+
+- **Client → Profile Service (GET /profile):** The client sends a request for profile data and includes the previously issued JWT in the `Authorization: Bearer <token>` header.
+- **Profile Service (validate token):** The Profile Service validates the JWT locally (verifies signature and claims) or calls an Auth/Introspection endpoint if using opaque tokens.
+- **Profile Service → User Database (fetch):** After successful validation, the Profile Service queries the User Database for the user's profile information.
+- **User Database → Profile Service (profile data):** The database returns the profile data which the Profile Service formats as needed.
+- **Profile Service → Client (profile):** The Profile Service returns the profile payload to the client; the client can now render the user's account details.
+
+This expanded view is useful for documenting where to place authorization checks, caching (e.g., profile cache), and monitoring (token validation failures, latency on DB lookups).
 
 ## Conclusion: Make Your APIs Understood at a Glance ##
 The benefits of this are, I think, pretty obvious. It leads to faster debugging, because you can visually trace the flow of data. It creates much clearer documentation for your team and for any external developers who might be consuming your API. And it makes onboarding new developers a whole lot easier when they can see how the services talk to each other instead of just reading code.
