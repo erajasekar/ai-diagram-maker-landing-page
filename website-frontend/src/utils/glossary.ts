@@ -67,8 +67,12 @@ const loadGlossary = async function (): Promise<Array<Post>> {
     const normalizedPosts = posts.map(async (post) => await getNormalizedGlossaryPost(post));
 
     const results = (await Promise.all(normalizedPosts))
-        .sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf())
-        .filter((post) => !post.draft);
+        .filter((post) => !post.draft)
+        .sort((a, b) => {
+            const aDate = (a.updateDate ?? a.publishDate)?.valueOf() ?? 0;
+            const bDate = (b.updateDate ?? b.publishDate)?.valueOf() ?? 0;
+            return bDate - aDate;
+        });
 
     return results;
 };
