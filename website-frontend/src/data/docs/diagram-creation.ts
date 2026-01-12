@@ -239,6 +239,13 @@ export const diagramCreationSections: GuideSection[] = [
                 image: '/images/docs/docs4.7.png',
                 alt: 'Widget panel showing markdown editor with background color and border color controls for architecture diagram',
             },
+            {
+                title: '4.8 How do I change font sizes?',
+                description:
+                    'Click the top font size icon on the canvas to open the Font Size Settings panel. Use the panel to adjust Shape Font Size and Connection Font Size (forward, backward, bidirectional and undirected) to improve readability and produce higher-quality exported images. Click "Save Changes" to apply the settings to the diagram.',
+                image: '/images/docs/docs4.8.png',
+                alt: 'Font Size Settings panel showing shape and connection font size controls',
+            },
         ],
     },
 ];
