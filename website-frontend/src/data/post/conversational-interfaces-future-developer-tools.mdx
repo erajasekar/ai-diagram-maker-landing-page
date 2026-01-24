@@ -76,17 +76,6 @@ Manual diagram creation is slow. Not because developers are bad at it, but becau
 
 A developer can describe a system architecture in two paragraphs of plain English. That same architecture, built manually in a traditional tool, might take an hour. The conversational approach reduces that hour to two minutes. That's not a marginal improvement. That's a different order of magnitude.
 
-### Accuracy: Say What You Mean, Get What You Mean ###
-Natural language is surprisingly precise when used intentionally. When a developer says "create a sequence diagram showing a user login flow," they have a very specific mental model. A good conversational tool, trained on thousands of examples, understands that model.
-
-The output isn't random. It's predictable. The tool knows that "login flow" typically involves a user, an authentication service, and a session store. It knows to show the credential submission, the validation step, and the token generation. It follows conventions because it has learned conventions.
-
-And if the output isn't quite right, you don't start over. You refine:
-
-**Follow-up Prompt:** "Add a step where the authentication service checks a Redis cache before hitting the database."
-
-The diagram updates. The feedback loop is conversational. You're iterating on the diagram the same way you'd iterate on code in a REPL. This is faster and more intuitive than hunting through menus to find the "edit connection" dialog.
-
 ### Accessibility: Power Without Expertise ###
 Here's an uncomfortable truth about traditional developer tools: they reward people who have time to invest in learning them. If you spend 20 hours mastering a complex diagramming tool, you'll be fast. But most developers can't or won't make that investment.
 
