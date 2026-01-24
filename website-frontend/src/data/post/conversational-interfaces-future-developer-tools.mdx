@@ -45,7 +45,7 @@ Let's return to that database diagram scenario. With a conversational interface,
 
 That's it. No UI to learn. No syntax to memorize. Just a clear description of what you want. And in return, you get a properly formatted entity-relationship diagram with all the tables, relationships, and cardinality markers in place.
 
-[Placeholder: Screenshot of an ER diagram generated from the prompt above]
+![ER diagram generated from natural language prompt](~/assets/images/blog/why-conversational-interfaces-er-diagram.png)
 
 This isn't magic. It's a different philosophy of tool design. The tool's job is no longer to expose every possible knob and lever. The tool's job is to understand intent.
 
@@ -54,7 +54,7 @@ When you interact conversationally, you're working at the level of intent, not i
 
 This is particularly powerful for complex, multi-step operations. Consider the task of visualizing an authentication flow for a web application.
 
-**Prompt:** "Show me the OAuth 2.0 flow for a single-page application. Include the authorization server, the resource server, and the client app. Show the initial authorization request, the token exchange, and how the access token is used to call protected APIs."
+**Prompt:** "Show me sequence diagram for the OAuth 2.0 flow for a single-page application. Include the authorization server, the resource server, and the client app. Show the initial authorization request, the token exchange, and how the access token is used to call protected APIs."
 
 In a traditional diagramming tool, this would require:
 - Selecting a sequence diagram template
@@ -66,7 +66,7 @@ In a traditional diagramming tool, this would require:
 
 With a conversational tool, all of that implementation detail is handled for you. You stated your intent. The tool executed it.
 
-[Placeholder: Screenshot of an OAuth 2.0 sequence diagram generated from the prompt above]
+![OAuth 2.0 sequence diagram generated from natural language](~/assets/images/blog/why-conversational-interfaces-sequence-diagram.png)
 
 ## Why Conversational Tools Win: The Productivity Multiplier ##
 This fundamental shift in interaction design creates real, measurable productivity gains. Conversational interfaces don't just make tools "easier to use"—they make previously impractical workflows suddenly practical.
@@ -134,7 +134,7 @@ The core experience is conversational. You describe a system, and you get a diag
 
 **Prompt:** "Create a microservices architecture diagram showing an API gateway, three backend services (user, product, and order), a shared PostgreSQL database, a Redis cache, and a message queue for async processing."
 
-[Placeholder: Screenshot of a microservices architecture generated from the prompt above]
+![Microservices architecture diagram from natural language description](~/assets/images/blog/why-conversational-interfaces-architecture-diagram.png)
 
 The diagram that emerges is clean, properly labeled, and follows conventions. The gateway is at the entry point. The services are appropriately grouped. The data stores are visually distinct from the compute components. This isn't random. It's the result of training on thousands of real-world architecture patterns.
 
@@ -154,6 +154,8 @@ Once a diagram exists, refining it is conversational:
 
 The diagram updates immediately. You're not hunting through property panels or style menus. You're describing the change, and it happens.
 
+![Iteratively updating a diagram with follow-up prompts](~/assets/images/blog/why-conversational-interfaces-architecture-diagram-modify.png)
+
 This makes the tool useful not just for initial creation, but for ongoing work. As your architecture evolves, your diagrams evolve with it, with minimal effort.
 
 ### Output as Code ###
@@ -162,6 +164,8 @@ Under the hood, diagrams are generated as D2 code—a modern, declarative diagra
 For developers, this is a game-changer. Diagrams stop being binary blobs in a `design-assets` folder. They become first-class artifacts in your codebase.
 
 If you need fine control, you can edit the D2 directly. It's readable and intuitive. But most of the time, you won't need to. The conversational interface handles 90% of use cases.
+
+![Editing diagram source code in D2 format](~/assets/images/blog/why-conversational-interfaces-d2-code-edit.png)
 
 ## The Future Is Conversational ##
 We're at the beginning of a major shift in how developers interact with tools. The pattern we're seeing with diagramming is happening across the industry.
@@ -175,18 +179,10 @@ This doesn't mean all UIs will disappear. There will always be cases where a gra
 They're faster. They're more accessible. They fit into how developers think. And as AI models continue to improve, they'll only get better at understanding increasingly complex and nuanced requests.
 
 ## Conclusion: The Tools That Understand You ##
-The best tool is the one you don't have to think about. It's the one that gets out of your way and lets you focus on the problem you're trying to solve, not the mechanics of the tool itself.
+The best tool is the one you don't have to think about—it gets out of your way and lets you focus on solving problems, not learning interfaces.
 
-For too long, developer tools have demanded too much. Learn my syntax. Memorize my shortcuts. Adapt to my mental model. That era is ending.
+For too long, developer tools have demanded too much: learn my syntax, memorize my shortcuts, adapt to my mental model. That era is ending. The tools that win are the ones that adapt to you, speak your language, and let you describe what you want.
 
-The tools that will win in the next decade are the ones that adapt to you. The ones that speak your language. The ones that let you describe what you want and just... do it.
-
-Conversational interfaces aren't a gimmick. They're not a "nice to have." They represent a fundamental rethinking of how software should work. They turn usage into a dialogue instead of a procedure.
-
-And for developers, that changes everything.
-
-If you're tired of fighting with your tools, if you've ever abandoned a diagram halfway through because it was too tedious, if you've ever wished you could just say what you want and have it happen—you're not alone. That frustration is real. And it's solvable.
-
-The future of developer tools is conversational. The question is whether you're ready to stop navigating and start describing.
+Conversational interfaces represent a fundamental rethinking of how software should work. They turn usage into a dialogue instead of a procedure. For developers tired of fighting with their tools or abandoning diagrams halfway through, this shift changes everything.
 
 **Try it yourself:** Generate your first diagram with natural language at [AIDiagramMaker.com](https://www.aidiagrammaker.com/) and experience the difference between learning a tool and just using one.
