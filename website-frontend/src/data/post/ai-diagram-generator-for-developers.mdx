@@ -89,6 +89,13 @@ Let's say you are designing a signup flow. Instead of dragging shapes, you type 
 
 In seconds, you have a professional [Process Flow Diagram](/glossary/process-flow-diagram-definition). You didn't touch a mouse.
 
+![User Signup Flowchart](~/assets/images/blog/user_signup_flowchart.png)
+
+Diagram explanation:
+- **Start → Validation → Branching:** The flow shows the initial input, a format validation decision, and branching for invalid vs valid inputs.
+- **Duplicate check & outcomes:** Valid submissions proceed to a database duplicate check with explicit paths for redirect-to-login (duplicate) and create-account → send-verification (new user).
+- **Triage use:** Useful as a quick reference for implementation and QA test-case generation.
+
 ### Unveiling Database Structures: AI-Powered ER Diagram Generation
 
 This is one of our most popular features for backend devs.
@@ -115,6 +122,12 @@ You can paste your Python or Java class definitions. We extract the methods, att
 
 For Sequence Diagrams, which are notoriously annoying to draw (all those [lifelines](/glossary/sequence-diagram-lifeline) and activation bars!), you can just describe the interaction: "Client sends request to Load Balancer. Load Balancer forwards to App Server. App Server queries DB." You can even use our tool for [generating sequence diagrams from code](/blog/code-to-sequence-diagram) snippets.
 
+![Three-Tier Sequence Flow](~/assets/images/blog/three-tier_architecture.png)
+
+Diagram explanation:
+- **Lifelines & Messages:** Shows `Client → Load Balancer → App Server → Database` as a linear sequence with clear request and response arrows.
+- **Where it's helpful:** Use this for simple request tracing, onboarding, and explaining synchronous call chains during architecture reviews.
+
 #### Scenario: Onboarding Juniors with Auto-Generated Class Diagrams
 
 Imagine onboarding a junior dev. Instead of walking them through file by file, you paste the core module code into our tool. You get a class diagram showing exactly how the PaymentGateway class inherits from the Service interface using [Object-Oriented Design](/glossary/object-oriented-design-definition) principles. It turns abstract code into a concrete map.
@@ -122,6 +135,13 @@ Imagine onboarding a junior dev. Instead of walking them through file by file, y
 ### Visualizing System Architecture
 
 We also support high level system architecture diagrams. You can describe your cloud stack like "AWS setup with EC2, connecting to RDS, behind a CloudFront CDN" and we visualize the infrastructure. It is perfect for including in your [High Level Design (HLD)](/glossary/high-level-design-definition) documents and managing your [Infrastructure as Code](/glossary/infrastructure-as-code-definition). Even researchers find it useful for [generating diagrams for academic papers](/blog/academic-research-diagram-generator).
+
+![AWS Architecture (EC2, RDS, CloudFront)](~/assets/images/blog/AWS_architecture.png)
+
+Diagram explanation:
+- **Edge & VPC layout:** `CloudFront` sits at the edge, routing requests into the `VPC` where EC2 instances in public subnets handle traffic and private subnet hosts the RDS database.
+- **Request & data flow:** Arrows indicate HTTPS requests through the CDN to compute and database queries flowing to RDS; this HLD highlights network boundaries and data paths for security reviews.
+- **Presentation use:** Ideal for HLD docs and stakeholder communication to show hosting topology and responsibilities.
 
 ## Who Benefits Most from AI-Driven Technical Diagramming?
 

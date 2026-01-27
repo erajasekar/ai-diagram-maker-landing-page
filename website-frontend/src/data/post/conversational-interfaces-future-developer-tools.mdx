@@ -48,6 +48,10 @@ That's it. No UI to learn. No syntax to memorize. Just a clear description of wh
 
 ![ER diagram generated from natural language prompt](~/assets/images/blog/why-conversational-interfaces-er-diagram.png)
 
+Diagram explanation:
+- **Auto-generated ER:** Tables and relationships are created from a single natural-language prompt, with cardinality and foreign-key relationships inferred automatically.
+- **Why it helps:** Saves the manual effort of laying out entities and linking relationships, letting you focus on domain design instead of tooling.
+
 This isn't magic. It's just a different philosophy of tool design. The tool's job isn't to expose every possible knob and lever. Its job is to understand what you're trying to do.
 
 ### Intent-Based Interaction ###
@@ -97,6 +101,10 @@ The core experience is conversational. You describe a system, and you get a diag
 
 ![Microservices architecture diagram from natural language description](~/assets/images/blog/why-conversational-interfaces-architecture-diagram.png)
 
+Diagram explanation:
+- **Service grouping:** Shows an API gateway at the edge with three backend services, a shared PostgreSQL database, a Redis cache, and a message queue for async processing.
+- **Design takeaway:** The layout emphasizes entry points, compute vs data components, and common architectural patterns so stakeholders can grasp the topology quickly.
+
 The diagram that comes out is clean, properly labeled, and follows conventions. The gateway is at the entry point. The services are grouped together. The data stores look visually distinct from the compute components. This isn't random. It's trained on thousands of real-world architecture patterns.
 
 ### Code to Diagram ###
@@ -119,6 +127,10 @@ The diagram updates immediately. You're not hunting through property panels or s
 
 ![Iteratively updating a diagram with follow-up prompts](~/assets/images/blog/why-conversational-interfaces-architecture-diagram-modify.png)
 
+Diagram explanation:
+- **Interactive refinement:** Demonstrates how follow-up prompts (highlighting, annotations, styling) update an existing diagram without rebuilding from scratch.
+- **Practical value:** Enables rapid iteration during design reviews or PR discussions—small changes are conversational, not manual.
+
 This makes the tool useful not just for initial creation, but for ongoing work. As your architecture evolves, your diagrams evolve with it, with minimal effort.
 
 ### Output as Code ###
@@ -129,6 +141,10 @@ For developers, this changes everything. Diagrams stop being binary blobs in a `
 If you need fine control, you can edit the D2 directly. It's readable and intuitive. But most of the time, you won't need to. The conversational interface handles 90% of what you'll want to do.
 
 ![Editing diagram source code in D2 format](~/assets/images/blog/why-conversational-interfaces-d2-code-edit.png)
+
+Diagram explanation:
+- **Code-as-diagram:** Shows editable D2 source alongside the rendered diagram, enabling precise control and versioning of visuals.
+- **Best of both worlds:** Use conversation for speed and D2 for deterministic, reviewable edits when exact output is required.
 
 ## The Future Is Conversational ##
 We're at the beginning of a major shift in how developers interact with tools. The pattern you're seeing with diagramming is happening across the industry. Code editors with conversational AI assistants. Natural language test generation. Intent-based CI/CD configurations.

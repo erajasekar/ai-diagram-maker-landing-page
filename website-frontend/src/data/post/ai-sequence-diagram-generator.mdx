@@ -62,6 +62,13 @@ The core of our tool is a text-to-visual engine. You can write in plain English 
 
 "User sends a login request to the Auth Service. Auth Service validates credentials with the User DB. If valid, generate a JWT and return it to the User."
 
+![User Authentication Flow](~/assets/images/blog/user_authentication_sequence1.png)
+
+Diagram explanation:
+- **Participants:** `User`, `Auth_Service`, and `User_DB` are shown as lifelines across the top.
+- **Sync validation:** The `Auth_Service` sends a synchronous validation request to `User_DB`, receives confirmation, then generates the JWT.
+- **Return path:** A dashed return shows the token being returned to the `User` — a clear happy-path depiction suitable for README examples.
+
 Our AI reads that. It identifies "User" and "Auth Service" and "User DB" as the participants. It identifies the actions as the messages. It understands the "If/Else" logic and creates an alternative fragment (an alt block in UML terms). In seconds, you have a strictly formatted UML sequence diagram.
 
 ### How Our AI Sequence Diagram Generator Transforms Text into Visuals
@@ -75,6 +82,13 @@ We map these intents to the correct visual notation: solid lines for sync calls,
 The initial generation is usually great, but real systems are messy. Maybe you forgot to include the error handling path. In a manual tool, you would sigh and start dragging boxes. With us, you just use the chat.
 
 "Add a step where the DB returns a timeout error."
+
+![User Authentication Flow - Timeout Error](~/assets/images/blog/user_authentication_sequence2.png)
+
+Diagram explanation:
+- **Error insertion:** The diagram shows the DB timing out during credential validation, returning an error back to `Auth_Service`.
+- **Failure handling:** The `Auth_Service` then returns a `503 Service Unavailable` (or similar) to the `User`, making the failure mode explicit for debugging and postmortem documentation.
+- **Layout update:** The AI-adjusted layout places the error flow under the original sequence while preserving lifeline alignment for easy comparison with the happy path.
 
 The AI understands context. It inserts that error flow into the existing diagram and adjusts the vertical spacing automatically. This conversational iteration allows you to refine the logic rapidly until it matches reality perfectly.
 

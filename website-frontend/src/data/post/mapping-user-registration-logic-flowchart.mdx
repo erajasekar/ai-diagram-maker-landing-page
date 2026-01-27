@@ -104,6 +104,14 @@ You hit enter. In seconds you have a clean linear flowchart. It is basic but it 
 
 The AI has drawn the decision diamonds. It has labeled the "Yes" and "No" paths. It has verified that the logic terminates at an "End" node. You didn't have to drag a single box.
 
+![User Registration Flowchart - Basic](~/assets/images/blog/user_registration_flowchart1.png)
+
+Diagram explanation:
+- **Start & Input:** The flow begins at `Start` where the user chooses a registration method or enters email and password.
+- **Format Validation:** A validation node checks email/password format before proceeding.
+- **Decision Paths:** Valid and invalid branches are clearly labeled; invalid paths show error and retry points, while valid paths continue to account creation and welcome email.
+- **Exportable Asset:** This basic output is suitable for quick sharing with product or engineering as an initial blueprint.
+
 ### Step 3: Refining with Chat
 
 Now comes the complex part. You need to add the Google Login and the edge cases. Instead of dragging boxes, you type into the chat:
@@ -115,6 +123,14 @@ The diagram updates instantly. The AI branches the start node. It adds the logic
 "Also add a check for password complexity. If the password is too weak show a specific error message."
 
 The AI inserts this step into the password flow. It moves all the downstream nodes automatically to make space.
+
+![User Registration Flowchart - Refined](~/assets/images/blog/user_registration_flowchart2.png)
+
+Diagram explanation:
+- **Third-party auth branch:** The refined diagram shows a dedicated Google OAuth branch that authenticates the user and checks whether the Google email already exists.
+- **Account Merge vs Create:** When the email exists, the flow illustrates merging/linking accounts; otherwise it creates a new user tied to Google.
+- **Password complexity & retries:** The email/password path includes a password-strength decision, explicit weak-password messaging, and retry loops back to input.
+- **Single source of truth:** The refined chart consolidates all paths (Google and Email/Password) into the final account-creation and welcome-email steps for clear handoff to engineering.
 
 ### Step 4: Finalizing and Exporting for Team Review and Development
 
