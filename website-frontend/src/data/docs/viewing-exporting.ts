@@ -47,6 +47,13 @@ export const viewingExportingSections: GuideSection[] = [
                 image: '/images/docs/docs6.2.png',
                 alt: 'PNG export aspect ratio options',
             },
+            {
+                title: '6.3 How do I export as .drawio.xml?',
+                description:
+                    'Export your diagram as a .drawio.xml file (Draw.io format) to preserve editable diagram data and enable importing back into draw.io / diagrams.net for further editing.',
+                image: '/images/docs/docs6.3.png',
+                alt: 'Export as drawio format option',
+            },
         ],
     },
 ];
