@@ -83,11 +83,25 @@ You have the logs open. Switch to our [AI Sequence Diagram Generator](/blog/ai-s
 
 Hit generate. You now have a clear map of the happy path. This anchors your understanding. You know who the players are and their respective [lifelines](/glossary/sequence-diagram-lifeline).
 
+![Checkout Service Flow - Happy Path](~/assets/images/blog/checkout_service_flow1.png)
+
+Diagram explanation:
+- **Happy path visualization:** Shows `User` -> `API Gateway` -> `Order Service` -> `Inventory Service` interactions with expected request/response timing.
+- **Lifelines and activations:** Activation bars illustrate where each service is active; the diagram makes it easy to see the normal call and return sequence for checkout.
+- **Use in triage:** This output anchors your mental model so you can compare expected behavior against actual logs quickly.
+
 ### Step 3: Refining with Actual Log Snippets or Failure Conditions
 
 Now add the failure: "Modify the diagram. The Inventory Service call takes 5 seconds. The Order Service has a 2 second timeout. Show the Order Service canceling the request and returning an error to the Gateway."
 
 The AI updates the diagram. It draws a large activation bar for the Inventory Service and an error arrow from the Order Service happening before the Inventory Service finishes.
+
+![Checkout Service Flow - Timeout Scenario](~/assets/images/blog/checkout_service_flow2.png)
+
+Diagram explanation:
+- **Timeout visualization:** Highlights the Inventory Service activation extending beyond the Order Service timeout, making the mismatch obvious.
+- **Error flow:** Shows the Order Service cancelling the outstanding call and returning an error (e.g., `503`) back through the `API Gateway` to the `User`.
+- **Postmortem aid:** This diagram becomes a concise artifact for incident reports, showing both timing and fail-paths clearly.
 
 ### Step 4: Identifying the Point of Failure Visually
 

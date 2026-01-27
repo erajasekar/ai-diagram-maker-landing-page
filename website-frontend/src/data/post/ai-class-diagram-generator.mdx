@@ -114,6 +114,13 @@ class Order {
 
 You hit generate. The diagram appears instantly. The relationships are drawn automatically based on the type definitions.
 
+![Customer and Order Class Diagram](~/assets/images/blog/customer_and_order_class_diagram.png)
+
+Diagram explanation:
+- **Classes & Members:** `Customer` shows attributes (`name`, `email`) and a `register()` method; `Order` contains a list of `Item` objects.
+- **Relationship:** The `Order` contains `Item` (aggregation/composition), illustrated by the connector labeled `contains` — useful for visualizing ownership and cardinality.
+- **When to use:** This diagram is ideal for onboarding or quick design reviews where static structure matters more than behavior.
+
 ### Effortless Updates: Adapting to Design Changes with a Simple Text Prompt
 
 If you decide to add a `phoneNumber` to the Customer, you just add it to the text or code snippet and [update the diagram](/blog/update-diagrams-automatically). The visual updates instantly. You never have to manually resize a box to fit new text again.

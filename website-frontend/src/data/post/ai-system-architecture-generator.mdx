@@ -59,6 +59,14 @@ With AI Diagram Maker, you simply type your stack:
 
 "A scalable web app on AWS. Use a Load Balancer distributing traffic to an Auto Scaling Group of EC2 instances. The database is Aurora PostgreSQL. Use S3 for storing user uploads and CloudFront as a CDN."
 
+![Scalable Web Application on AWS](~/assets/images/blog/saas_application_architecture.png)
+
+Diagram explanation:
+- **Edge & CDN:** `CloudFront` sits at the edge, serving static assets from `S3` and reducing latency for end users.
+- **Traffic distribution:** An `Application Load Balancer` distributes incoming requests to an Auto Scaling Group of EC2 instances, ensuring capacity adjusts with demand.
+- **Data stores:** `Aurora PostgreSQL` handles relational data while `S3` stores user uploads and static assets; arrows indicate request and storage flows.
+- **Outcome:** This HLD shows the happy-path data and request flows expected for a scalable, presentation-ready architecture diagram.
+
 Our AI parses this text. It recognizes the specific cloud components. It understands the standard relationships between them. It knows that CloudFront sits in front of S3. It knows that the Load Balancer sits in front of the EC2 instances. It generates a diagram that is technically accurate and visually structured.
 
 ### How AI Transforms Architectural Concepts into Visuals
@@ -108,6 +116,14 @@ It is a design project: not an engineering project.
 
 Type: "Three web servers in a private subnet connected to a public load balancer."
 Click Generate.
+
+![Public/Private Subnet Architecture](~/assets/images/blog/SaaS_Platform_Architecture.png)
+
+Diagram explanation:
+- **Network segregation:** Shows a `Public Subnet` containing the `Load Balancer` and a `Private Subnet` containing the three web servers, illustrating least-privilege exposure.
+- **Flow of requests:** External traffic reaches the load balancer in the public subnet which forwards requests to web servers in the private subnet.
+- **Backend connectivity:** Web servers in the private subnet connect to downstream resources (database and S3) for queries and uploads; arrows make these dependencies explicit for ops and security reviews.
+- **Presentation use:** This variant emphasizes VPC/subnet boundaries for architecture discussions and security-focused reviews.
 
 The AI handles the nesting and alignment. (Note: Specific cloud provider icons are coming soon; currently, we use standard shape representations).
 

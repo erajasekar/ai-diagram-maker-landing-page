@@ -146,6 +146,13 @@ For example, let's say you are mapping a user registration logic. You might writ
 
 "Start with a user clicking the 'Sign Up' button. Show a form asking for email and password. Check if the email contains an '@' symbol. If not show an 'Invalid Email' error and go back to the form. If yes send the data to the server."
 
+![User Sign-Up Flow](~/assets/images/blog/user_sign-up_flow1.png)
+
+Diagram explanation:
+- **Start:** User clicks the 'Sign Up' button which opens the email + password form.
+- **Client validation:** Email is checked for an '@' symbol; if invalid show an "Invalid Email" error and return to the form.
+- **Server submission:** If the email looks valid, the client sends the registration data to the server for processing.
+
 You can also use bullet points if that helps you organize your thoughts. The AI is flexible.
 
 ### Refining and Customizing Your AI-Generated Flowchart
@@ -157,6 +164,13 @@ Likely you will want to tweak it. This is where our chat interface shines. You d
 - "Add a decision diamond after sending data to server to check for server timeout."
 - "Label the arrow going back to the form as 'Retry'."
 - "Change the color of all error states to light red."
+
+![Server Timeout & Retry Flow](~/assets/images/blog/user_sign-up_flow1.png)
+
+Diagram explanation:
+- **Server timeout decision:** After sending data to the server, a decision checks for a server timeout.
+- **Retry path (errors):** If a timeout occurs, show a "Server Timeout" error (error states are shown in light red) and label the return arrow to the form as **Retry**.
+- **Success path:** If no timeout, proceed to process the registration and show the success message.
 
 The AI interprets these commands and updates the visual in real time. It keeps your hands on the keyboard and your mind on the flow.
 
