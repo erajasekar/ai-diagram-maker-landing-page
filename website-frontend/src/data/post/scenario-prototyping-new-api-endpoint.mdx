@@ -1,0 +1,70 @@
+---
+publishDate: 2025-12-29T00:00:00Z
+title: "Scenario: Prototyping a New API Endpoint"
+excerpt: This scenario explores how to align frontend and backend teams by prototyping API endpoints and JSON payloads visually using AI Diagram Maker before coding.
+image: ~/assets/images/blog/jan-scenario5.png
+category: API Design
+tags:
+  - prototyping
+  - api-design
+  - flowchart
+  - json-schema
+  - frontend-backend-alignment
+metadata:
+  canonical: https://aidiagrammaker.com/blog/scenario-prototyping-new-api-endpoint
+---
+
+You are a Backend Developer. You are sitting in a planning meeting with the Frontend Lead.
+You are discussing a new feature: "Wishlist."
+Users should be able to add items to a wishlist. They should be able to view it. They should be able to move items to the cart.
+"Just give me an endpoint," the Frontend dev says.
+"Sure," you say. "I will make `POST /wishlist`."
+You both leave the meeting thinking you agree. But you don't.
+You think `POST /wishlist` takes an `itemId`. They think it takes a full `Item` object. You think it returns a `201 Created`. They think it returns the updated list.
+You are about to waste three days building the wrong thing. You need to prototype the contract.
+
+## The Situation: Frontend Needs a New Data Route
+
+Verbal agreements are dangerous in API design. Words are vague. JSON is specific.
+If you start coding now you will build the backend logic. The frontend will build the UI mockups.
+Next week when you try to connect them nothing will work. "Why am I getting a 400 Bad Request?" they will ask. "Because you forgot the userId," you will answer.
+
+## The Goal: Agree on the Logic Before Coding
+
+You want to define the logic visually. You want to show exactly what data is needed and what steps the server takes.
+You want to "Fail Fast" on the design not the implementation.
+
+## The Workflow:
+
+Here is how you use AI Diagram Maker to align the team in five minutes.
+
+### Typing the Request/Response Flow
+
+You open the tool. You start typing the flow.
+"Client sends `POST /wishlist` with `itemId`. Server checks if user is logged in. If not return `401`. If yes check if item exists. If not return `404`. If yes add to DB and return `200 OK`."
+The AI generates a Flowchart.
+You show it to the Frontend dev.
+"Wait," they say. "If the user isn't logged in don't return `401`. We want to store it in local storage. Can we merge it later?"
+You catch the requirement gap instantly.
+
+### Visualizing the JSON payload logic (Class Diagram)
+
+Then you tackle the data. You paste the proposed JSON response structure into the tool.
+"Visualize this JSON: `{'wishlist': [{'id': 1, 'name': 'Shoe'}]}`"
+The AI draws a simple [Class Diagram](/json-to-diagram) showing the structure.
+"Do we need the price here?" the Frontend dev asks looking at the box. "Yes," you say. "I will add it."
+
+## The Result: Frontend/Backend Alignment
+
+You update the diagram. You export it. You paste it into the Slack channel.
+"Here is the contract," you say.
+Now you can both go build. You build the endpoint to match the diagram. They build the UI to match the diagram.
+When you connect them next week it just works.
+
+Prototype your API.
+Stop arguing about JSON schemas over Zoom.
+Use AI Diagram Maker to [visualize your API logic before you write a single line of controller code](/visualize-api-flow). It is the fastest way to get to "200 OK."
+
+## The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals
+
+To learn more about the tools used to create these prototypes, check out our guide: [The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals](/text-based-diagramming-tools).
