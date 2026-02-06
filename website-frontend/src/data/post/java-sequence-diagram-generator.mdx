@@ -1,5 +1,5 @@
 ---
-publishDate: 2025-12-29T00:00:00Z
+publishDate: 2026-01-29T00:00:00Z
 title: "Java Sequence Diagrams: Mapping Method Calls Automatically"
 excerpt: Stop tracing complex Java method calls in your head. Learn how to use a Java sequence diagram generator to instantly map Enterprise Java logic, Spring Boot flows, and asynchronous calls into clear visual timelines.
 image: ~/assets/images/blog/jan-cluster2.png
@@ -68,7 +68,7 @@ This visual distinction helps you spot data flow issues. You can see exactly whe
 
 ## Workflow: From IntelliJ/Eclipse to Diagram
 
-You don't need to install a heavy plugin that slows down your IDE. Our [text-based workflow](/text-based-diagramming-tools) fits right into your clipboard.
+You don't need to install a heavy plugin that slows down your IDE. Our [text-based workflow](/blog/text-based-diagramming-tools) fits right into your clipboard.
 
 ### Selecting the Relevant Business Logic
 
@@ -107,7 +107,7 @@ The generated diagram shows the flow:
 
 Suddenly you see the issue. The `UserRepository` call is happening inside a loop. You are hitting the database N+1 times.
 
-The code hid this inefficiency in a loop structure. The sequence diagram exposed it immediately as a wall of repetitive arrows. You have found the performance bottleneck visually. This technique is invaluable for conducting a [post-mortem analysis](/scenario-post-mortem-incident-report).
+The code hid this inefficiency in a loop structure. The sequence diagram exposed it immediately as a wall of repetitive arrows. You have found the performance bottleneck visually. This technique is invaluable for conducting a [post-mortem analysis](/blog/scenario-post-mortem-incident-report).
 
 ## Benefits of AI-Generated Java Docs
 

@@ -1,5 +1,5 @@
 ---
-publishDate: 2025-12-29T00:00:00Z
+publishDate: 2026-01-29T00:00:00Z
 title: "Visualizing Python Code: From Class Definitions to Diagrams"
 excerpt: Discover how to use an AI-powered Python class diagram generator to instantly turn your code into visual blueprints. Learn to visualize Django models, track inheritance, and refactor spaghetti code without heavy IDE plugins.
 image: ~/assets/images/blog/jan-cluster1.png
@@ -38,7 +38,7 @@ When you are looking at the child class you only see the methods defined right t
 
 Then there are the imports. `from .models import User`. `from .utils import Logger`.
 
-When everything imports everything else you create a web of dependencies. This [spaghetti code](/visualize-code-dependencies) is the primary cause of technical debt. It makes the code hard to test and hard to change. If you change one file you might break three others without realizing it because the connection wasn't obvious in the text.
+When everything imports everything else you create a web of dependencies. This [spaghetti code](/blog/visualize-code-dependencies) is the primary cause of technical debt. It makes the code hard to test and hard to change. If you change one file you might break three others without realizing it because the connection wasn't obvious in the text.
 
 Visualizing these dependencies is the first step to untangling them.
 
@@ -107,7 +107,7 @@ Imagine you inherit a legacy project. The previous developer put everything into
 
 You paste that entire file into the tool. The resulting diagram is a giant spiderweb. It looks scary but it is honest. It shows you exactly how tangled the code is.
 
-This technique is essential for [visualizing a "Before State"](/scenario-visualizing-refactoring-before-state) prior to any major refactor.
+This technique is essential for [visualizing a "Before State"](/blog/scenario-visualizing-refactoring-before-state) prior to any major refactor.
 
 ### Identifying Tight Coupling
 
@@ -131,4 +131,4 @@ Plugins usually try to visualize the entire project which creates a diagram so l
 
 With our text-based approach you curate the input. You only paste the three classes you are currently working on. This gives you a focused view that is actually useful for the task at hand. It creates a micro-map for your specific problem rather than a map of the entire world.
 
-This [text-based approach](/text-based-diagramming-tools) aligns with how developers actually work tackling one module at a time. It turns diagramming from a heavy documentation task into a quick daily utility.
+This [text-based approach](/blog/text-based-diagramming-tools) aligns with how developers actually work tackling one module at a time. It turns diagramming from a heavy documentation task into a quick daily utility.

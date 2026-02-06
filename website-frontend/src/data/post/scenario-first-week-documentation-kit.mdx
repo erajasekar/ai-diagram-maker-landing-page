@@ -1,5 +1,5 @@
 ---
-publishDate: 2025-12-29T00:00:00Z
+publishDate: 2026-01-29T00:00:00Z
 title: "Scenario: The \"First Week\" Documentation Kit"
 excerpt: This scenario describes how to quickly create a documentation kit for new engineers using AI Diagram Maker, reducing ramp-up time by visualizing architecture, data, and core flows.
 image: ~/assets/images/blog/jan-scenario4.png
@@ -43,12 +43,11 @@ Here is how you use AI Diagram Maker to build the kit in one hour.
 
 **1. The Architecture (30 mins)**
 You type your stack into the tool. "React Frontend talks to Node API. API uses Redis and Postgres. Everything runs in Docker."
-The AI generates a System Architecture diagram. It shows the boundaries. This helps clarify if you are working with a [Microservices vs. Monolith](/microservices-architecture-diagram) structure.
+The AI generates a System Architecture diagram. It shows the boundaries. This helps clarify if you are working with a [Microservices vs. Monolith](/blog/microservices-architecture-diagram) structure.
 
 **2. The Data (15 mins)**
 You run `pg_dump`. You paste the SQL schema into the tool.
-The AI generates the [ER Diagram](/postgres-erd-tool). You refine it to hide the boring tables and highlight the `User` and `Order` tables.
-
+The AI generates the [ER Diagram](/blog/postgres-erd-tool). You refine it to hide the boring tables and highlight the `User` and `Order` tables.
 **3. The Core Flow (15 mins)**
 You copy the main `checkout()` function from your controller. You paste it into the tool.
 The AI generates a Sequence Diagram. It shows the API call, the DB transaction, and the Stripe integration.
@@ -60,7 +59,7 @@ You create a folder `docs/onboarding`. You save the files there.
 You update the `README.md` to display them right at the top.
 
 
-You commit and push. This aligns perfectly with the ["Export & Commit" workflow](/version-control-diagrams) ensuring version control for your visuals.
+You commit and push. This aligns perfectly with the ["Export & Commit" workflow](/blog/version-control-diagrams) ensuring version control for your visuals.
 
 ## The Result: A Self-Serve Onboarding Experience
 
@@ -72,8 +71,8 @@ You did not have to spend four hours whiteboarding. The documentation did the wo
 
 Create your kit.
 Give your new hires the context they deserve.
-Use AI Diagram Maker to [generate a complete documentation suite in under an hour](/version-control-diagrams). It is the best welcome gift you can give a developer.
+Use AI Diagram Maker to [generate a complete documentation suite in under an hour](/blog/version-control-diagrams). It is the best welcome gift you can give a developer.
 
 ## The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals
 
-For more on creating maintainable documentation, check out our guide: [The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals](/text-based-diagramming-tools).
+For more on creating maintainable documentation, check out our guide: [The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals](/blog/text-based-diagramming-tools).
