@@ -1,5 +1,5 @@
 ---
-publishDate: 2025-12-29T00:00:00Z
+publishDate: 2026-01-29T00:00:00Z
 title: "What Is Synchronous Communication?"
 excerpt: Synchronous communication is a pattern where the client sends a request and waits for the server to respond before continuing, creating a direct real-time connection often called blocking.
 image: ~/assets/images/blog/jan-glossary10.png
@@ -42,7 +42,7 @@ How do you spot this dependency in a diagram?
 
 ### Closed arrowheads and return lines in Sequence Diagrams
 
-In a [sequence diagram](https://aidiagrammaker.com/blog/java-sequence-diagram-generator), synchronous calls have distinct markers.
+In a [sequence diagram](/blog/java-sequence-diagram-generator), synchronous calls have distinct markers.
 *   **Request**: A solid line with a filled (solid black) arrowhead. This means "I am blocking until you answer."
 *   **Response**: A dashed line with an open arrowhead pointing back. This is the return value.
 Seeing a dense block of synchronous calls alerts an architect to potential latency issues. If you have ten synchronous calls in a row, the total response time is the sum of all ten.
@@ -51,9 +51,9 @@ Seeing a dense block of synchronous calls alerts an architect to potential laten
 
 To understand system design tradeoffs, you should know these terms.
 
-*   **[Asynchronous](https://aidiagrammaker.com/glossary/what-is-asynchronous-communication)**: The opposite pattern where the sender does not wait.
+*   **[Asynchronous](/glossary/what-is-asynchronous-communication)**: The opposite pattern where the sender does not wait.
 *   **Latency**: The time you spend waiting for the synchronous response.
 *   **Blocking**: When a thread pauses execution while waiting for I/O or a network response.
 *   **Timeout**: The fail-safe mechanism used in synchronous calls to stop waiting after a certain time limit.
 
-For more on visualizing communication patterns, check out our Developer’s Guide: [The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals](https://aidiagrammaker.com/blog/text-based-diagramming-tools).
+For more on visualizing communication patterns, check out our Developer’s Guide: [The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals](/blog/text-based-diagramming-tools).

@@ -1,5 +1,5 @@
 ---
-publishDate: 2025-12-29T00:00:00Z
+publishDate: 2026-01-29T00:00:00Z
 title: "The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals"
 excerpt: This guide explores text-based diagramming tools and the shift toward programmable visuals. Learn how AI Diagram Maker leverages the D2 language to turn your code and logic into diagrams automatically, giving you the control of a developer with the output of a designer.
 image: ~/assets/images/blog/jan-pillar.png
@@ -109,7 +109,7 @@ It extracts the entities (nodes) and the connections (edges). It abstracts away 
 
 The AI constructs a D2 script based on that extracted logic. It then passes that script to the D2 rendering engine.
 
-This is where the visual magic happens. The engine calculates the optimal layout. It routes the connections. It applies a consistent styling theme. It outputs a vector graphic usually an [SVG](/what-is-vector-graphics-svg) or a PNG that represents your logic perfectly.
+This is where the visual magic happens. The engine calculates the optimal layout. It routes the connections. It applies a consistent styling theme. It outputs a vector graphic usually an [SVG](/glossary/what-is-vector-graphics-svg) or a PNG that represents your logic perfectly.
 
 ## Supported Stacks: Integrating Visuals into Your Codebase
 
@@ -117,7 +117,7 @@ We have optimized our AI models to handle specific technical stacks. This allows
 
 ### Python: From class definitions to UML structures
 
-For Python developers we focus on [Class Diagrams](/python-class-diagram-generator).
+For Python developers we focus on [Class Diagrams](/blog/python-class-diagram-generator).
 
 You can paste your Django models or your basic Python classes. We interpret the class definitions and the member variables. We identify relationships like inheritance and composition.
 
@@ -127,7 +127,7 @@ The output is a UML Class Diagram that shows exactly how your objects relate. Th
 
 Java is often used in complex enterprise systems where understanding the flow of execution is critical.
 
-We focus on generating [Sequence Diagrams](/java-sequence-diagram-generator) from Java code. You can paste a method that contains complex business logic. We trace the calls to other services or repositories.
+We focus on generating [Sequence Diagrams](/blog/java-sequence-diagram-generator) from Java code. You can paste a method that contains complex business logic. We trace the calls to other services or repositories.
 
 We visualize the synchronous calls and the return types. This turns a dense stack trace into a clear timeline of events helping you debug logic errors or concurrency issues.
 
@@ -135,7 +135,7 @@ We visualize the synchronous calls and the return types. This turns a dense stac
 
 Database schemas are notoriously hard to visualize from text.
 
-We support [PostgreSQL](/postgres-erd-tool) and other SQL dialects. By pasting your schema dump we map the tables. We use the Primary Key and Foreign Key constraints to draw the crow's foot notation lines between tables.
+We support [PostgreSQL](/blog/postgres-erd-tool) and other SQL dialects. By pasting your schema dump we map the tables. We use the Primary Key and Foreign Key constraints to draw the crow's foot notation lines between tables.
 
 This allows you to see the topology of your data. You can instantly spot isolated tables or circular dependencies that might cause issues down the line.
 
@@ -143,7 +143,7 @@ This allows you to see the topology of your data. You can instantly spot isolate
 
 JSON is the language of the web but reading large JSON files is painful. You lose track of the nesting.
 
-We allow you to visualize JSON structures as [Class Diagrams](/json-to-diagram).
+We allow you to visualize JSON structures as [Class Diagrams](/blog/json-to-diagram).
 
 We map JSON objects to Classes. We map the keys to Attributes. We map nested arrays to Relationships showing the cardinality (one-to-many). Note that since JSON is data-only these diagrams won't show methods but they provide a perfect visual map of your API payloads or NoSQL document structures.
 
@@ -177,7 +177,7 @@ Now your diagram is versioned. It is part of the project history. If you need to
 
 You might ask "Why doesn't it just sync to GitHub automatically?"
 
-While we are building that feature we believe the [manual workflow](/version-control-diagrams) offers a level of safety and control that is valuable.
+While we are building that feature we believe the [manual workflow](/blog/version-control-diagrams) offers a level of safety and control that is valuable.
 
 **Inspecting the Output Before Committing**
 AI is powerful but it is probabilistic. It can make mistakes.
@@ -189,7 +189,7 @@ By manually exporting you decide exactly where the file goes and how it is named
 
 ### Future Roadmap: Automated GitHub Syncing
 
-That said we know automation is the goal. We are actively working on a native [GitHub integration](/future-of-ai-diagramming) that will allow you to sync changes with a single click. But even then we will likely implement a "Review" step to maintain that layer of control.
+That said we know automation is the goal. We are actively working on a native [GitHub integration](/blog/future-of-ai-diagramming) that will allow you to sync changes with a single click. But even then we will likely implement a "Review" step to maintain that layer of control.
 
 ## Use Cases for Programmable Diagrams
 
@@ -202,7 +202,7 @@ Use it to create the "Big Picture" view. Define your abstract nodes like "Load B
 Use it before running a migration. Visualize the v1 schema and the v2 schema to ensure you haven't missed any critical data relationships.
 
 ### API Flow Documentation
-Use it to document your [endpoints](/visualize-api-flow). Visualize the request and response cycle including error states. This is valuable for frontend teams who need to understand how to consume your backend APIs.
+Use it to document your [endpoints](/blog/visualize-api-flow). Visualize the request and response cycle including error states. This is valuable for frontend teams who need to understand how to consume your backend APIs.
 
 ## Frequently Asked Questions about Text-Based Diagramming
 

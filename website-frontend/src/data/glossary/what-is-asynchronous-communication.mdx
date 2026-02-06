@@ -1,5 +1,5 @@
 ---
-publishDate: 2025-12-29T00:00:00Z
+publishDate: 2026-01-29T00:00:00Z
 title: "What Is Asynchronous Communication?"
 excerpt: Asynchronous communication allows a sender to transmit a message without waiting for an immediate response, decoupling systems and improving performance for tasks like email queues and heavy processing.
 image: ~/assets/images/blog/jan-glossary9.png
@@ -43,7 +43,7 @@ Async flows are harder to debug because they do not happen in a straight line. Y
 
 ### Open arrowheads in Sequence Diagrams
 
-In a [sequence diagram](https://aidiagrammaker.com/blog/java-sequence-diagram-generator), we have a specific symbol for this.
+In a [sequence diagram](/blog/java-sequence-diagram-generator), we have a specific symbol for this.
 *   **Synchronous Call**: A solid line with a filled arrowhead. (I am waiting for you).
 *   **Asynchronous Message**: A solid line with an open arrowhead (just the lines, no fill). (I am sending this and moving on).
 You might also see a slanted line indicating that the message takes time to travel. Seeing these open arrowheads tells a developer "Okay, I do not need to wait for a return value here."
@@ -52,9 +52,9 @@ You might also see a slanted line indicating that the message takes time to trav
 
 To design distributed systems, you should know these terms.
 
-*   **[Synchronous](https://aidiagrammaker.com/glossary/what-is-synchronous-communication)**: The opposite of Async. Blocking communication.
+*   **[Synchronous](/glossary/what-is-synchronous-communication)**: The opposite of Async. Blocking communication.
 *   **Message Queue**: A software component (like Kafka or SQS) used to store async messages until they can be processed.
 *   **Event Bus**: A pipeline that transports messages between services.
 *   **Callback**: A function that gets called when an async task is finally finished.
 
-For more on visualizing these complex flows, check out our Developer’s Guide: [The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals](https://aidiagrammaker.com/blog/text-based-diagramming-tools).
+For more on visualizing these complex flows, check out our Developer’s Guide: [The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals](/blog/text-based-diagramming-tools).

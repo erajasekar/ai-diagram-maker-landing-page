@@ -1,5 +1,5 @@
 ---
-publishDate: 2025-12-29T00:00:00Z
+publishDate: 2026-01-29T00:00:00Z
 title: "Refactoring Spaghetti Code: Visualizing Dependencies First"
 excerpt: This guide explains how to visualize code dependencies to effectively refactor complex legacy code, focusing on generating and analyzing dependency graphs to plan strategic changes.
 image: ~/assets/images/blog/jan-cluster9.png
@@ -96,8 +96,8 @@ Let us say you want to move from a monolithic database call to an external API.
 
 The diagram shows that your `Checkout` class currently talks directly to the `CreditCardTable`.
 You can visually plan the insertion of an adapter. "I will put a `StripeAdapter` box here. The `Checkout` class will point to the Adapter, not the Table."
-This visual planning gives you the confidence to start cutting. You are not guessing anymore. You are executing a plan. To see an example of visualizing a "before state" for refactoring, check out our scenario page: [Visualizing a "Before State" for Refactoring](https://aidiagrammaker.com/blog/scenario-visualizing-refactoring-before-state).
+This visual planning gives you the confidence to start cutting. You are not guessing anymore. You are executing a plan. To see an example of visualizing a "before state" for refactoring, check out our scenario page: [Visualizing a "Before State" for Refactoring](/blog/scenario-visualizing-refactoring-before-state).
 
 ## The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals
 
-For a comprehensive understanding of how text-based diagramming tools can revolutionize your approach to visualizing and managing complex codebases, explore our guide: [The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals](https://aidiagrammaker.com/blog/text-based-diagramming-tools).
+For a comprehensive understanding of how text-based diagramming tools can revolutionize your approach to visualizing and managing complex codebases, explore our guide: [The Programmable Diagram: A Developer’s Guide to D2 and Text-Based Visuals](/blog/text-based-diagramming-tools).
