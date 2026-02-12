@@ -56,5 +56,4 @@ export const advancedFeaturesSections: GuideSection[] = [
             },
         ],
     },
-    // shape-optimization content moved to icon-features.ts
 ];
