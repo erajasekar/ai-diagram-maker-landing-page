@@ -99,6 +99,11 @@ API -> DB: Save Order
 API -> Client: 200 OK
 
 
+![Checkout — success flow](~/assets/images/blog/payment_processing_flow_success.png)
+
+This generated sequence diagram shows the happy path for a `/checkout` request: the client sends the cart, the API charges the card via the payment gateway, the gateway responds with success, and the API persists the order before returning `200 OK` to the client. Use this visual to confirm required frontend states (loading, success screen) and backend invariants (persist after payment success).
+
+
 ### Visualizing Error States (Payment Failed)
 
 Then you generate the failure flow.
@@ -108,6 +113,11 @@ Client -> API: Send Cart
 API -> Stripe: Charge Card
 Stripe -> API: Declined
 API -> Client: 402 Payment Required
+
+
+![Checkout — payment declined flow](~/assets/images/blog/payment_processing_flow_failure.png)
+
+This failure diagram highlights the error path when the payment gateway declines the charge. The API surfaces the `402 Payment Required` status back to the client so the frontend can render an appropriate error message (for example: "Card declined — please try another payment method"). Including this alternate path ensures error handling is designed up-front.
 
 
 Now you hand both diagrams to the frontend team. They know exactly what to build. They know they need a success screen and a "Card Declined" error message.

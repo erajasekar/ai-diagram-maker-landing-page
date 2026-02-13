@@ -83,6 +83,28 @@ Now you can plan the surgery.
 Do not just start coding. Write a prompt describing the clean architecture you want.
 "Create a diagram where `OrderManager` only handles order logic. Move the email logic to a separate `NotificationService`. Move the payment logic to `PaymentGateway`. The `OrderManager` should depend on these services via interfaces."
 
+
+
+![Order Management System - Dependency Injection Pattern](~/assets/images/blog/order_management_system.png)
+
+Diagram Explanation:
+
+- **Overview:** The diagram shows a cleaned-up, interface-driven design where responsibilities are separated: `OrderManager` focuses solely on order orchestration; `NotificationService` and `PaymentGateway` handle email/notification and payment responsibilities respectively.
+
+- **OrderManager:** Coordinates order flow (create/update/cancel/get). It depends on `INotificationService` and `IPaymentGateway` interfaces rather than concrete implementations, enabling mocking and easier testing.
+
+- **NotificationService:** Encapsulates all email/SMS-related logic (for example, `sendOrderConfirmation(order)` and `sendShippingNotification(order)`). Concrete providers such as `EmailProvider` and `SMSProvider` implement `INotificationService`.
+
+- **PaymentGateway:** Handles payment operations and transaction logging (for example, `processPayment(amount, method)`, `refundPayment(transactionId)`, `validatePaymentMethod(method)`). Concrete adapters implement `IPaymentGateway`.
+
+- **Order (domain):** A plain data structure representing order state and items; used by `OrderManager` and service implementations.
+
+- **Design Benefits:**
+  - Separation of concerns: each component has a single responsibility.
+  - Testability: `OrderManager` can be unit-tested with mock `INotificationService` and `IPaymentGateway`.
+  - Swapability: payment/email providers can be swapped without changing `OrderManager`.
+  - Clear architecture: follows Dependency Inversion and enables DI patterns.
+
 ### Comparing "As-Is" vs "To-Be"
 
 Generate this "To-Be" diagram.

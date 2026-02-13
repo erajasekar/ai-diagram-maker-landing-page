@@ -79,6 +79,16 @@ You might write:
 
 D2 takes that simple line and handles all the routing and geometry. It figures out where to put the User and the API so the arrow doesn't cross over other lines messy. It handles the "how" so you can focus on the "what."
 
+**Diagram**
+
+![User Login Request Flow](~/assets/images/blog/user_login_request_flow.png)
+
+**Diagram Explanation**
+
+- **Actors:** `User` (client) and `API` (server) are shown as lifelines.
+- **Interaction:** A single `Login Request` arrow represents the client initiating authentication with the API.
+- **Use:** This minimal sequence diagram demonstrates how a simple D2 line maps to a readable visual; expand it with additional calls (e.g., `API -> AuthService`) to show authentication steps.
+
 ### How AI Bridges the Gap Between Natural Language and D2 Syntax
 
 While D2 is great you still have to learn the syntax. You have to remember if you need a semicolon or a bracket.
