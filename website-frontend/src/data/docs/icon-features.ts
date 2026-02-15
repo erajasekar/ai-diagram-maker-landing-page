@@ -17,7 +17,7 @@ export const iconFeaturesSections: GuideSection[] = [
             {
                 title: '13.2 Automatic shape optimization (standalone & leaf nodes)',
                 description:
-                    'When an icon is added the system may automatically switch the node to <strong>shape: image</strong> for safe, generic shapes such as rectangle, square, oval, person, and for nodes with no explicit shape. This automatic change only applies to standalone or leaf nodes (nodes without children) and never to container or protected semantic shapes. The goal is to make icons look cleaner when they do not need a container.',
+                    'When an icon is added the system may automatically switch the node to <strong>shape: image</strong> for safe, generic shapes such as rectangle, square, oval, person, and for nodes with no explicit shape. The system intelligently decides which nodes can be safely updated to standalone icon mode. The goal is to make icons look cleaner when they do not need a container.',
                 image: '/images/docs/docs13.2.png',
                 alt: 'Generated diagram showing automatic icon optimization for standalone nodes',
             },
