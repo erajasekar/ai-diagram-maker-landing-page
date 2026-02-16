@@ -45,12 +45,27 @@ Here is how you use AI Diagram Maker to build the kit in one hour.
 You type your stack into the tool. "React Frontend talks to Node API. API uses Redis and Postgres. Everything runs in Docker."
 The AI generates a System Architecture diagram. It shows the boundaries. This helps clarify if you are working with a [Microservices vs. Monolith](/blog/microservices-architecture-diagram) structure.
 
+#### Diagram
+
+![Docker-Based Application Architecture](~/assets/images/blog/docker_based_application_architecture.png)
+
+#### Diagram Explanation:
+This diagram shows a Docker-based application architecture. The user interacts with a React frontend container, which communicates with a Node.js API container. The API container handles business logic and connects to both a Redis container (for caching/session management) and a Postgres container (for persistent data storage). All services run as isolated containers on a single Docker host, enabling easy deployment and scalability.
+
 **2. The Data (15 mins)**
 You run `pg_dump`. You paste the SQL schema into the tool.
 The AI generates the [ER Diagram](/blog/postgres-erd-tool). You refine it to hide the boring tables and highlight the `User` and `Order` tables.
+
 **3. The Core Flow (15 mins)**
 You copy the main `checkout()` function from your controller. You paste it into the tool.
 The AI generates a Sequence Diagram. It shows the API call, the DB transaction, and the Stripe integration.
+
+#### Diagram
+
+![Checkout Sequence Flow](~/assets/images/blog/checkout_sequence_flow.png)
+
+#### Diagram Explanation:
+This sequence diagram visualizes the checkout process. It starts with the user triggering checkout in the frontend, which calls the Node API. The API validates the cart, begins a database transaction, creates the order, updates inventory, and interacts with Stripe to create a payment intent. After payment confirmation, the order status is updated and the user sees a success page. The diagram highlights the flow of data and the integration between the API, database, and Stripe for secure, consistent order processing.
 
 ### Committing them to the Repo (Manual Workflow)
 

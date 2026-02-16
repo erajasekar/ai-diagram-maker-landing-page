@@ -99,12 +99,6 @@ Diagram Explanation:
 
 - **Order (domain):** A plain data structure representing order state and items; used by `OrderManager` and service implementations.
 
-- **Design Benefits:**
-  - Separation of concerns: each component has a single responsibility.
-  - Testability: `OrderManager` can be unit-tested with mock `INotificationService` and `IPaymentGateway`.
-  - Swapability: payment/email providers can be swapped without changing `OrderManager`.
-  - Clear architecture: follows Dependency Inversion and enables DI patterns.
-
 ### Comparing "As-Is" vs "To-Be"
 
 Generate this "To-Be" diagram.
