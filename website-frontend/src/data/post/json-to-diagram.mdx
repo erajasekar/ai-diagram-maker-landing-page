@@ -82,6 +82,26 @@ You have a JSON file that looks like this:
 ```
 Reading this, you have to scan back and forth to match the IDs.
 
+
+**Prompt**
+
+Visualize this JSON as a class diagram with fields
+
+
+**Diagram**
+
+![Social Media Data Model](~/assets/images/blog/social_media_data_model.png)
+
+**Explanation**
+
+- **Overview:** The generated class diagram maps each top-level JSON object to a UML class: `User`, `Post`, and `Comment`. Fields become attributes and inferred types are shown where possible.
+
+- **User:** Contains `id` and `username`. The diagram shows that a `User` can author many `Post` objects (1 → * relationship).
+
+- **Post:** Contains `id`, `authorId`, and `title`. The `authorId` field is recognized as a reference to `User.id`, so a relationship line connects `Post` to `User`. `Post` also relates to `Comment` via `postId`.
+
+- **Comment:** Contains `id`, `postId`, and `content`. The `postId` field establishes the relationship back to `Post` (many comments belong to one post).
+
 ### The Process: Parsing the Keys and IDs
 
 You paste this into AI Diagram Maker. The prompt is simple:

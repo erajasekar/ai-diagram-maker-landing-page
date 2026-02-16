@@ -54,6 +54,25 @@ Then you tackle the data. You paste the proposed JSON response structure into th
 The AI draws a simple [Class Diagram](/blog/json-to-diagram) showing the structure.
 "Do we need the price here?" the Frontend dev asks looking at the box. "Yes," you say. "I will add it."
 
+Below are example diagrams produced from the prompts above.
+
+![Wishlist JSON Structure](~/assets/images/blog/wishlist_json_structure.png)
+
+**Wishlist JSON Diagram Explanation**
+
+- **Structure:** The diagram shows a `WishlistResponse` object that contains a `wishlist` array of `WishlistItem` objects.
+- **Fields:** Each `WishlistItem` has `id` (integer) and `name` (string) fields representing the minimal data returned to the client.
+- **Usage:** This structure maps directly to the JSON example used in the prompt and is useful for aligning frontend expectations about the payload shape.
+
+![POST /wishlist API Flow](~/assets/images/blog/post_wishlist_api_flow.png)
+
+**POST /wishlist Flowchart Explanation**
+
+- **Start:** Client sends `POST /wishlist` with `itemId` in the request body.
+- **Auth check:** If the user is not logged in the flow returns `401 Unauthorized` (end). If logged in, the server validates the item.
+- **Validation:** If the item doesn't exist the flow returns `404 Not Found`. If it exists the item is added to the wishlist in the database and the server returns `200 OK`.
+- **Purpose:** This flowchart documents the request/validation/result sequence so frontend and backend teams share the same contract.
+
 ## The Result: Frontend/Backend Alignment
 
 You update the diagram. You export it. You paste it into the Slack channel.

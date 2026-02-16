@@ -52,11 +52,10 @@ These boxes represent the logical grouping of code.
 Draw arrows to show dependency. "Order Service -> User Service."
 This tells you that the Order Service cannot function if the User Service is down. This dependency graph is the most critical artifact of your migration plan.
 
-### Note: Focusing on Logic Over Specific Cloud Icons
+### Enhanced Clarity with Automatic Icon Integration
 
-Right now, our tool focuses on the logic of the architecture rather than specific vendor icons.
-We do not use the AWS orange cube or the Azure blue cloud just yet. We use clean, labeled geometric shapes.
-This is actually an advantage during the design phase. It prevents you from getting distracted by "Which AWS service should I use?" and keeps you focused on "How do these systems interact?" You are designing the architecture, not the infrastructure purchasing list.
+
+Now, our tool automatically adds relevant icons to your diagrams to provide clear visual cues for each service or component. This enhancement helps you quickly identify cloud services and architectural roles at a glance, while still keeping the focus on how systems interact. The use of icons improves clarity and communication without distracting from the core logic of your architecture.
 
 ## Mapping the "Before" and "After" States
 
@@ -87,6 +86,13 @@ Maybe it is the "Shared Config Service." If every arrow points there, you have i
 You can add abstract nodes for traffic control.
 "Client -> Load Balancer -> Service Instances."
 This shows how you plan to handle traffic spikes.
+
+#### Diagram
+
+![Load Balanced Architecture](~/assets/images/blog/load_balanced_architecture.png)
+
+#### Diagram Explanation
+This diagram illustrates a typical load balanced architecture. Client HTTP requests are routed to a load balancer, which distributes the traffic across multiple service instances. This setup improves scalability and reliability by ensuring no single instance is overwhelmed, and requests are handled efficiently.
 
 ## How AI Diagram Maker Accelerates the Design Process
 

@@ -44,6 +44,13 @@ You don't draw. You type the story into the tool.
 
 ### Visualizing the Timeout Event
 
+#### Diagram
+
+![Cascading Failure: Payment Gateway Timeout](~/assets/images/blog/cascading_failure_payment_gateway_timeout.png)
+
+#### Diagram Explanation:
+This sequence diagram illustrates a cascading failure during a payment gateway timeout. The user initiates a checkout, the API calls the payment gateway, which delays for 30 seconds. During this delay, the API health check times out, Kubernetes marks the pod as unhealthy and kills it, and the user ultimately receives a 502 error. The diagram visually highlights the root cause (latency), the propagation of failure, and the resulting user-facing error, making it clear for both technical and non-technical stakeholders.
+
 The AI generates the Sequence Diagram.
 It draws a massive vertical gap on the Payment Gateway lifeline representing the delay. It draws an "X" on the API lifeline showing the crash.
 You can explicitly label the gap: "30s Latency (Root Cause)."
