@@ -113,3 +113,19 @@
 .dd *:first-child {
   margin-top: 0;
 }
+
+/* Inline code styling */
+.prose code:not(pre code) {
+  @apply px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-navy-700 dark:text-brand-300 font-mono text-sm font-normal;
+  border: 1px solid theme('colors.gray.200');
+}
+
+.dark .prose code:not(pre code) {
+  border: 1px solid theme('colors.gray.700');
+}
+
+/* Ensure backticks are not visible */
+.prose code:not(pre code)::before,
+.prose code:not(pre code)::after {
+  content: '' !important;
+}
