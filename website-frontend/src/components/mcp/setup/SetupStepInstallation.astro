@@ -5,20 +5,26 @@ import { bodyText, headingH3, preBlock, linkBrand } from '~/pages/mcp/setup.cons
 <p class={`${bodyText} mb-6`}>
   You need <strong class="text-gray-900 dark:text-white">Node.js 18+</strong>. Choose one option below.
 </p>
-<div class="space-y-4">
+<div class="space-y-6">
   <div>
-    <h3 class={headingH3}>Option A — run directly with npx (no install)</h3>
+    <h3 class={headingH3}>Option A — run directly with npx (recommended)</h3>
+    <p class={`${bodyText} mb-3`}>
+      Nothing to install. Skip straight to the MCP configuration step
+    </p>
+    <p class={`${bodyText} mb-2`}>
+      The command below is just a standalone example to test the server works with any MCP-compatible client:
+    </p>
     <pre class={preBlock}><code>ADM_API_KEY=your_api_key npx ai-diagram-maker-mcp@latest</code></pre>
   </div>
   <div>
     <h3 class={headingH3}>Option B — global install</h3>
     <p class={`${bodyText} mb-2`}>
-      Install the <a
+      Prefer a globally installed binary? Install the <a
         href="https://www.npmjs.com/package/ai-diagram-maker-mcp"
         target="_blank"
         rel="noopener noreferrer"
         class={linkBrand}>ai-diagram-maker-mcp@latest</a
-      > package:
+      > package once:
     </p>
     <pre class={preBlock}><code>npm install -g ai-diagram-maker-mcp@latest</code></pre>
   </div>

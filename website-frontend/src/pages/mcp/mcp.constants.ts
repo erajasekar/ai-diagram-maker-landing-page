@@ -103,16 +103,16 @@ export const howItWorksCards: HowItWorksCard[] = [
   {
     title: 'Set up in minutes',
     description:
-      'Install the package, add your API key, and start the server. Point your AI tool at the endpoint—no extra infra or glue code.',
+      'Install the package, add your API key, and start the server. Point your AI tool at the endpoint.',
     iconPath: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
     gradient: 'brand',
   },
   {
     title: 'Generate from code',
     description:
-      'Send natural language, JSON, YAML, ASCII diagram, images, or Mermaid to the MCP tool and get back an interactive diagram ready to open, share, or export.',
+      'Send natural language, code, JSON, YAML, ASCII diagram, images, or Mermaid to the MCP tool and get back an interactive diagram ready to open, share, or export.',
     iconPath:
-      'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+      'M10 3h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V4a1 1 0 011-1zM4 14h5a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3a1 1 0 011-1zM15 14h5a1 1 0 011 1v3a1 1 0 01-1 1h-5a1 1 0 01-1-1v-3a1 1 0 011-1zM12 7v3m0 0H7m5 0h5m-10 0v3m10-3v3',
     gradient: 'navy',
   },
   {
@@ -133,8 +133,8 @@ export const howItWorksCards: HowItWorksCard[] = [
 
 // Data: Why use feature list items (bold title + description)
 export const whyUseFeatures: { bold: string; text: string }[] = [
-  { bold: '5 tools', text: ' — natural language, JSON, ASCII diagram, images, and Mermaid' },
-  { bold: 'Inline PNG rendering', text: ' — diagrams appear directly in the chat' },
-  { bold: '5 diagram types', text: ' — flowchart, sequence, ERD, system architecture, UML' },
-  { bold: 'Diagram URL in responses', text: ' — open in browser to view and edit' },
+  { bold: 'Multiple input options', text: ' : natural language, code, JSON, YAML, ASCII diagram, images, and Mermaid' },
+  { bold: 'Inline PNG rendering', text: ' : diagrams appear directly in the chat' },
+  { bold: '5 diagram types', text: ' : flowchart, sequence, ERD, system architecture, UML' },
+  { bold: 'Diagram URL in responses', text: ' : open in browser to view and edit' },
 ];
