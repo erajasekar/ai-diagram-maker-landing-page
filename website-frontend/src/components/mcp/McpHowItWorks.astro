@@ -1,0 +1,31 @@
+---
+import Headline from '~/components/ui/Headline.astro';
+import McpValueCard from '~/components/mcp/McpValueCard.astro';
+import { sectionBase, sectionWide, headlineClasses, howItWorksCards } from '~/pages/mcp/mcp.constants';
+
+interface Props {
+  userGuideApiLink: string;
+}
+
+const { userGuideApiLink } = Astro.props;
+const cards = howItWorksCards.map((card) =>
+  card.link ? { ...card, link: { ...card.link, href: userGuideApiLink } } : card
+);
+---
+
+<section class={`${sectionBase} ${sectionWide}`}>
+  <Headline
+    title="How it works"
+    subtitle="Install once, integrate with your favorite AI tools, and generate diagrams from chat."
+    classes={{
+      container: headlineClasses.container,
+      title: headlineClasses.title,
+      subtitle: headlineClasses.subtitle,
+    }}
+  />
+  <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+    {cards.map((card) => (
+      <McpValueCard card={card} key={card.title} />
+    ))}
+  </div>
+</section>

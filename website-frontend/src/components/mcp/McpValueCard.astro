@@ -1,0 +1,32 @@
+---
+import { valueCard, valueCardGradients, linkBrand } from '~/pages/mcp/mcp.constants';
+import type { HowItWorksCard } from '~/pages/mcp/mcp.constants';
+
+interface Props {
+  card: HowItWorksCard;
+}
+
+const { card } = Astro.props;
+const g = valueCardGradients[card.gradient];
+---
+
+<div class={valueCard.wrapper}>
+  <div class={`${valueCard.blur} ${g.blur}`} />
+  <div class={valueCard.inner}>
+    <div class={`${valueCard.iconBox} ${g.icon}`}>
+      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={card.iconPath} />
+      </svg>
+    </div>
+    <h3 class={valueCard.title}>{card.title}</h3>
+    <p class={valueCard.body}>
+      {card.description}
+      {card.link && (
+        <>
+          {' '}
+          <a href={card.link.href} class={linkBrand}>{card.link.label}</a>.
+        </>
+      )}
+    </p>
+  </div>
+</div>

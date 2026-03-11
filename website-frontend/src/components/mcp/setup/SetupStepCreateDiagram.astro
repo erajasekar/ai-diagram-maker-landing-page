@@ -1,0 +1,41 @@
+---
+import Image from '~/components/common/Image.astro';
+import { bodyText, headingH4, imageClass } from '~/pages/mcp/setup.constants';
+import { createDiagramSteps } from '~/data/mcp-setup-steps';
+---
+
+<p class={`${bodyText} mb-4`}>
+  Restart your MCP client (e.g. Cursor) after saving the config. Then in the chat, use a natural language prompt. The
+  AI will use the MCP tools to generate a diagram and return a link (and optionally an inline PNG).
+</p>
+
+<p class={`${bodyText} mb-2 font-medium`}>Example prompts you can try:</p>
+<ul class={`list-disc list-outside pl-6 space-y-1 mb-6 ${bodyText}`}>
+  <li>
+    <em
+      >"Create a microservices architecture with API gateway, auth service, user service, and PostgreSQL database"</em
+    >
+  </li>
+  <li><em>"Draw a sequence diagram for user login flow with JWT token generation"</em></li>
+  <li><em>"adm show the CI/CD pipeline for a Next.js app deployed to Vercel"</em></li>
+</ul>
+
+<p class={`${bodyText} mb-6`}>
+  Type your prompt in the chat and click <strong>Send</strong>. The diagram will be generated and you will get a URL
+  to open it in AI Diagram Maker.
+</p>
+
+<div class="space-y-10">
+  {
+    createDiagramSteps.map((step) => (
+      <div>
+        <h4 class={headingH4}>{step.title}</h4>
+        <p
+          class={`${bodyText} mb-4 [&_code]:bg-gray-200 dark:[&_code]:bg-gray-700 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-sm`}
+          set:html={step.description}
+        />
+        <Image src={step.image} alt={step.alt} class={imageClass} width={800} />
+      </div>
+    ))
+  }
+</div>

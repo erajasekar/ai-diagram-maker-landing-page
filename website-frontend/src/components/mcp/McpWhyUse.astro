@@ -1,0 +1,39 @@
+---
+import Headline from '~/components/ui/Headline.astro';
+import Button from '~/components/ui/Button.astro';
+import McpFeatureItem from '~/components/mcp/McpFeatureItem.astro';
+import { sectionBase, sectionNarrow, headlineClasses, featureCard, whyUseFeatures } from '~/pages/mcp/mcp.constants';
+
+interface Props {
+  setupLink: string;
+}
+
+const { setupLink } = Astro.props;
+---
+
+<section class={sectionBase}>
+  <div class={sectionNarrow}>
+    <Headline
+      title="Why use AI Diagram Maker MCP?"
+      subtitle="One integration for every way you describe a diagram."
+      classes={{
+        container: headlineClasses.containerTighter,
+        title: headlineClasses.title,
+        subtitle: headlineClasses.subtitleNarrow,
+      }}
+    />
+    <div class={featureCard.wrapper}>
+      <div class={featureCard.blur} />
+      <div class={featureCard.inner}>
+        <ul class={featureCard.list}>
+          {whyUseFeatures.map((item) => (
+            <McpFeatureItem bold={item.bold} text={item.text} key={item.bold} />
+          ))}
+        </ul>
+        <div class={featureCard.ctaWrap}>
+          <Button variant="primary" href={setupLink} text="Get started" icon="tabler:arrow-right" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

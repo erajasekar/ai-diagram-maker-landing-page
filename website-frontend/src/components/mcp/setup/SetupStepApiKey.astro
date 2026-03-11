@@ -1,0 +1,19 @@
+---
+import { getPermalink } from '~/utils/permalinks';
+import { bodyText, linkBrand } from '~/pages/mcp/setup.constants';
+
+const userGuideApiSection = getPermalink('/user-guide') + '#manage-api-mcp-server';
+---
+
+<p class={`${bodyText} mb-4`}>
+  Create an API key from your AI Diagram Maker account. We have a full guide with screenshots in the User Guide.
+</p>
+<ol class={`list-decimal list-outside pl-6 space-y-2 mb-4 ${bodyText}`}>
+  <li>Go to <strong>Settings</strong> (gear icon on the left navbar or from the user dropdown).</li>
+  <li>Open <strong>Integrations</strong> → <strong>API Keys</strong>.</li>
+  <li>Click <strong>Create API key</strong>, give it a name (e.g. "MCP Server"), and click Create.</li>
+  <li><strong>Copy the key immediately</strong> — it will not be shown again. Store it securely.</li>
+</ol>
+<p class={bodyText}>
+  See our <a href={userGuideApiSection} class={linkBrand}>guide for how to create an API key (with screenshots)</a>.
+</p>

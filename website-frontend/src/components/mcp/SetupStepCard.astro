@@ -1,0 +1,21 @@
+---
+import { sectionCard, sectionPadding, stepHeader, stepBadge, stepTitle } from '~/pages/mcp/setup.constants';
+
+interface Props {
+  stepNumber: number;
+  title: string;
+  id: string;
+}
+
+const { stepNumber, title, id } = Astro.props;
+---
+
+<section class={sectionCard}>
+  <div class={sectionPadding}>
+    <div class={stepHeader}>
+      <span class={stepBadge} aria-hidden="true">{stepNumber}</span>
+      <h2 id={id} class={stepTitle}>{title}</h2>
+    </div>
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import { getPermalink } from '~/utils/permalinks';
+import { linkBrand } from '~/pages/mcp/setup.constants';
+
+const userGuideApiSection = getPermalink('/user-guide') + '#manage-api-mcp-server';
+const mcpOverviewLink = getPermalink('/mcp');
+---
+
+<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">More resources</h2>
+<ul class="space-y-3">
+  <li>
+    <a
+      href="https://www.npmjs.com/package/ai-diagram-maker-mcp"
+      target="_blank"
+      rel="noopener noreferrer"
+      class={linkBrand}>NPM package: ai-diagram-maker-mcp</a
+    >
+  </li>
+  <li>
+    <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer" class={linkBrand}
+      >MCP documentation</a
+    >
+  </li>
+  <li><a href={userGuideApiSection} class={linkBrand}>User guide: Manage API for MCP Server</a></li>
+  <li><a href={mcpOverviewLink} class={linkBrand}>MCP Server overview</a></li>
+</ul>

@@ -1,0 +1,33 @@
+---
+import HeroText from '~/components/widgets/HeroText.astro';
+import { NPM_PACKAGE_URL } from '~/pages/mcp/mcp.constants';
+
+interface Props {
+  setupLink: string;
+}
+
+const { setupLink } = Astro.props;
+---
+
+<section class="relative not-prose overflow-hidden">
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 md:pt-20 pb-12 md:pb-16">
+    <HeroText
+      tagline="Integrations"
+      title="AI Diagram Maker MCP Server"
+      subtitle="Generate software engineering diagrams directly inside Cursor, Claude Desktop, Claude Code, or any MCP-compatible AI. Use natural language, JSON, ASCII art, images, or Mermaid—get editable diagrams in seconds."
+      callToAction={{
+        variant: 'primary',
+        text: 'Setup MCP',
+        href: setupLink,
+        icon: 'tabler:settings',
+      }}
+      callToAction2={{
+        variant: 'secondary',
+        text: 'View on npm',
+        href: NPM_PACKAGE_URL,
+        target: '_blank',
+        icon: 'tabler:brand-npm',
+      }}
+    />
+  </div>
+</section>

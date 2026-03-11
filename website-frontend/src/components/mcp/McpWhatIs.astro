@@ -1,0 +1,52 @@
+---
+import { sectionBase, sectionNarrow, headingH2, headingH3, bodyParagraph, bodyParagraphLast, listBullet, listBulletItem, bulletDot, strongText } from '~/pages/mcp/mcp.constants';
+---
+
+<section class={sectionBase}>
+  <div class={sectionNarrow}>
+    <h2 class={headingH2}>What is MCP?</h2>
+    <p class={bodyParagraph}>
+      <strong class={strongText}>Model Context Protocol (MCP)</strong> is an open protocol that lets AI
+      applications connect to external tools and data sources in a standard way. Instead of each AI assistant building
+      its own integrations, MCP defines a common interface so tools like AI Diagram Maker can work with Cursor, Claude
+      Desktop, Claude Code, and any other MCP-compatible client.
+    </p>
+    <p class={bodyParagraphLast}>
+      The AI Diagram Maker MCP server exposes diagram-generation tools over MCP. When you ask your AI to "draw a
+      flowchart" or "create a sequence diagram," the assistant can call our server, which generates the diagram and
+      returns a link (and optionally an inline image). You get diagrams without leaving your editor or chat.
+    </p>
+
+    <h3 class={headingH3}>Benefits of using MCP for diagrams</h3>
+    <ul class={listBullet}>
+      <li class={listBulletItem}>
+        <span class={bulletDot}>•</span>
+        <span
+          ><strong class={strongText}>Stay in your workflow</strong> — Generate flowcharts, sequence
+          diagrams, ERDs, and more from natural language or data without switching to a separate diagram app.</span
+        >
+      </li>
+      <li class={listBulletItem}>
+        <span class={bulletDot}>•</span>
+        <span
+          ><strong class={strongText}>One integration, many clients</strong> — Set up the MCP server
+          once and use it from Cursor, Claude Desktop, Claude Code, or any tool that supports MCP.</span
+        >
+      </li>
+      <li class={listBulletItem}>
+        <span class={bulletDot}>•</span>
+        <span
+          ><strong class={strongText}>Diagrams from data</strong> — Turn JSON, YAML, ASCII art,
+          images, or Mermaid into editable diagrams via simple prompts.</span
+        >
+      </li>
+      <li class={listBulletItem}>
+        <span class={bulletDot}>•</span>
+        <span
+          ><strong class={strongText}>Secure and controllable</strong> — Use your own API key, revoke
+          or rotate it anytime, and keep diagram generation under your account.</span
+        >
+      </li>
+    </ul>
+  </div>
+</section>

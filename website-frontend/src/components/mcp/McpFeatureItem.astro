@@ -1,0 +1,26 @@
+---
+import { featureCard, CHECK_ICON_PATH, strongText } from '~/pages/mcp/mcp.constants';
+
+interface Props {
+  bold: string;
+  text: string;
+}
+
+const { bold, text } = Astro.props;
+---
+
+<li class={featureCard.item}>
+  <span class={featureCard.checkIconBox}>
+    <svg
+      class={featureCard.checkIcon}
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={CHECK_ICON_PATH} />
+    </svg>
+  </span>
+  <span class={featureCard.featureText}>
+    <strong class={strongText}>{bold}</strong>{text}
+  </span>
+</li>

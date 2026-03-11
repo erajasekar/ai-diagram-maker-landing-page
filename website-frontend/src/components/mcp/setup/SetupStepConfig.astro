@@ -1,0 +1,73 @@
+---
+import Image from '~/components/common/Image.astro';
+import {
+  bodyText,
+  bodyTextMuted,
+  headingH3,
+  headingH4,
+  codeInline,
+  preBlock,
+  imageClass,
+  cursorConfig,
+  claudeDesktopConfig,
+  admDebugEnv,
+} from '~/pages/mcp/setup.constants';
+import { cursorExampleSteps } from '~/data/mcp-setup-steps';
+---
+
+<p class={`${bodyText} mb-6`}>
+  Add the AI Diagram Maker MCP server to your client. Replace <code class={codeInline}>your_api_key_here</code> with
+  the API key you created in step 1.
+</p>
+
+<div class="mb-6">
+  <h3 class={headingH3}>Cursor</h3>
+  <p class={`${bodyText} mb-2`}>
+    Add to your Cursor MCP settings (<code class={codeInline}>~/.cursor/mcp.json</code> or via <strong
+      >Settings → MCP</strong
+    >):
+  </p>
+  <pre class={preBlock}><code>{cursorConfig}</code></pre>
+  <p class={`text-sm ${bodyTextMuted} mt-2`}>
+    To enable debug logging, add <code class={codeInline}>{admDebugEnv}</code> to the <code>env</code> object. View
+    output in Cursor → Output panel → MCP or ai-diagram-maker channel.
+  </p>
+</div>
+
+<p class={`${bodyText} mb-4 font-medium`}>We provide an example setup in Cursor AI tools. Follow these steps:</p>
+<div class="space-y-10">
+  {
+    cursorExampleSteps.map((step) => (
+      <div>
+        <h4 class={headingH4}>{step.title}</h4>
+        <p
+          class={`${bodyText} mb-4 [&_code]:bg-gray-200 dark:[&_code]:bg-gray-700 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-sm`}
+          set:html={step.description}
+        />
+        <Image src={step.image} alt={step.alt} class={imageClass} width={800} />
+      </div>
+    ))
+  }
+</div>
+
+<h3 class={`${headingH3} mt-10`}>Claude Desktop</h3>
+<p class={`${bodyText} mb-2`}>
+  Add to <code class={`${codeInline} break-all`}
+    >~/Library/Application Support/Claude/claude_desktop_config.json</code
+  > (macOS) or <code class={codeInline}>%APPDATA%\Claude\claude_desktop_config.json</code> (Windows):
+</p>
+<pre class={`${preBlock} mb-6`}><code>{claudeDesktopConfig}</code></pre>
+
+<h3 class={headingH3}>Claude Code</h3>
+<pre class={`${preBlock} mb-6`}><code>claude mcp add ai-diagram-maker \
+  --command "npx" \
+  --args "-y,ai-diagram-maker-mcp" \
+  --env ADM_API_KEY=your_api_key_here</code></pre>
+
+<h3 class={headingH3}>HTTP transport (remote / hosted)</h3>
+<p class={`${bodyText} mb-2`}>
+  Start the server in HTTP mode, then point your MCP client at <code class={codeInline}
+    >http://localhost:3001/mcp</code
+  >:
+</p>
+<pre class={preBlock}><code>ADM_API_KEY=your_api_key npx ai-diagram-maker-mcp --transport http --port 3001</code></pre>

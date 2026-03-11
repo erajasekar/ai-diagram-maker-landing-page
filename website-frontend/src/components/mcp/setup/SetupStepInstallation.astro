@@ -1,0 +1,22 @@
+---
+import { bodyText, headingH3, preBlock, linkBrand } from '~/pages/mcp/setup.constants';
+---
+
+<p class={`${bodyText} mb-6`}>
+  Install the <a
+    href="https://www.npmjs.com/package/ai-diagram-maker-mcp"
+    target="_blank"
+    rel="noopener noreferrer"
+    class={linkBrand}>ai-diagram-maker-mcp</a
+  > package. You need <strong class="text-gray-900 dark:text-white">Node.js 18+</strong>.
+</p>
+<div class="space-y-4">
+  <div>
+    <h3 class={headingH3}>Option A — run directly with npx (no install)</h3>
+    <pre class={preBlock}><code>ADM_API_KEY=your_api_key npx ai-diagram-maker-mcp</code></pre>
+  </div>
+  <div>
+    <h3 class={headingH3}>Option B — global install</h3>
+    <pre class={preBlock}><code>npm install -g ai-diagram-maker-mcp</code></pre>
+  </div>
+</div>

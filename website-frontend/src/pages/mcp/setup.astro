@@ -1,8 +1,15 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Image from '~/components/common/Image.astro';
-import { getPermalink } from '~/utils/permalinks';
-import { cursorExampleSteps, createDiagramSteps } from '~/data/mcp-setup-steps';
+import SetupPageHeader from '~/components/mcp/SetupPageHeader.astro';
+import SetupStepCard from '~/components/mcp/SetupStepCard.astro';
+import SetupSectionCard from '~/components/mcp/SetupSectionCard.astro';
+import SetupStepApiKey from '~/components/mcp/setup/SetupStepApiKey.astro';
+import SetupStepInstallation from '~/components/mcp/setup/SetupStepInstallation.astro';
+import SetupStepConfig from '~/components/mcp/setup/SetupStepConfig.astro';
+import SetupStepCreateDiagram from '~/components/mcp/setup/SetupStepCreateDiagram.astro';
+import SetupTriggerKeywords from '~/components/mcp/setup/SetupTriggerKeywords.astro';
+import SetupMoreResources from '~/components/mcp/setup/SetupMoreResources.astro';
+import { pageBg } from '~/pages/mcp/setup.constants';
 
 const metadata = {
   title: 'Setup AI Diagram Maker MCP | Cursor, Claude Desktop & More',
@@ -10,286 +17,37 @@ const metadata = {
     'Step-by-step guide to set up the AI Diagram Maker MCP server in Cursor, Claude Desktop, Claude Code, or any MCP-compatible client. Get your API key, install the package, and start generating diagrams from chat.',
   keywords: 'MCP setup, AI Diagram Maker MCP, Cursor MCP, Claude Desktop MCP, ai-diagram-maker-mcp install',
 };
-
-const userGuideApiSection = getPermalink('/user-guide') + '#manage-api-mcp-server';
-
-// Page layout
-const pageBg = 'min-h-screen bg-slate-100 dark:bg-slate-900';
-
-// Section card (reused for each step/section)
-const sectionCard =
-  'bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 overflow-hidden';
-const sectionPadding = 'p-6 md:p-8';
-
-// Step header (number badge + title)
-const stepBadge =
-  'flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-r from-navy-900 to-brand-600 text-white text-sm font-bold shadow-lg';
-const stepHeader = 'flex items-center gap-3 mb-4';
-const stepTitle = 'text-2xl font-bold text-gray-900 dark:text-white m-0';
-
-// Typography
-const bodyText = 'text-gray-600 dark:text-slate-300';
-const bodyTextMuted = 'text-gray-500 dark:text-slate-400';
-const headingH3 = 'text-lg font-semibold text-gray-900 dark:text-white mb-2';
-const headingH4 = 'text-lg font-semibold text-gray-900 dark:text-white mb-3';
-
-// Image: no box; image fits naturally
-const imageClass = 'w-full h-auto max-w-full block';
-
-// Code blocks
-const preBlock =
-  'bg-gray-900 dark:bg-gray-800 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm border border-gray-700';
-const codeInline = 'bg-gray-200 dark:bg-gray-700 px-1.5 py-0.5 rounded text-sm';
-
-// Link
-const linkBrand = 'text-brand-600 dark:text-brand-400 hover:underline font-medium';
-
-const cursorConfig = `{
-  "mcpServers": {
-    "ai-diagram-maker": {
-      "command": "npx",
-      "args": ["-y", "ai-diagram-maker-mcp"],
-      "env": {
-        "ADM_API_KEY": "your_api_key_here"
-      }
-    }
-  }
-}`;
-
-const claudeDesktopConfig = cursorConfig;
-
-const admDebugEnv = '"ADM_DEBUG": "1"';
 ---
 
 <Layout metadata={metadata}>
   <div class={pageBg}>
     <article class="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-      <header class="mb-12">
-        <a
-          href={getPermalink('/mcp')}
-          class={`inline-flex items-center gap-2 ${linkBrand} hover:text-brand-700 dark:hover:text-brand-300 text-sm mb-4 transition-colors`}
-        >
-          <span aria-hidden="true" class="inline-flex shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-          </span>
-          Back
-        </a>
-        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">Setup MCP</h1>
-        <p class={`text-lg ${bodyText} mt-3 max-w-2xl leading-relaxed`}>
-          Integrate AI Diagram Maker with Cursor, Claude Desktop, Claude Code, or any MCP-compatible client.
-        </p>
-      </header>
+      <SetupPageHeader />
 
       <div class="space-y-10">
-        <!-- Step 1: Get API key -->
-        <section class={sectionCard}>
-          <div class={sectionPadding}>
-            <div class={stepHeader}>
-              <span class={stepBadge} aria-hidden="true">1</span>
-              <h2 id="api-key" class={stepTitle}>Get your API key</h2>
-            </div>
-            <p class={`${bodyText} mb-4`}>
-              Create an API key from your AI Diagram Maker account. We have a full guide with screenshots in the User
-              Guide.
-            </p>
-            <ol class={`list-decimal list-outside pl-6 space-y-2 mb-4 ${bodyText}`}>
-              <li>Go to <strong>Settings</strong> (gear icon on the left navbar or from the user dropdown).</li>
-              <li>Open <strong>Integrations</strong> ? <strong>API Keys</strong>.</li>
-              <li>Click <strong>Create API key</strong>, give it a name (e.g. "MCP Server"), and click Create.</li>
-              <li><strong>Copy the key immediately</strong> ? it will not be shown again. Store it securely.</li>
-            </ol>
-            <p class={bodyText}>
-              See our <a href={userGuideApiSection} class={linkBrand}
-                >guide for how to create an API key (with screenshots)</a
-              >.
-            </p>
-          </div>
-        </section>
+        <SetupStepCard stepNumber={1} title="Get your API key" id="api-key">
+          <SetupStepApiKey />
+        </SetupStepCard>
 
-        <!-- Step 2: Installation -->
-        <section class={sectionCard}>
-          <div class={sectionPadding}>
-            <div class={stepHeader}>
-              <span class={stepBadge} aria-hidden="true">2</span>
-              <h2 id="installation" class={stepTitle}>Installation</h2>
-            </div>
-            <p class={`${bodyText} mb-6`}>
-              Install the <a
-                href="https://www.npmjs.com/package/ai-diagram-maker-mcp"
-                target="_blank"
-                rel="noopener noreferrer"
-                class={linkBrand}>ai-diagram-maker-mcp</a
-              > package. You need <strong class="text-gray-900 dark:text-white">Node.js 18+</strong>.
-            </p>
-            <div class="space-y-4">
-              <div>
-                <h3 class={headingH3}>Option A ? run directly with npx (no install)</h3>
-                <pre class={preBlock}><code>ADM_API_KEY=your_api_key npx ai-diagram-maker-mcp</code></pre>
-              </div>
-              <div>
-                <h3 class={headingH3}>Option B ? global install</h3>
-                <pre class={preBlock}><code>npm install -g ai-diagram-maker-mcp</code></pre>
-              </div>
-            </div>
-          </div>
-        </section>
+        <SetupStepCard stepNumber={2} title="Installation" id="installation">
+          <SetupStepInstallation />
+        </SetupStepCard>
 
-        <!-- Step 3: MCP Client Configuration -->
-        <section class={sectionCard}>
-          <div class={sectionPadding}>
-            <div class={stepHeader}>
-              <span class={stepBadge} aria-hidden="true">3</span>
-              <h2 id="config" class={stepTitle}>MCP client configuration</h2>
-            </div>
-            <p class={`${bodyText} mb-6`}>
-              Add the AI Diagram Maker MCP server to your client. Replace <code class={codeInline}
-                >your_api_key_here</code
-              > with the API key you created in step 1.
-            </p>
+        <SetupStepCard stepNumber={3} title="MCP client configuration" id="config">
+          <SetupStepConfig />
+        </SetupStepCard>
 
-            <div class="mb-6">
-              <h3 class={headingH3}>Cursor</h3>
-              <p class={`${bodyText} mb-2`}>
-                Add to your Cursor MCP settings (<code class={codeInline}>~/.cursor/mcp.json</code> or via <strong
-                  >Settings ? MCP</strong
-                >):
-              </p>
-              <pre class={preBlock}><code>{cursorConfig}</code></pre>
-              <p class={`text-sm ${bodyTextMuted} mt-2`}>
-                To enable debug logging, add <code class={codeInline}>{admDebugEnv}</code> to the <code>env</code> object.
-                View output in Cursor ? Output panel ? MCP or ai-diagram-maker channel.
-              </p>
-            </div>
+        <SetupStepCard stepNumber={4} title="Create a diagram with a prompt" id="prompt">
+          <SetupStepCreateDiagram />
+        </SetupStepCard>
 
-            <p class={`${bodyText} mb-4 font-medium`}>
-              We provide an example setup in Cursor AI tools. Follow these steps:
-            </p>
-            <div class="space-y-10">
-              {
-                cursorExampleSteps.map((step) => (
-                  <div>
-                    <h4 class={headingH4}>{step.title}</h4>
-                    <p
-                      class={`${bodyText} mb-4 [&_code]:bg-gray-200 dark:[&_code]:bg-gray-700 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-sm`}
-                      set:html={step.description}
-                    />
-                    <Image src={step.image} alt={step.alt} class={imageClass} width={800} />
-                  </div>
-                ))
-              }
-            </div>
+        <SetupSectionCard>
+          <SetupTriggerKeywords />
+        </SetupSectionCard>
 
-            <h3 class={`${headingH3} mt-10`}>Claude Desktop</h3>
-            <p class={`${bodyText} mb-2`}>
-              Add to <code class={`${codeInline} break-all`}
-                >~/Library/Application Support/Claude/claude_desktop_config.json</code
-              > (macOS) or <code class={codeInline}>%APPDATA%\Claude\claude_desktop_config.json</code> (Windows):
-            </p>
-            <pre class={`${preBlock} mb-6`}><code>{claudeDesktopConfig}</code></pre>
-
-            <h3 class={headingH3}>Claude Code</h3>
-            <pre
-              class={`${preBlock} mb-6`}><code>claude mcp add ai-diagram-maker \
-  --command "npx" \
-  --args "-y,ai-diagram-maker-mcp" \
-  --env ADM_API_KEY=your_api_key_here</code></pre>
-
-            <h3 class={headingH3}>HTTP transport (remote / hosted)</h3>
-            <p class={`${bodyText} mb-2`}>
-              Start the server in HTTP mode, then point your MCP client at <code class={codeInline}
-                >http://localhost:3001/mcp</code
-              >:
-            </p>
-            <pre
-              class={preBlock}><code>ADM_API_KEY=your_api_key npx ai-diagram-maker-mcp --transport http --port 3001</code></pre>
-          </div>
-        </section>
-
-        <!-- Step 4: Create diagram with a prompt -->
-        <section class={sectionCard}>
-          <div class={sectionPadding}>
-            <div class={stepHeader}>
-              <span class={stepBadge} aria-hidden="true">4</span>
-              <h2 id="prompt" class={stepTitle}>Create a diagram with a prompt</h2>
-            </div>
-            <p class={`${bodyText} mb-4`}>
-              Restart your MCP client (e.g. Cursor) after saving the config. Then in the chat, use a natural language
-              prompt. The AI will use the MCP tools to generate a diagram and return a link (and optionally an inline
-              PNG).
-            </p>
-
-            <p class={`${bodyText} mb-2 font-medium`}>Example prompts you can try:</p>
-            <ul class={`list-disc list-outside pl-6 space-y-1 mb-6 ${bodyText}`}>
-              <li>
-                <em
-                  >"Create a microservices architecture with API gateway, auth service, user service, and PostgreSQL
-                  database"</em
-                >
-              </li>
-              <li><em>"Draw a sequence diagram for user login flow with JWT token generation"</em></li>
-              <li><em>"adm show the CI/CD pipeline for a Next.js app deployed to Vercel"</em></li>
-            </ul>
-
-            <p class={`${bodyText} mb-6`}>
-              Type your prompt in the chat and click <strong>Send</strong>. The diagram will be generated and you will
-              get a URL to open it in AI Diagram Maker.
-            </p>
-
-            <div class="space-y-10">
-              {
-                createDiagramSteps.map((step) => (
-                  <div>
-                    <h4 class={headingH4}>{step.title}</h4>
-                    <p
-                      class={`${bodyText} mb-4 [&_code]:bg-gray-200 dark:[&_code]:bg-gray-700 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-sm`}
-                      set:html={step.description}
-                    />
-                    <Image src={step.image} alt={step.alt} class={imageClass} width={800} />
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-        </section>
-
-        <!-- Trigger keywords -->
-        <section class={sectionCard}>
-          <div class={sectionPadding}>
-            <h2 class={`text-2xl font-bold text-gray-900 dark:text-white mb-4`}>Trigger keywords</h2>
-            <p class={`${bodyText} mb-3`}>The AI will often pick the right tool when you use phrases like:</p>
-            <ul class={`list-disc list-outside pl-6 space-y-2 ${bodyText}`}>
-              <li><code class={codeInline}>adm ...</code></li>
-              <li><code class={codeInline}>ai diagram maker ...</code></li>
-              <li><code class={codeInline}>create a diagram of ...</code></li>
-              <li><code class={codeInline}>show me a flowchart / sequence diagram / ERD / architecture ...</code></li>
-              <li><code class={codeInline}>visualise / draw / diagram ...</code></li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- More resources -->
-        <section class={sectionCard}>
-          <div class={sectionPadding}>
-            <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">More resources</h2>
-            <ul class="space-y-3">
-              <li>
-                <a
-                  href="https://www.npmjs.com/package/ai-diagram-maker-mcp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class={linkBrand}>NPM package: ai-diagram-maker-mcp</a
-                >
-              </li>
-              <li>
-                <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer" class={linkBrand}
-                  >MCP documentation</a
-                >
-              </li>
-              <li><a href={userGuideApiSection} class={linkBrand}>User guide: Manage API for MCP Server</a></li>
-              <li><a href={getPermalink('/mcp')} class={linkBrand}>MCP Server overview</a></li>
-            </ul>
-          </div>
-        </section>
+        <SetupSectionCard>
+          <SetupMoreResources />
+        </SetupSectionCard>
       </div>
     </article>
   </div>
