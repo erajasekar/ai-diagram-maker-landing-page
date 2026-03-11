@@ -39,7 +39,7 @@ export const cursorConfig = `{
   "mcpServers": {
     "ai-diagram-maker": {
       "command": "npx",
-      "args": ["-y", "ai-diagram-maker-mcp"],
+      "args": ["-y", "ai-diagram-maker-mcp@latest"],
       "env": {
         "ADM_API_KEY": "your_api_key_here"
       }

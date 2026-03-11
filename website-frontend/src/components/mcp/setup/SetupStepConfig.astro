@@ -11,6 +11,7 @@ import {
   cursorConfig,
   claudeDesktopConfig,
   admDebugEnv,
+  linkBrand,
 } from '~/pages/mcp/setup.constants';
 import { cursorExampleSteps } from '~/data/mcp-setup-steps';
 ---
@@ -59,15 +60,15 @@ import { cursorExampleSteps } from '~/data/mcp-setup-steps';
 <pre class={`${preBlock} mb-6`}><code>{claudeDesktopConfig}</code></pre>
 
 <h3 class={headingH3}>Claude Code</h3>
+<p class={`${bodyText} mb-2`}>
+  For details, see the <a
+    href="https://code.claude.com/docs/en/mcp"
+    target="_blank"
+    rel="noopener noreferrer"
+    class={linkBrand}>Claude Code MCP documentation</a
+  >.
+</p>
 <pre class={`${preBlock} mb-6`}><code>claude mcp add ai-diagram-maker \
   --command "npx" \
-  --args "-y,ai-diagram-maker-mcp" \
+  --args "-y,ai-diagram-maker-mcp@latest" \
   --env ADM_API_KEY=your_api_key_here</code></pre>
-
-<h3 class={headingH3}>HTTP transport (remote / hosted)</h3>
-<p class={`${bodyText} mb-2`}>
-  Start the server in HTTP mode, then point your MCP client at <code class={codeInline}
-    >http://localhost:3001/mcp</code
-  >:
-</p>
-<pre class={preBlock}><code>ADM_API_KEY=your_api_key npx ai-diagram-maker-mcp --transport http --port 3001</code></pre>

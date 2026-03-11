@@ -6,7 +6,7 @@
 export const metadata = {
   title: 'AI Diagram Maker MCP Server | Generate Diagrams from AI Copilots',
   description:
-    'Generate software engineering diagrams from Cursor, Claude Desktop, or any MCP-compatible AI. Use natural language, JSON, ASCII art, images, or Mermaid—get editable diagrams in seconds.',
+    'Generate software engineering diagrams from Cursor, Claude Desktop, or any MCP-compatible AI. Use natural language, JSON, ASCII diagram, images, or Mermaid—get editable diagrams in seconds.',
   keywords:
     'MCP server, Model Context Protocol, AI diagram maker, Cursor diagrams, Claude diagrams, diagram from AI, D2 diagrams, flowchart from chat',
 };
@@ -108,9 +108,9 @@ export const howItWorksCards: HowItWorksCard[] = [
     gradient: 'brand',
   },
   {
-    title: 'Generate from data',
+    title: 'Generate from code',
     description:
-      'Send natural language, JSON, YAML, ASCII art, images, or Mermaid to the MCP tool and get back an interactive diagram ready to open, share, or export.',
+      'Send natural language, JSON, YAML, ASCII diagram, images, or Mermaid to the MCP tool and get back an interactive diagram ready to open, share, or export.',
     iconPath:
       'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
     gradient: 'navy',
@@ -133,7 +133,7 @@ export const howItWorksCards: HowItWorksCard[] = [
 
 // Data: Why use feature list items (bold title + description)
 export const whyUseFeatures: { bold: string; text: string }[] = [
-  { bold: '5 tools', text: ' — natural language, JSON, ASCII art, images, and Mermaid' },
+  { bold: '5 tools', text: ' — natural language, JSON, ASCII diagram, images, and Mermaid' },
   { bold: 'Inline PNG rendering', text: ' — diagrams appear directly in the chat' },
   { bold: '5 diagram types', text: ' — flowchart, sequence, ERD, system architecture, UML' },
   { bold: 'Diagram URL in responses', text: ' — open in browser to view and edit' },
