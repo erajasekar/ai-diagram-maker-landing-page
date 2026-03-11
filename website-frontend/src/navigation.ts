@@ -11,11 +11,15 @@ export const headerData = {
       href: getPermalink('/pricing'),
     },
     {
-      text: 'Support',
+      text: 'Product',
       links: [
         {
           text: 'User Guide',
           href: getPermalink('/user-guide'),
+        },
+        {
+          text: 'MCP Server',
+          href: getPermalink('/mcp'),
         },
         {
           text: 'Contact',
@@ -81,6 +85,7 @@ export const footerData = {
       title: 'Support',
       links: [
         { text: 'Contact', href: getPermalink('/contact') },
+        { text: 'MCP Server', href: getPermalink('/mcp') },
         { text: 'Discord Community', href: 'https://discord.gg/jadEKsDY' },
         { text: 'Docs', href: getPermalink('/user-guide') },
         { text: 'Community Forum', href: '#' },
