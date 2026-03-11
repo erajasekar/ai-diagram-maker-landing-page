@@ -4,6 +4,7 @@ import { viewingExportingSections } from './viewing-exporting';
 import { managingDiagramsSections } from './managing-diagrams';
 import { advancedFeaturesSections } from './advanced-features';
 import { iconFeaturesSections } from './icon-features';
+import { apiMcpFeaturesSections } from './api-mcp-features';
 
 export const allDocSections: GuideSection[] = [
     ...diagramCreationSections,
@@ -11,4 +12,5 @@ export const allDocSections: GuideSection[] = [
     ...managingDiagramsSections,
     ...advancedFeaturesSections,
     ...iconFeaturesSections,
+    ...apiMcpFeaturesSections,
 ];
