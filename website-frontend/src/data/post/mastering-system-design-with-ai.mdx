@@ -10,7 +10,7 @@ tags:
   - software-architecture
   - architecture-reviews
 metadata:
-  canonical: https://aidiagrammaker.com/blog/feb-mastering-system-design-with-ai
+  canonical: https://aidiagrammaker.com/blog/mastering-system-design-with-ai
 ---
 
 System design is the art of trade-offs. It is about choosing between consistency and availability. It is about deciding whether to use a SQL database or a NoSQL store. It is about balancing latency against throughput.
@@ -72,7 +72,7 @@ If you are a software engineer applying for a Senior or Staff role you know the 
 
 You have 45 minutes. You have to gather requirements estimate capacity and design the architecture. Most candidates fail because they waste time drawing boxes instead of explaining their decisions.
 
-We have a dedicated guide on this [Cracking the System Design Interview](/blog/feb-cracking-the-system-design-interview) but here is how the core workflow helps you win the interview.
+We have a dedicated guide on this [Cracking the System Design Interview](/blog/cracking-the-system-design-interview) but here is how the core workflow helps you win the interview.
 
 ### The "URL Shortener" Problem (Step-by-Step Visualization)
 Imagine the interviewer asks you to design Bit.ly.
@@ -95,7 +95,7 @@ For a chat app like WhatsApp the challenge is real-time communication.
 
 You can describe the flow: "User A connects to Chat Server via WebSocket. Chat Server pushes message to Message Queue. Message Queue fans out to User B's Chat Server."
 
-Visualizing this [Event Driven Architecture](/blog/feb-visualizing-event-driven-architectures) helps you explain how you handle eventual consistency and message delivery guarantees.
+Visualizing this [Event Driven Architecture](/blog/visualizing-event-driven-architectures) helps you explain how you handle eventual consistency and message delivery guarantees.
 
 ### Speed is Key: Generating diagrams while you talk
 The killer feature here is speed. You can type while you talk.
@@ -109,18 +109,18 @@ System design isn't just about abstract cloud boxes. It is also about the code s
 ### React: Component Trees & State Flow
 Frontend architecture is complex. In React you have a tree of components. State flows down via props. Events bubble up.
 
-You can use our tool to [visualize this hierarchy](/blog/feb-visualizing-react-component-hierarchies). You can paste your App.tsx or your router configuration. We generate a tree diagram showing which components are parents and which are children. This is crucial for onboarding new frontend hires who need to understand where the global state lives.
+You can use our tool to [visualize this hierarchy](/blog/visualizing-react-component-hierarchies). You can paste your App.tsx or your router configuration. We generate a tree diagram showing which components are parents and which are children. This is crucial for onboarding new frontend hires who need to understand where the global state lives.
 
 ### Spring Boot: Service Layer & Dependency Injection
 In the Java world Spring Boot is king. It relies heavily on Dependency Injection.
 
 Your Controller calls a Service. Your Service calls a Repository. Your Repository calls the Database.
-This layered architecture is strict. You can [visualize it](/blog/feb-spring-boot-architecture-visualizing) to ensure no one is breaking the rules. If you see an arrow going directly from the Controller to the Database you know you have a code smell.
+This layered architecture is strict. You can [visualize it](/blog/spring-boot-architecture-visualizing) to ensure no one is breaking the rules. If you see an arrow going directly from the Controller to the Database you know you have a code smell.
 
 ### Django: MVT (Model-View-Template) & ORM Mapping
 Python's Django framework has its own "batteries included" philosophy.
 
-You define your data models in models.py. These models define your database schema. You can [paste your model code](/blog/feb-django-model-visualization) to generate an ERD. This allows you to see the "Many-to-Many" relationships that Django hides behind helper functions.
+You define your data models in models.py. These models define your database schema. You can [paste your model code](/blog/django-model-visualization) to generate an ERD. This allows you to see the "Many-to-Many" relationships that Django hides behind helper functions.
 
 ## Security & Compliance in Architecture
 
@@ -129,7 +129,7 @@ Security cannot be an afterthought. It has to be designed into the topology.
 ### Defining Trust Boundaries in Data Flow Diagrams
 Security architects use Data Flow Diagrams (DFD) to identify risks. They look for "Trust Boundaries." This is the line between the wild internet and your secure internal network.
 
-You can use AI Diagram Maker to [draw these boundaries](/blog/feb-threat-modeling-with-ai). You can draw a box representing your "Secure VPC" and show exactly which ports are open to the outside world.
+You can use AI Diagram Maker to [draw these boundaries](/blog/threat-modeling-with-ai). You can draw a box representing your "Secure VPC" and show exactly which ports are open to the outside world.
 
 ### Visualizing Auth flows (JWT/OAuth)
 Authentication flows like OAuth2 are notoriously confusing. There are redirects tokens and callbacks flying everywhere.
@@ -154,7 +154,7 @@ Update the diagram. "Add a RabbitMQ node between the API and the Notification Se
 
 **Step 4: Export to Design Doc (ADR)**
 Once the diagram represents your plan export it.
-We recommend putting it in an [Architecture Decision Record (ADR)](/blog/feb-architecture-decision-record). This is a document that explains why you made these choices. The diagram shows the what. Together they form the complete history of your system.
+We recommend putting it in an [Architecture Decision Record (ADR)](/blog/architecture-decision-record). This is a document that explains why you made these choices. The diagram shows the what. Together they form the complete history of your system.
 
 ## FAQ: AI in System Architecture
 
@@ -163,3 +163,4 @@ Currently the AI visualizes what you tell it. If you ask for a database it draws
 
 **Is this useful for high-level vs low-level design?**
 It excels at High-Level Design (HLD). Abstract boxes and arrows are perfect for system topology. For Low-Level Design (LLD) like class structures it is also powerful provided you input the code snippets.
+
