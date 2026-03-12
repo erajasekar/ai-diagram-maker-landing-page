@@ -11,7 +11,7 @@ tags:
   - integration
   - glossary
 metadata:
-  canonical: https://aidiagrammaker.com/glossary/feb-what-is-a-webhook
+  canonical: https://aidiagrammaker.com/glossary/what-is-a-webhook
 ---
 
 APIs are usually "Pull." You ask the server "Do you have new data?" repeatedly. This is called Polling. It is inefficient.
@@ -40,7 +40,7 @@ Webhooks power the modern event-driven web.
 Visualizing webhooks is critical because they happen asynchronously.
 
 ### Event source calling listener endpoint
-In a [System Architecture Diagram](/blog/feb-mastering-system-design-with-ai) you draw an arrow originating from the External Service (like Stripe) pointing into your API Gateway.
+In a [System Architecture Diagram](/blog/mastering-system-design-with-ai) you draw an arrow originating from the External Service (like Stripe) pointing into your API Gateway.
 
 This "Incoming Arrow" is distinct from the usual outgoing request arrows. It highlights that you are exposing a public endpoint that needs to be secured.
 
@@ -55,4 +55,5 @@ To understand event delivery you need these terms:
 - **Payload**: The data sent inside the webhook request.
 - **Idempotency**: The property of handling the same webhook event multiple times without side effects (critical for robust webhook handling).
 
-For more on visualizing real-time systems check out our [System Design Guide](/blog/feb-mastering-system-design-with-ai).
+For more on visualizing real-time systems check out our [System Design Guide](/blog/mastering-system-design-with-ai).
+

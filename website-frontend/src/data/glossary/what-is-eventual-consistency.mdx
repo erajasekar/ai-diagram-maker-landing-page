@@ -10,7 +10,7 @@ tags:
   - architecture
   - glossary
 metadata:
-  canonical: https://aidiagrammaker.com/glossary/feb-what-is-eventual-consistency
+  canonical: https://aidiagrammaker.com/glossary/what-is-eventual-consistency
 ---
 
 If you update your profile picture on Facebook and your friend sitting next to you doesn't see it immediately that is not a bug. That is a design choice.
@@ -27,7 +27,7 @@ Node A knows the new value. Node B still has the old value. But give it a few se
 
 The system will become consistent over time.
 
-This model prioritizes Availability over Consistency (see the [CAP Theorem](/glossary/feb-what-is-the-cap-theorem)). By not forcing every node to agree instantly the system can respond faster and stay online even if parts of the network are broken.
+This model prioritizes Availability over Consistency (see the [CAP Theorem](/glossary/what-is-the-cap-theorem)). By not forcing every node to agree instantly the system can respond faster and stay online even if parts of the network are broken.
 
 ## Use Case
 
@@ -42,7 +42,7 @@ When is it okay to be wrong for a few seconds?
 How do you show this delay in a diagram?
 
 ### Async message queues
-In an [Event Driven Architecture Diagram](/blog/feb-visualizing-event-driven-architectures) you show the propagation path.
+In an [Event Driven Architecture Diagram](/blog/visualizing-event-driven-architectures) you show the propagation path.
 
 1. Service A updates Database A.
 2. Service A sends a message to a Queue.
@@ -58,4 +58,5 @@ To understand data synchronization you need these terms:
 - **Replication Lag**: The time delay between data being written to the primary node and appearing on the secondary node.
 - **Conflict Resolution**: The logic used to decide which update wins if two people change the same data at the same time.
 
-For more on visualizing data flows check out our [System Design Guide](/blog/feb-mastering-system-design-with-ai).
+For more on visualizing data flows check out our [System Design Guide](/blog/mastering-system-design-with-ai).
+
