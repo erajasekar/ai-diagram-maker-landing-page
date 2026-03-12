@@ -208,35 +208,35 @@ export const diagramCreationSections: GuideSection[] = [
             {
                 title: '4.2 Where do I set the layout direction (top-to-bottom, left-to-right, etc.)?',
                 description:
-                    'Use the Layout Direction option in the top toolbar to set the diagram flow: Top → Bottom, Left → Right, Right → Left, or Bottom → Top. The diagram updates to match the selected direction.',
+                    'Use the Layout Direction option in the top toolbar to set the diagram flow:\n\n• Top → Bottom\n• Left → Right\n• Right → Left\n• Bottom → Top',
                 image: '/images/docs/docs4.2.png',
                 alt: 'Top toolbar Layout Direction dropdown with flow options',
             },
             {
                 title: '4.3 What layout engine options are available (Adaptive vs Hierarchical)?',
                 description:
-                    'Use the Layout Engine option in the top toolbar to choose how edges and nodes are arranged. Adaptive routing handles complex, irregular diagrams with smarter edge placement. Hierarchical gives a strict top-down tree structure, best for simple directed graphs and flowcharts.',
+                    'Use the Layout Engine option in the top toolbar:\n\n• <strong>Adaptive:</strong> handles complex, irregular diagrams with smarter edge placement\n• <strong>Hierarchical:</strong> strict top-down tree structure, best for simple directed graphs and flowcharts',
                 image: '/images/docs/docs4.3.png',
                 alt: 'Top toolbar Layout Engine dropdown with Adaptive and Hierarchical options',
             },
             {
                 title: '4.4 Can I switch between Classic and Sketch look?',
                 description:
-                    'Use the Look option in the top toolbar to switch between Classic (standard crisp diagram rendering) and Sketch (hand-drawn sketch style for a more casual look).',
+                    'Use the Look option in the top toolbar:\n\n• <strong>Classic:</strong> standard crisp diagram rendering\n• <strong>Sketch:</strong> hand-drawn sketch style for a more casual look',
                 image: '/images/docs/docs4.4.png',
                 alt: 'Top toolbar Look dropdown with Classic and Sketch options',
             },
             {
                 title: '4.5 Where do I change node and connection font size?',
                 description:
-                    'Use the font size (Aa) option in the top toolbar to adjust Node Font Size and Connection Font Size. Use the S, M, L, and XL presets for nodes and connections.',
+                    'Use the font size (Aa) option in the top toolbar:\n\n• <strong>Node font size:</strong> S, M, L, XL presets or custom value\n• <strong>Connection font size:</strong> S, M, L, XL presets or custom value',
                 image: '/images/docs/docs4.5.png',
                 alt: 'Top toolbar font size popup with node and connection font size controls',
             },
             {
                 title: '4.6 How do I edit a node label using the bottom draggable bar?',
                 description:
-                    'Click a node to select it; the bottom draggable bar appears with a label field where you can edit the node text directly. The bar also provides dedicated label editors: Normal label for plain text, Markdown label for formatted content, Multi-line label for long scrollable text, and a dedicated editor for code content (e.g. code snippets).',
+                    'Click a node to select it; the bottom draggable bar appears with a label field and dedicated label editors:\n\n• <strong>Normal label:</strong> plain text\n• <strong>Markdown label:</strong> formatted content\n• <strong>Multi-line label:</strong> long scrollable text\n• <strong>Code content:</strong> dedicated editor for code snippets',
                 image: '/images/docs/docs4.6.png',
                 alt: 'Bottom draggable bar with label field and label editor options for selected node',
             },
@@ -250,7 +250,7 @@ export const diagramCreationSections: GuideSection[] = [
             {
                 title: '4.8 How do I set fill color, stroke color, and stroke width for a node?',
                 description:
-                    'Select a node and use the fill and stroke controls in the bottom draggable bar. Fill color and stroke (border) color both support theme swatches, preset palettes (e.g. Soft Fills, Bold Fills, Neutrals), and custom hex values. Stroke width can be set to Thin, Normal, Medium, Thick, or Extra Thick, or you can enter a custom value.',
+                    'Select a node and use the fill and stroke controls in the bottom draggable bar:\n\n• <strong>Fill color:</strong> theme swatches, preset palettes (e.g. Soft Fills, Bold Fills, Neutrals), or custom hex value\n• <strong>Stroke color:</strong> same options as fill color\n• <strong>Stroke width:</strong> Thin, Normal, Medium, Thick, or Extra Thick, or custom value',
                 image: '/images/docs/docs4.8.png',
                 alt: 'Bottom draggable bar with fill color and stroke controls for selected node',
             },
@@ -264,14 +264,14 @@ export const diagramCreationSections: GuideSection[] = [
             {
                 title: '4.10 How do I move a node to a container, remove it from a container, or delete a container?',
                 description:
-                    'Select a node and use the container options in the bottom draggable bar. Move to Container lets you place the node inside an existing container or create a new container for it via the "Create new" option. Use Remove from Container to take the node out of its current container. To delete a container, click the container to select it; a Delete container icon appears in the bottom bar—use it to remove the container.',
+                    'Select a node to use container options in the bottom draggable bar; select a container to delete it:\n\n• <strong>Move to Container:</strong> place the node inside an existing container or choose "Create new" to create one\n• <strong>Remove from Container:</strong> take the node out of its current container\n• <strong>Delete container:</strong> click the container to select it, then use the Delete container icon in the bottom bar',
                 image: '/images/docs/docs4.10.png',
                 alt: 'Bottom draggable bar with Move to Container, Remove from Container, and Delete container options',
             },
             {
                 title: '4.11 How do I add a new node or connection, or delete a node?',
                 description:
-                    'Select a node to show the plus icon below it. Click the plus to add a new node, or drag from it to another node to create a new connection. To remove a node, select it and use the delete (trash) icon in the bottom draggable bar.',
+                    'Use the bottom draggable bar when a node or connection is selected:\n\n• <strong>Add new node:</strong> select a node to show the plus icon below it; click the plus to add a new node\n• <strong>Create connection:</strong> drag from the plus icon to another node to create a new connection\n• <strong>Delete node:</strong> select the node and use the delete (trash) icon in the bottom bar',
                 image: '/images/docs/docs4.11.png',
                 alt: 'Plus icon on selected node for adding node or connection, and delete icon in bottom draggable bar',
             },
@@ -285,14 +285,14 @@ export const diagramCreationSections: GuideSection[] = [
             {
                 title: '4.13 How do I edit connection properties (arrow type, line style, color, width)?',
                 description:
-                    'Click a connection to select it; the bottom draggable bar shows connection editing options. Arrow type: choose Forward, Backward, Bidirectional, or Undirected. Line style: Solid, Dashed, or Long dash. Line color: use theme swatches, preset palettes (e.g. Soft Fills, Bold Fills, Neutrals), or enter a custom hex value. Width: set to Thin, Normal, Medium, Thick, or Extra Thick, or enter a custom value. Use the trash icon to delete the connection.',
+                    'Click a connection to select it; the bottom draggable bar shows connection editing options:\n\n• <strong>Arrow type:</strong> Forward, Backward, Bidirectional, or Undirected\n• <strong>Line style:</strong> Solid, Dashed, or Long dash\n• <strong>Line color:</strong> theme swatches, preset palettes (e.g. Soft Fills, Bold Fills, Neutrals), or custom hex value\n• <strong>Width:</strong> Thin, Normal, Medium, Thick, or Extra Thick, or custom value\n• <strong>Delete Connection:</strong> use the trash icon to remove the connection',
                 image: '/images/docs/docs4.13.png',
                 alt: 'Bottom bar with connection properties: arrow type, line style, line color, width, and delete',
             },
             {
                 title: '4.14 How do I edit markdown content and change its background and border color?',
                 description:
-                    'Click a markdown element (e.g. a title or markdown-labeled node) to select it. The bottom draggable bar shows a dedicated label editor for the markdown content so you can change the text. Use the color controls to set background (fill) color and border (stroke) color, using the same theme swatches and custom hex options as for nodes.',
+                    'Click a markdown element (e.g. a title or markdown-labeled node) to select it. The bottom draggable bar shows:\n\n• <strong>Dedicated label editor:</strong> edit the markdown text\n• <strong>Background color:</strong> theme swatches and custom hex (same as fill color)\n• <strong>Border color:</strong> theme swatches and custom hex (same as stroke color)',
                 image: '/images/docs/docs4.14.png',
                 alt: 'Markdown content selected with label edit and color picker for background and border',
             },
