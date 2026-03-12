@@ -193,58 +193,45 @@ export const diagramCreationSections: GuideSection[] = [
         ],
     },
     {
-        id: 'widget-panel-editing',
-        title: 'How do I edit diagrams using the edit widget?',
-        description: 'Use the widget panel to visually edit nodes, connections, and markdown elements without writing code.',
+        id: 'customize-diagrams',
+        title: 'How to customize diagrams?',
+        description:
+            'You can customize diagrams using the top toolbar and the bottom draggable bar.',
         subsections: [
             {
-                title: '4.1 How do I edit node label and shape?',
-                description: 'Click any node element to select it. The widget panel displays controls to change the label text and shape type. This example uses a flowchart diagram to demonstrate changing node properties visually.',
-                image: '/images/docs/docs4.1.png',
-                alt: 'Widget panel showing label and shape editing controls for flowchart node',
-            },
-            {
-                title: '4.2 How do I change node styles (fill color, stroke color, stroke width)?',
-                description: 'Select a node element to access the style controls in the widget panel. You can change the fill color (background), stroke color (border), and stroke width. This example uses a sequence diagram to show how style changes affect the appearance.',
-                image: '/images/docs/docs4.2.png',
-                alt: 'Widget panel showing fill color, stroke color, and stroke width controls for sequence diagram node',
-            },
-            {
-                title: '4.3 How do I change table node colors (heading and row)?',
-                description: 'For table-style nodes in ER diagrams, select the node to access table-specific style controls. The widget panel lets you change the heading color and row color independently, allowing you to customize database entity appearance.',
-                image: '/images/docs/docs4.3.png',
-                alt: 'Widget panel showing heading color and row color controls for ER diagram table node',
-            },
-            {
-                title: '4.4 How do I edit nested element properties?',
-                description: 'For architecture diagrams with nested elements, click a parent container to reveal accordion controls in the widget panel. Expand the accordion to access nested children and modify their label, shape, fill color, stroke color, and stroke width individually.',
-                image: '/images/docs/docs4.4.png',
-                alt: 'Widget panel showing accordion with nested element properties for architecture diagram',
-            },
-            {
-                title: '4.5 How do I change connection type and label?',
-                description: 'Click any connection (edge) to select it. The widget panel displays controls to change the connection type: Forward (→), Backward (←), Bidirectional (↔), or Undirected (--). You can also edit the connection label directly. This example uses a UML diagram.',
-                image: '/images/docs/docs4.5.png',
-                alt: 'Widget panel showing connection type and label editing controls for UML diagram',
-            },
-            {
-                title: '4.6 How do I change connection styles (line color, line style, stroke width)?',
-                description: 'Select any connection to access style controls for lines. The widget panel allows you to change line color, line style (solid, dashed, dotted), and stroke width. This example uses an architecture diagram to demonstrate connection styling.',
-                image: '/images/docs/docs4.6.png',
-                alt: 'Widget panel showing line color, line style, and stroke width controls for architecture diagram connection',
-            },
-            {
-                title: '4.7 How do I edit markdown content and styles?',
-                description: 'Click a markdown element to select it. The widget panel provides a text editor for markdown content, plus style controls to change the background color and border color. This example uses an architecture diagram with embedded markdown annotations.',
-                image: '/images/docs/docs4.7.png',
-                alt: 'Widget panel showing markdown editor with background color and border color controls for architecture diagram',
-            },
-            {
-                title: '4.8 How do I change font sizes?',
+                title: '4.1 Change diagram colors and theme',
                 description:
-                    'Click the top font size icon on the canvas to open the Font Size Settings panel. Use the panel to adjust Shape Font Size and Connection Font Size (forward, backward, bidirectional and undirected) to improve readability and produce higher-quality exported images. Click "Save Changes" to apply the settings to the diagram.',
-                image: '/images/docs/docs4.8.png',
-                alt: 'Font Size Settings panel showing shape and connection font size controls',
+                    'Use the Color theme option in the top toolbar to change diagram colors and switch between light and dark theme. Choose from presets such as Pastel Layers, Tokyo Night, Monokai Pro, and more.',
+                image: '/images/docs/docs4.1.png',
+                alt: 'Top toolbar Color theme and Colors dropdown with light/dark switch and palette options',
+            },
+            {
+                title: '4.2 Change layout direction',
+                description:
+                    'Use the Layout Direction option in the top toolbar to set the diagram flow: Top → Bottom, Left → Right, Right → Left, or Bottom → Top. The diagram updates to match the selected direction.',
+                image: '/images/docs/docs4.2.png',
+                alt: 'Top toolbar Layout Direction dropdown with flow options',
+            },
+            {
+                title: '4.3 Change layout engine',
+                description:
+                    'Use the Layout Engine option in the top toolbar to choose how edges and nodes are arranged. Adaptive routing handles complex, irregular diagrams with smarter edge placement. Hierarchical gives a strict top-down tree structure, best for simple directed graphs and flowcharts.',
+                image: '/images/docs/docs4.3.png',
+                alt: 'Top toolbar Layout Engine dropdown with Adaptive and Hierarchical options',
+            },
+            {
+                title: '4.4 Change look (Classic or Sketch)',
+                description:
+                    'Use the Look option in the top toolbar to switch between Classic (standard crisp diagram rendering) and Sketch (hand-drawn sketch style for a more casual look).',
+                image: '/images/docs/docs4.4.png',
+                alt: 'Top toolbar Look dropdown with Classic and Sketch options',
+            },
+            {
+                title: '4.5 Change node and connection font size',
+                description:
+                    'Use the font size (Aa) option in the top toolbar to adjust Node Font Size and Connection Font Size. Use the S, M, L, and XL presets for nodes and connections.',
+                image: '/images/docs/docs4.5.png',
+                alt: 'Top toolbar font size popup with node and connection font size controls',
             },
         ],
     },
