@@ -233,6 +233,48 @@ export const diagramCreationSections: GuideSection[] = [
                 image: '/images/docs/docs4.5.png',
                 alt: 'Top toolbar font size popup with node and connection font size controls',
             },
+            {
+                title: '4.6 Change node label using the bottom draggable bar',
+                description:
+                    'Click a node to select it; the bottom draggable bar appears with a label field where you can edit the node text directly. The bar also provides dedicated label editors: Normal label for plain text, Markdown label for formatted content, Multi-line label for long scrollable text, and a dedicated editor for code content (e.g. code snippets).',
+                image: '/images/docs/docs4.6.png',
+                alt: 'Bottom draggable bar with label field and label editor options for selected node',
+            },
+            {
+                title: '4.7 Change node shape',
+                description:
+                    'Select a node and use the shape picker in the bottom draggable bar to change its form. Choose from rectangles, ovals, diamonds, cylinders, hexagons, parallelograms, trapezoids, and other shapes. The palette opens above the bar so you can pick the shape that best fits your diagram.',
+                image: '/images/docs/docs4.7.png',
+                alt: 'Bottom draggable bar with shape palette for selected node',
+            },
+            {
+                title: '4.8 Change node color, stroke color, and stroke width',
+                description:
+                    'Select a node and use the fill and stroke controls in the bottom draggable bar. Fill color and stroke (border) color both support theme swatches, preset palettes (e.g. Soft Fills, Bold Fills, Neutrals), and custom hex values. Stroke width can be set to Thin, Normal, Medium, Thick, or Extra Thick, or you can enter a custom value.',
+                image: '/images/docs/docs4.8.png',
+                alt: 'Bottom draggable bar with fill color and stroke controls for selected node',
+            },
+            {
+                title: '4.9 Apply shadow to nodes',
+                description:
+                    'Select a node and use the shadow option in the bottom draggable bar to add a shadow effect. Toggle "Shadow node shapes" to give the selected node a subtle drop shadow for a more polished look.',
+                image: '/images/docs/docs4.9.png',
+                alt: 'Bottom draggable bar with shadow option for selected node',
+            },
+            {
+                title: '4.10 Move node to container, remove from container, and delete container',
+                description:
+                    'Select a node and use the container options in the bottom draggable bar. Move to Container lets you place the node inside an existing container or create a new container for it via the "Create new" option. Use Remove from Container to take the node out of its current container. To delete a container, click the container to select it; a Delete container icon appears in the bottom bar—use it to remove the container.',
+                image: '/images/docs/docs4.10.png',
+                alt: 'Bottom draggable bar with Move to Container, Remove from Container, and Delete container options',
+            },
+            {
+                title: '4.11 Add new node or connection and delete node',
+                description:
+                    'Select a node to show the plus icon below it. Click the plus to add a new node, or drag from it to another node to create a new connection. To remove a node, select it and use the delete (trash) icon in the bottom draggable bar.',
+                image: '/images/docs/docs4.11.png',
+                alt: 'Plus icon on selected node for adding node or connection, and delete icon in bottom draggable bar',
+            },
         ],
     },
 ];
