@@ -46,6 +46,13 @@ export const diagramCreationSections: GuideSection[] = [
                 image: '/images/docs/docs1.6.png',
                 alt: 'Upload interface for diagram creation',
             },
+            {
+                title: '1.7 Can I choose the diagram type before creating a diagram?',
+                description:
+                    'Yes. Before you describe your diagram in the chat input, use the diagram-type icon (overlapping shapes) next to the input field to open the type selector. Choose Auto for AI to pick the best type, or pick a specific type such as Flowchart, System architecture, Sequence diagram, ERD, or UML class. Your selection is applied to the next diagram you generate from your prompt.',
+                image: '/images/docs/docs1.7.png',
+                alt: 'Diagram type selection popover with Auto, Flowchart, System architecture, Sequence diagram, ERD, UML class',
+            },
         ],
     },
     {

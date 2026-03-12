@@ -3,9 +3,9 @@ import type { GuideSection } from '~/components/widgets/guide-sections/types';
 export const iconFeaturesSections: GuideSection[] = [
     {
         id: 'shape-optimization',
-        title: '13. How to add icons to diagram',
+        title: '13. How do I add and manage icons in diagrams?',
         description:
-            'Explains how icon mode adds icons to nodes automatically and how to manually apply icon styling for container or nested nodes.',
+            'Add icons to nodes using icon mode in the chat (automatic) or the bottom draggable bar (Add icon, Select Icon popover). Browse by category, then change or remove icons from the bottom bar when a node with an icon is selected.',
         subsections: [
             {
                 title: '13.1 How do I enable icon mode in the chat input?',
@@ -22,18 +22,25 @@ export const iconFeaturesSections: GuideSection[] = [
                 alt: 'Generated diagram showing automatic icon optimization for standalone nodes',
             },
             {
-                title: '13.3 Container and parent nodes (manual only)',
+                title: '13.3 How do I add an icon to a node that does not have one?',
                 description:
-                    'For container or parent nodes the system will add an icon inside the node but will not change the node shape automatically. To replace the node border with the icon, open the edit panel and click "Apply Now" — this will switch the node to <strong>shape: image</strong> immediately for preview. Alternatively, open the shape dropdown and select <strong>shape: image</strong> manually.',
+                    'Select a node that does not have an icon. The bottom draggable bar displays an "Add icon" option. Click it to open the Select Icon popover, where you can search for an icon or pick one from the grid. Use "All Categories" to view and browse all available icon categories.',
                 image: '/images/docs/docs13.3.png',
-                alt: 'Icon added inside a container node (manual change suggested)',
+                alt: 'Add icon option in bottom bar and Select Icon popover for node without icon',
             },
             {
-                title: '13.4 Save edits and result',
+                title: '13.4 How do I browse icons by category?',
                 description:
-                    'After clicking "Apply Now" in the edit panel (for containers) or after automatic optimization for standalone nodes, click "Save Changes" to persist the updated shape and styles. The final diagram will render icons either inside the node or as the node image if you switched the shape to <strong>shape: image</strong>.',
+                    'In the Select Icon popover:\n\n• Click "All Categories" to see the full list (e.g. Essentials, AWS, Azure, GCP)\n• Click a category to browse its icons\n• Choose the icon you want for the selected node',
                 image: '/images/docs/docs13.4.png',
-                alt: 'Final diagram with icons applied (either inside nodes or as image shape)',
+                alt: 'Select Icon popover with All Categories and category list',
+            },
+            {
+                title: '13.5 How do I update or remove an icon from a node?',
+                description:
+                    'Click a node that already has an icon. The bottom draggable bar shows:\n\n• <strong>Change icon:</strong> opens the Select Icon popover to pick a different icon\n• <strong>Remove icon:</strong> clears the icon from the node',
+                image: '/images/docs/docs13.5.png',
+                alt: 'Bottom bar with Change icon and Remove icon options for node with icon',
             },
         ],
     },
