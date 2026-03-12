@@ -199,77 +199,77 @@ export const diagramCreationSections: GuideSection[] = [
             'You can customize diagrams using the top toolbar and the bottom draggable bar.',
         subsections: [
             {
-                title: '4.1 Change diagram colors and theme',
+                title: '4.1 How do I change diagram colors and switch between light and dark theme?',
                 description:
                     'Use the Color theme option in the top toolbar to change diagram colors and switch between light and dark theme. Choose from presets such as Pastel Layers, Tokyo Night, Monokai Pro, and more.',
                 image: '/images/docs/docs4.1.png',
                 alt: 'Top toolbar Color theme and Colors dropdown with light/dark switch and palette options',
             },
             {
-                title: '4.2 Change layout direction',
+                title: '4.2 Where do I set the layout direction (top-to-bottom, left-to-right, etc.)?',
                 description:
                     'Use the Layout Direction option in the top toolbar to set the diagram flow: Top → Bottom, Left → Right, Right → Left, or Bottom → Top. The diagram updates to match the selected direction.',
                 image: '/images/docs/docs4.2.png',
                 alt: 'Top toolbar Layout Direction dropdown with flow options',
             },
             {
-                title: '4.3 Change layout engine',
+                title: '4.3 What layout engine options are available (Adaptive vs Hierarchical)?',
                 description:
                     'Use the Layout Engine option in the top toolbar to choose how edges and nodes are arranged. Adaptive routing handles complex, irregular diagrams with smarter edge placement. Hierarchical gives a strict top-down tree structure, best for simple directed graphs and flowcharts.',
                 image: '/images/docs/docs4.3.png',
                 alt: 'Top toolbar Layout Engine dropdown with Adaptive and Hierarchical options',
             },
             {
-                title: '4.4 Change look (Classic or Sketch)',
+                title: '4.4 Can I switch between Classic and Sketch look?',
                 description:
                     'Use the Look option in the top toolbar to switch between Classic (standard crisp diagram rendering) and Sketch (hand-drawn sketch style for a more casual look).',
                 image: '/images/docs/docs4.4.png',
                 alt: 'Top toolbar Look dropdown with Classic and Sketch options',
             },
             {
-                title: '4.5 Change node and connection font size',
+                title: '4.5 Where do I change node and connection font size?',
                 description:
                     'Use the font size (Aa) option in the top toolbar to adjust Node Font Size and Connection Font Size. Use the S, M, L, and XL presets for nodes and connections.',
                 image: '/images/docs/docs4.5.png',
                 alt: 'Top toolbar font size popup with node and connection font size controls',
             },
             {
-                title: '4.6 Change node label using the bottom draggable bar',
+                title: '4.6 How do I edit a node label using the bottom draggable bar?',
                 description:
                     'Click a node to select it; the bottom draggable bar appears with a label field where you can edit the node text directly. The bar also provides dedicated label editors: Normal label for plain text, Markdown label for formatted content, Multi-line label for long scrollable text, and a dedicated editor for code content (e.g. code snippets).',
                 image: '/images/docs/docs4.6.png',
                 alt: 'Bottom draggable bar with label field and label editor options for selected node',
             },
             {
-                title: '4.7 Change node shape',
+                title: '4.7 How do I change the shape of a node?',
                 description:
                     'Select a node and use the shape picker in the bottom draggable bar to change its form. Choose from rectangles, ovals, diamonds, cylinders, hexagons, parallelograms, trapezoids, and other shapes. The palette opens above the bar so you can pick the shape that best fits your diagram.',
                 image: '/images/docs/docs4.7.png',
                 alt: 'Bottom draggable bar with shape palette for selected node',
             },
             {
-                title: '4.8 Change node color, stroke color, and stroke width',
+                title: '4.8 How do I set fill color, stroke color, and stroke width for a node?',
                 description:
                     'Select a node and use the fill and stroke controls in the bottom draggable bar. Fill color and stroke (border) color both support theme swatches, preset palettes (e.g. Soft Fills, Bold Fills, Neutrals), and custom hex values. Stroke width can be set to Thin, Normal, Medium, Thick, or Extra Thick, or you can enter a custom value.',
                 image: '/images/docs/docs4.8.png',
                 alt: 'Bottom draggable bar with fill color and stroke controls for selected node',
             },
             {
-                title: '4.9 Apply shadow to nodes',
+                title: '4.9 Can I apply a shadow to nodes?',
                 description:
                     'Select a node and use the shadow option in the bottom draggable bar to add a shadow effect. Toggle "Shadow node shapes" to give the selected node a subtle drop shadow for a more polished look.',
                 image: '/images/docs/docs4.9.png',
                 alt: 'Bottom draggable bar with shadow option for selected node',
             },
             {
-                title: '4.10 Move node to container, remove from container, and delete container',
+                title: '4.10 How do I move a node to a container, remove it from a container, or delete a container?',
                 description:
                     'Select a node and use the container options in the bottom draggable bar. Move to Container lets you place the node inside an existing container or create a new container for it via the "Create new" option. Use Remove from Container to take the node out of its current container. To delete a container, click the container to select it; a Delete container icon appears in the bottom bar—use it to remove the container.',
                 image: '/images/docs/docs4.10.png',
                 alt: 'Bottom draggable bar with Move to Container, Remove from Container, and Delete container options',
             },
             {
-                title: '4.11 Add new node or connection and delete node',
+                title: '4.11 How do I add a new node or connection, or delete a node?',
                 description:
                     'Select a node to show the plus icon below it. Click the plus to add a new node, or drag from it to another node to create a new connection. To remove a node, select it and use the delete (trash) icon in the bottom draggable bar.',
                 image: '/images/docs/docs4.11.png',
