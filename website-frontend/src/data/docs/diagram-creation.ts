@@ -275,6 +275,27 @@ export const diagramCreationSections: GuideSection[] = [
                 image: '/images/docs/docs4.11.png',
                 alt: 'Plus icon on selected node for adding node or connection, and delete icon in bottom draggable bar',
             },
+            {
+                title: '4.12 Can I add animation to a connection?',
+                description:
+                    'Select a connection to open the bottom draggable bar. Use the "Animate connections" option (waveform icon) to enable animation on that connection. Animated connections show a flowing effect along the line.',
+                image: '/images/docs/docs4.12.png',
+                alt: 'Bottom bar with Animate connections option for selected connection',
+            },
+            {
+                title: '4.13 How do I edit connection properties (arrow type, line style, color, width)?',
+                description:
+                    'Click a connection to select it; the bottom draggable bar shows connection editing options. Arrow type: choose Forward, Backward, Bidirectional, or Undirected. Line style: Solid, Dashed, or Long dash. Line color: use theme swatches, preset palettes (e.g. Soft Fills, Bold Fills, Neutrals), or enter a custom hex value. Width: set to Thin, Normal, Medium, Thick, or Extra Thick, or enter a custom value. Use the trash icon to delete the connection.',
+                image: '/images/docs/docs4.13.png',
+                alt: 'Bottom bar with connection properties: arrow type, line style, line color, width, and delete',
+            },
+            {
+                title: '4.14 How do I edit markdown content and change its background and border color?',
+                description:
+                    'Click a markdown element (e.g. a title or markdown-labeled node) to select it. The bottom draggable bar shows a dedicated label editor for the markdown content so you can change the text. Use the color controls to set background (fill) color and border (stroke) color, using the same theme swatches and custom hex options as for nodes.',
+                image: '/images/docs/docs4.14.png',
+                alt: 'Markdown content selected with label edit and color picker for background and border',
+            },
         ],
     },
 ];
