@@ -1,0 +1,91 @@
+---
+publishDate: 2026-03-12T00:00:00Z
+title: "Scenario: The Senior Engineer Handover"
+excerpt: "A practical scenario guide on extracting and documenting tribal knowledge from a departing senior engineer using rapid diagram generation."
+image: ~/assets/images/blog/feb-scenario-the-senior-engineer-handover.png
+category: Scenarios
+tags:
+  - knowledge-transfer
+  - documentation
+  - engineering-management
+  - team
+metadata:
+  canonical: https://aidiagrammaker.com/blog/feb-scenario-the-senior-engineer-handover
+---
+
+The meeting invite arrived on a Tuesday afternoon. It was titled "Sarah Update."
+
+Sarah was our most senior engineer. She was the one who built the original billing engine. She was the person everyone went to when the database acted weird. She was the human version of our system documentation.
+
+She was also leaving in two weeks.
+
+After the initial congratulations the reality set in. We were facing a massive "Bus Factor" problem. Sarah had three years of architectural decisions cached in her brain. If we didn't extract that knowledge before her last day the team would be flying blind.
+
+In the old days we would have asked her to write a long Google Doc. We all know how that ends. She would spend three days typing out fifty pages of text that no one would ever read. By the time she reached the third chapter the text would be so dense and abstract that it would be useless for the junior developers.
+
+We needed a better way. We needed maps of her mental models.
+
+## The Challenge: Sarah is Leaving
+
+The problem with senior engineers isn't that they don't want to document their work. It is that they are too busy doing the work.
+
+Sarah had two weeks to finish her remaining tickets review all her open Pull Requests and hand over her responsibilities. She didn't have forty hours to spend in a drawing tool aligning boxes and arrows.
+
+We needed to capture:
+- **The Logical Flow**: How the billing engine handles partial refunds.
+- **The Data Model**: How the legacy tables link to the new schema.
+- **The Dependencies**: Which external APIs we rely on for tax calculation.
+
+## The Situation: Two Weeks of Tribal Knowledge
+
+Tribal knowledge is dangerous because it is invisible. You don't know it is missing until something breaks and the person who knows how to fix it is no longer on Slack.
+
+I scheduled three "Handover Sessions" with Sarah. Each session was one hour. Instead of asking her to write text I asked her to talk.
+
+## The Workflow: The Rapid Brain Dump
+
+We sat down in a conference room with AI Diagram Maker open on the big screen.
+
+### Mapping the Core Modules
+I asked Sarah "Explain the refund logic."
+
+As she spoke she typed into the tool. She didn't drag a single box.
+
+"The user initiates a refund. The API checks the transaction age. If it is under 30 days we call the Stripe API. If it is over 30 days we flag it for manual review by the finance team."
+
+In five seconds a professional Flowchart appeared.
+
+"Wait," she said looking at the diagram. "I forgot about the store credit option. If the user chooses store credit we bypass Stripe entirely."
+
+She updated the text. The diagram updated instantly. We had just documented a critical business process that had been a "black box" for three years.
+
+### Visualizing the Legacy Code
+Next we tackled the code itself. Sarah opened the billing repository. She selected the core Processor classes.
+
+We used the Code to Diagram feature. She pasted the Java code for the three most complex classes into the tool.
+The AI generated a UML Class Diagram. It showed the inheritance hierarchy and the injected dependencies.
+
+"This is great," said the engineer taking over her role. "I didn't realize the TaxService was shared across these modules. I was going to refactor that next week. I would have broken everything."
+
+Seeing the code structure visually allowed the new owner to see the risks that Sarah took for granted.
+
+## The Result: A Living Legacy
+
+By the end of the second week we didn't have a fifty page document. We had a repository of twelve diagrams.
+
+We had:
+- Three System Architecture Diagrams showing the high level services.
+- Four ER Diagrams explaining the legacy database schema.
+- Five Sequence Diagrams tracing the most complex API flows.
+
+We exported these as SVGs and committed them directly to the repository. We linked them in the `README.md` file.
+
+When Sarah walked out the door on Friday she didn't leave a hole in our team. She left a map.
+
+The new hires didn't have to guess why the code was written that way. They could see the design intent. The "Sarah Update" went from a crisis to a standard for how we handle all future departures.
+
+By using AI to handle the drafting we turned a boring documentation chore into a high velocity knowledge transfer.
+
+**Secure your tribal knowledge.**
+Don't wait for your lead engineer to give notice.
+Use AI Diagram Maker to document your system architecture today. It is the best insurance policy your engineering team can have.
