@@ -11,12 +11,12 @@ function getDiagramType(): string {
 }
 
 /**
- * Get input type from selector (text | mermaid | ascii) for v2 API
+ * Get input type: fixed on Mermaid/ASCII pages, otherwise always "text" for v2 API
  */
 function getInputType(): 'text' | 'mermaid' | 'ascii' {
-  const select = document.getElementById('input-type') as HTMLSelectElement;
-  const value = select?.value;
-  if (value === 'mermaid' || value === 'ascii') return value;
+  const container = document.querySelector('[data-diagram-type]') as HTMLElement;
+  const fixed = container?.dataset.defaultInputType;
+  if (fixed === 'mermaid' || fixed === 'ascii') return fixed;
   return 'text';
 }
 

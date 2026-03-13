@@ -45,6 +45,14 @@ export const headerData = {
         {
           text: 'AI UML Diagram Generator',
           href: getPermalink('/ai-uml-diagram-generator'),
+        },
+        {
+          text: 'Mermaid to Diagram',
+          href: getPermalink('/ai-mermaid-to-diagram-generator'),
+        },
+        {
+          text: 'ASCII to Diagram',
+          href: getPermalink('/ai-ascii-to-diagram-generator'),
         }
       ]
     }

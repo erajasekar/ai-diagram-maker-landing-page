@@ -1,0 +1,49 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import DiagramGenerator from '~/components/DiagramGenerator.astro';
+import flowchartOgImage from '~/assets/images/flowchart-generator-og-image.png';
+
+import SoftwareApplicationSchema from '~/components/schema/SoftwareApplicationSchema.astro';
+import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
+
+const metadata = {
+  title: 'Free ASCII to Diagram Converter - Convert ASCII Art to AI Diagram',
+  description: 'Convert ASCII art diagrams to AI Diagram Maker format for free. Paste your ASCII diagram and get a professional diagram in seconds. No signup required.',
+  keywords: 'ascii to diagram, ascii diagram converter, ascii art to diagram, convert ascii diagram, free ascii converter, ai diagram generator',
+  ignoreTitleTemplate: false,
+  openGraph: {
+    images: [
+      {
+        url: flowchartOgImage,
+        width: flowchartOgImage.width,
+        height: flowchartOgImage.height,
+      },
+    ],
+  },
+};
+
+const breadcrumbItems = [
+  { name: 'Home', url: '/' },
+  { name: 'Free Tools', url: '/' },
+  { name: 'ASCII to Diagram', url: '/ai-ascii-to-diagram-generator' },
+];
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="structured-data">
+    <SoftwareApplicationSchema
+      name="ASCII to Diagram Converter"
+      description={metadata.description}
+      applicationCategory="DeveloperApplication"
+    />
+    <BreadcrumbListSchema items={breadcrumbItems} />
+  </Fragment>
+
+  <DiagramGenerator
+    diagramType="flowchart"
+    title="ASCII to Diagram"
+    description="Paste your ASCII diagram and convert it to our app's diagram format"
+    placeholder="+--------+     +--------+\n| Client |----->| Server |\n+--------+     +--------+\n     |              |\n     v              v\n+--------+     +--------+"
+    defaultInputType="ascii"
+  />
+</Layout>
