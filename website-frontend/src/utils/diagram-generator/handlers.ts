@@ -11,6 +11,16 @@ function getDiagramType(): string {
 }
 
 /**
+ * Get input type from selector (text | mermaid | ascii) for v2 API
+ */
+function getInputType(): 'text' | 'mermaid' | 'ascii' {
+  const select = document.getElementById('input-type') as HTMLSelectElement;
+  const value = select?.value;
+  if (value === 'mermaid' || value === 'ascii') return value;
+  return 'text';
+}
+
+/**
  * Main function to generate diagram
  */
 async function generateDiagram(): Promise<void> {
@@ -18,10 +28,11 @@ async function generateDiagram(): Promise<void> {
 
   if (!userInput) return;
 
-  const prompt = userInput.value.trim();
+  const content = userInput.value.trim();
   const selectedType = getDiagramType();
+  const inputType = getInputType();
 
-  if (!prompt) {
+  if (!content) {
     await showMissingInputAlert();
     return;
   }
@@ -29,7 +40,7 @@ async function generateDiagram(): Promise<void> {
   showLoading();
 
   try {
-    const data = await generateDiagramAPI(prompt, selectedType);
+    const data = await generateDiagramAPI(content, selectedType, inputType);
     const textContent = data.text || data.diagram?.text || data.diagram?.code || data.diagram?.mermaidCode || '';
     displayResults(textContent, data.svg);
   } catch (error) {

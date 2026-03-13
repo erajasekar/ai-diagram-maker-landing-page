@@ -9,10 +9,24 @@ const { placeholder = "Describe your diagram requirements here..." } = Astro.pro
 
 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 p-8 mb-12">
   <div class="space-y-6">
-    <div>
-      <label for="user-input" class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">
-        Describe your diagram in plain English
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <label for="user-input" class="text-lg font-semibold text-gray-800 dark:text-gray-200">
+        Describe your diagram
       </label>
+      <div class="flex items-center gap-2">
+        <label for="input-type" class="text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap">Input type:</label>
+        <select
+          id="input-type"
+          class="px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-navy-500 focus:border-navy-500"
+          aria-label="Diagram input type"
+        >
+          <option value="text">Natural language</option>
+          <option value="mermaid">Mermaid</option>
+          <option value="ascii">ASCII art</option>
+        </select>
+      </div>
+    </div>
+    <div>
       <div class="relative">
         <textarea
           id="user-input"

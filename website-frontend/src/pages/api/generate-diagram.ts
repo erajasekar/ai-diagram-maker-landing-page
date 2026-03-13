@@ -17,7 +17,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     const body = await request.json();
     
-    const response = await fetch(`${import.meta.env.DIAGRAM_APP_BASE_URL}/api/v1/diagrams/generate`, {
+    const response = await fetch(`${import.meta.env.DIAGRAM_APP_BASE_URL}/api/v2/diagrams/generate`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${import.meta.env.DIAGRAM_APP_API_TOKEN}`,
