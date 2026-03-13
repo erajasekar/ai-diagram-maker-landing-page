@@ -43,7 +43,7 @@ export async function generateDiagramAPI(
     useMock: true,
     isIconEnabled: false,
     debug: false,
-    colorTheme: 'default',
+    colorTheme: 'pastel-layers',
     colorMode: 'light',
   };
 

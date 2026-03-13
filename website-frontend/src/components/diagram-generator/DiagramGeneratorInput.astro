@@ -9,9 +9,9 @@ interface Props {
 const { placeholder = "Describe your diagram requirements here...", defaultInputType } = Astro.props;
 
 const inputLabel = defaultInputType === 'mermaid'
-  ? 'Paste your Mermaid diagram'
+  ? 'Paste your Mermaid code'
   : defaultInputType === 'ascii'
-    ? 'Paste your ASCII diagram'
+    ? 'Paste your ASCII text diagram'
     : 'Describe your diagram';
 ---
 
