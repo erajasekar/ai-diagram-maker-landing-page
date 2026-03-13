@@ -12,6 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "generate": "orval --config orval.config.ts",
     "check": "npm run check:astro && npm run check:eslint && npm run check:prettier",
     "check:astro": "astro check",
     "check:eslint": "eslint .",
@@ -21,7 +22,8 @@
     "fix:prettier": "prettier -w .",
     "compare-meta": "node scripts/compare-meta-tags.js",
     "compare-meta:verbose": "node scripts/compare-meta-tags.js --verbose",
-    "check:seo": "npm run compare-meta"
+    "check:seo": "npm run compare-meta",
+    "test:adm-client": "node --loader ts-node/esm scripts/test-adm-client.ts"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.12",
@@ -62,12 +64,14 @@
     "globals": "^16.3.0",
     "js-yaml": "^4.1.0",
     "mdast-util-to-string": "^4.0.0",
+    "orval": "^7.8.0",
     "prettier": "^3.6.2",
     "prettier-plugin-astro": "^0.14.1",
     "reading-time": "^1.5.0",
     "sharp": "0.34.3",
     "tailwind-merge": "^2.6.0",
     "tailwindcss": "^3.4.17",
+    "ts-node": "^10.9.2",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.39.0",
     "unist-util-visit": "^5.0.0"
