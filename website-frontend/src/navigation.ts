@@ -47,11 +47,11 @@ export const headerData = {
           href: getPermalink('/ai-uml-diagram-generator'),
         },
         {
-          text: 'Mermaid to Diagram',
+          text: 'Mermaid to Diagram Generator',
           href: getPermalink('/ai-mermaid-to-diagram-generator'),
         },
         {
-          text: 'ASCII to Diagram',
+          text: 'ASCII to Diagram Converter',
           href: getPermalink('/ai-ascii-to-diagram-generator'),
         }
       ]

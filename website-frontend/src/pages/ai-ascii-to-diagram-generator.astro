@@ -7,9 +7,11 @@ import SoftwareApplicationSchema from '~/components/schema/SoftwareApplicationSc
 import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
 
 const metadata = {
-  title: 'Free ASCII to Diagram Converter - Convert ASCII Art to AI Diagram',
-  description: 'Convert ASCII art diagrams to AI Diagram Maker format for free. Paste your ASCII diagram and get a professional diagram in seconds. No signup required.',
-  keywords: 'ascii to diagram, ascii diagram converter, ascii art to diagram, convert ascii diagram, free ascii converter, ai diagram generator',
+  title: 'ASCII to Diagram Converter - Turn ASCII Art into Professional Diagrams Free',
+  description:
+    'Convert ASCII text diagrams into beautiful, professional-looking visuals instantly. Our free ASCII to diagram converter and ASCII to image tool uses AI to transform plain text into polished, presentation-ready diagrams. No signup required.',
+  keywords:
+    'ascii to diagram converter, ascii to image converter, ascii to diagram, ascii to image, ascii art to diagram, convert ascii to diagram, ascii diagram generator, free ascii converter, ai diagram generator',
   ignoreTitleTemplate: false,
   openGraph: {
     images: [
@@ -25,14 +27,14 @@ const metadata = {
 const breadcrumbItems = [
   { name: 'Home', url: '/' },
   { name: 'Free Tools', url: '/' },
-  { name: 'ASCII to Diagram', url: '/ai-ascii-to-diagram-generator' },
+  { name: 'ASCII to Diagram Converter', url: '/ai-ascii-to-diagram-generator' },
 ];
 ---
 
 <Layout metadata={metadata}>
   <Fragment slot="structured-data">
     <SoftwareApplicationSchema
-      name="ASCII to Diagram Converter"
+      name="ASCII to Diagram Converter - ASCII to Image Tool"
       description={metadata.description}
       applicationCategory="DeveloperApplication"
     />
@@ -41,8 +43,8 @@ const breadcrumbItems = [
 
   <DiagramGenerator
     diagramType="flowchart"
-    title="ASCII to Diagram"
-    description="Paste your ASCII diagram and convert it to our app's diagram format"
+    title="ASCII to Diagram Converter"
+    description="Paste your ASCII text diagram and instantly get a beautiful, professional-looking diagram — perfect for docs, presentations, or sharing with your team."
     placeholder="+--------+     +--------+\n| Client |----->| Server |\n+--------+     +--------+\n     |              |\n     v              v\n+--------+     +--------+"
     defaultInputType="ascii"
   />
