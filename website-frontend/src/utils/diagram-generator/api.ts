@@ -40,7 +40,7 @@ export async function generateDiagramAPI(
 
   const options: DiagramGenerateOptions = {
     saveDiagramEnabled: false,
-    useMock: true,
+    useMock: false,
     isIconEnabled: false,
     debug: false,
     colorTheme: 'pastel-layers',
