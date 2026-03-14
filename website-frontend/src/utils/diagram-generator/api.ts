@@ -13,16 +13,50 @@ async function generateBrowserFingerprint(): Promise<string> {
   }
 }
 
+/** V2 API input types for diagram generation */
+export type DiagramInputType = 'text' | 'mermaid' | 'ascii';
+
+/** Options for v2 diagrams/generate API */
+interface DiagramGenerateOptions {
+  saveDiagramEnabled: boolean;
+  workspaceId?: string;
+  useMock: boolean;
+  isIconEnabled: boolean;
+  debug: boolean;
+  colorTheme: string;
+  colorMode: 'light' | 'dark';
+}
+
 /**
- * Generate diagram via API call
+ * Generate diagram via API call (v2 payload with inputType)
  */
-export async function generateDiagramAPI(prompt: string, selectedType: string): Promise<any> {
+export async function generateDiagramAPI(
+  content: string,
+  selectedType: string,
+  inputType: DiagramInputType = 'text',
+  prompt = ''
+): Promise<any> {
   const browserFingerprint = await generateBrowserFingerprint();
 
+  const options: DiagramGenerateOptions = {
+    saveDiagramEnabled: false,
+    useMock: false,
+    isIconEnabled: false,
+    debug: false,
+    colorTheme: 'pastel-layers',
+    colorMode: 'light',
+  };
+
   const requestBody = {
-    userPrompt: prompt,
+    inputType,
+    content,
+    prompt: prompt || undefined,
     diagramType: selectedType,
-    browserFingerprint: browserFingerprint
+    format: 'svg',
+    options: {
+      ...options,
+      workspaceId: browserFingerprint,
+    },
   };
 
   const response = await fetch('/api/generate-diagram', {

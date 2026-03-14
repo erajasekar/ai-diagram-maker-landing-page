@@ -1,0 +1,51 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import DiagramGenerator from '~/components/DiagramGenerator.astro';
+import flowchartOgImage from '~/assets/images/flowchart-generator-og-image.png';
+
+import SoftwareApplicationSchema from '~/components/schema/SoftwareApplicationSchema.astro';
+import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
+
+const metadata = {
+  title: 'Mermaid to Diagram Generator - Convert Mermaid to Professional Diagrams Free',
+  description:
+    'Convert Mermaid diagram code into beautiful, professional-looking visuals instantly. Our free Mermaid to diagram generator works online — no signup required. Paste your Mermaid code and get a polished, presentation-ready diagram in seconds.',
+  keywords:
+    'mermaid to diagram, mermaid to diagram generator, mermaid to diagram online, mermaid diagram converter, mermaid to d2, convert mermaid diagram, free mermaid converter, ai diagram generator',
+  ignoreTitleTemplate: false,
+  openGraph: {
+    images: [
+      {
+        url: flowchartOgImage,
+        width: flowchartOgImage.width,
+        height: flowchartOgImage.height,
+      },
+    ],
+  },
+};
+
+const breadcrumbItems = [
+  { name: 'Home', url: '/' },
+  { name: 'Free Tools', url: '/' },
+  { name: 'Mermaid to Diagram Generator', url: '/ai-mermaid-to-diagram-generator' },
+];
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="structured-data">
+    <SoftwareApplicationSchema
+      name="Mermaid to Diagram Generator"
+      description={metadata.description}
+      applicationCategory="DeveloperApplication"
+    />
+    <BreadcrumbListSchema items={breadcrumbItems} />
+  </Fragment>
+
+  <DiagramGenerator
+    diagramType="flowchart"
+    title="Mermaid to Diagram Generator"
+    description="Paste your Mermaid code and instantly get a beautiful, professional-looking diagram online — perfect for docs, presentations, or sharing with your team."
+    placeholder="flowchart LR\n  A[Start] --> B{Decision}\n  B -->|Yes| C[Process]\n  B -->|No| D[End]\n  C --> D"
+    defaultInputType="mermaid"
+  />
+</Layout>

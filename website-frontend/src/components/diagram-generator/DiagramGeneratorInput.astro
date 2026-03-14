@@ -2,22 +2,30 @@
 // Diagram Generator Interface Input Form Component
 interface Props {
   placeholder?: string;
+  /** When set, hides the input-type selector and uses this type (for Mermaid/ASCII converter pages) */
+  defaultInputType?: 'mermaid' | 'ascii';
 }
 
-const { placeholder = "Describe your diagram requirements here..." } = Astro.props;
+const { placeholder = "Describe your diagram requirements here...", defaultInputType } = Astro.props;
+
+const inputLabel = defaultInputType === 'mermaid'
+  ? 'Paste your Mermaid code'
+  : defaultInputType === 'ascii'
+    ? 'Paste your ASCII text diagram'
+    : 'Describe your diagram';
 ---
 
 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 p-8 mb-12">
   <div class="space-y-6">
     <div>
       <label for="user-input" class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">
-        Describe your diagram in plain English
+        {inputLabel}
       </label>
       <div class="relative">
         <textarea
           id="user-input"
-          rows="4"
-          class="w-full px-5 py-4 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:ring-4 focus:ring-navy-500/20 focus:border-navy-500 transition-all duration-200 resize-none bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-lg leading-relaxed"
+          rows="10"
+          class="w-full px-5 py-4 border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:ring-4 focus:ring-navy-500/20 focus:border-navy-500 transition-all duration-200 resize-y min-h-[240px] bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-lg leading-relaxed"
           placeholder={placeholder}
         ></textarea>
       </div>
