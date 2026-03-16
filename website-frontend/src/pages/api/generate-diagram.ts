@@ -16,7 +16,19 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const body = await request.json();
-    
+
+    // useMock is set server-side (env not available in client bundle)
+    const raw =
+      import.meta.env.USE_MOCK;
+
+    const useMock =
+      typeof raw === 'string'
+        ? !/^(false|0|off)$/i.test(String(raw).trim())
+        : true;
+        
+    body.options = body.options ?? {};
+    body.options.useMock = useMock;
+
     const response = await fetch(`${import.meta.env.DIAGRAM_APP_BASE_URL}/api/v2/diagrams/generate`, {
       method: 'POST',
       headers: {

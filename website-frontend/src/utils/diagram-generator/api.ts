@@ -16,11 +16,10 @@ async function generateBrowserFingerprint(): Promise<string> {
 /** V2 API input types for diagram generation */
 export type DiagramInputType = 'text' | 'mermaid' | 'ascii';
 
-/** Options for v2 diagrams/generate API */
+/** Options for v2 diagrams/generate API (useMock is set server-side from env) */
 interface DiagramGenerateOptions {
   saveDiagramEnabled: boolean;
   workspaceId?: string;
-  useMock: boolean;
   isIconEnabled: boolean;
   debug: boolean;
   colorTheme: string;
@@ -38,14 +37,8 @@ export async function generateDiagramAPI(
 ): Promise<any> {
   const browserFingerprint = await generateBrowserFingerprint();
 
-  const useMock =
-    typeof import.meta.env.VITE_USE_MOCK === 'string'
-      ? import.meta.env.VITE_USE_MOCK === 'true'
-      : true;
-
   const options: DiagramGenerateOptions = {
     saveDiagramEnabled: false,
-    useMock,
     isIconEnabled: false,
     debug: false,
     colorTheme: 'pastel-layers',
