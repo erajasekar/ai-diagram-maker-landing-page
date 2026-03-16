@@ -79,6 +79,8 @@ Do not write a single paragraph of the post until the user approves.
 
 Only after explicit approval, write the complete post. Follow the approved outline precisely. Apply all guidelines below.
 
+After writing the post content, **create the MDX file** in `src/data/post/` following the file and front matter conventions below. Confirm the file path to the user once created.
+
 ---
 
 ## Content Structure
@@ -100,6 +102,63 @@ Only after explicit approval, write the complete post. Follow the approved outli
 - Summarize 2–3 main takeaways without using "In conclusion,"
 - CTA: invite readers to try [AI Diagram Maker](https://aidiagrammaker.com) — always hyperlinked, always natural in context
 - Optionally invite questions or comments
+
+---
+
+## File & Front Matter Conventions
+
+Every post is a `.mdx` file saved to `src/data/post/`. Follow these rules exactly.
+
+### File Naming
+
+- Use **kebab-case**, all lowercase: `ai-flowchart-maker.mdx`, `json-to-diagram.mdx`
+- The filename (without `.mdx`) becomes the URL slug and must match the canonical path
+- No spaces, no uppercase letters, no special characters other than hyphens
+- Keep names concise and keyword-rich (mirrors the H1 topic)
+
+### Front Matter Template
+
+Every file must open with this front matter block:
+
+```yaml
+---
+publishDate: YYYY-MM-DDTHH:MM:SSZ
+title: 'Your SEO Title Here'
+excerpt: One or two sentences summarising the post for search snippets and social sharing.
+image: ~/assets/images/blog/descriptive-image-name.png
+category: Category Name
+tags:
+  - kebab-case-tag-one
+  - kebab-case-tag-two
+  - kebab-case-tag-three
+metadata:
+  canonical: https://aidiagrammaker.com/blog/your-file-slug
+---
+```
+
+**Field rules:**
+
+| Field | Rule |
+|---|---|
+| `publishDate` | ISO 8601 format — use the current date at midnight UTC: `2026-03-15T00:00:00Z` |
+| `title` | Wrap in single quotes; must contain the primary keyword; max 65 characters |
+| `excerpt` | 1–2 sentences; used as meta description; 140–160 characters; no quotes needed |
+| `image` | Use `~/assets/images/blog/` path prefix; filename should be descriptive and kebab-case |
+| `category` | Choose from existing categories: `Developer Tools`, `Data Visualization`, `Engineering Management`, `Development`, `Software Architecture`, `Tutorial`, `Comparison` |
+| `tags` | 3–6 kebab-case strings directly related to the post topic |
+| `metadata.canonical` | Always `https://aidiagrammaker.com/blog/` + the filename slug (no `.mdx` extension) |
+
+### Internal Links — Always Use Relative URLs
+
+**Never use absolute URLs for internal links.** Always use site-relative paths so links work in both local development and production.
+
+| ✅ Correct (relative) | ❌ Wrong (absolute) |
+|---|---|
+| `/blog/ai-flowchart-maker` | `https://aidiagrammaker.com/blog/ai-flowchart-maker` |
+| `/glossary/class-diagram-definition` | `https://aidiagrammaker.com/glossary/class-diagram-definition` |
+| `/blog/diagram-as-code-explained` | `https://aidiagrammaker.com/blog/diagram-as-code-explained` |
+
+The external CTA link to `https://aidiagrammaker.com` in the conclusion is the only exception — that always remains an absolute URL since it is not a site-relative navigation link.
 
 ---
 
@@ -260,6 +319,7 @@ At the end of every post, include a brief section suggesting **2–3 related pos
 
 Before delivering the final post, verify:
 
+**Content**
 - [ ] User approved the outline before writing began
 - [ ] Primary keyword in H1 title, intro, and 2–3 H2s (naturally placed)
 - [ ] All external sources embedded as contextual hyperlinks — no bare URLs
@@ -271,3 +331,14 @@ Before delivering the final post, verify:
 - [ ] All stats attributed to named sources with year
 - [ ] Content paraphrased throughout — no copy-pasted stats or passages
 - [ ] 2–3 related post ideas included at the end for topic cluster building
+
+**File & Front Matter**
+- [ ] File saved to `src/data/post/[slug].mdx` using kebab-case naming
+- [ ] `publishDate` set to today's date in `YYYY-MM-DDTHH:MM:SSZ` format
+- [ ] `title` contains the primary keyword and is max 65 characters
+- [ ] `excerpt` is 140–160 characters and suitable as a meta description
+- [ ] `image` path uses `~/assets/images/blog/` prefix with a descriptive kebab-case filename
+- [ ] `category` matches one of the established category values
+- [ ] `tags` are 3–6 kebab-case strings
+- [ ] `metadata.canonical` is `https://aidiagrammaker.com/blog/[slug]` matching the filename
+- [ ] All internal links use relative URLs (e.g. `/blog/slug`, `/glossary/term`) — no absolute internal URLs
