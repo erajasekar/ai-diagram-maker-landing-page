@@ -1,0 +1,158 @@
+---
+publishDate: 2026-03-15T00:00:00Z
+title: 'Diagram Generator MCP for Cursor, Claude Code, and VS Code'
+excerpt: Learn how to use AI Diagram Maker MCP in Cursor, Claude Code, and VS Code to turn repo context into polished diagrams without wrestling with Mermaid.
+image: ~/assets/images/blog/diagram-generator-mcp-editors.png
+category: Tutorial
+tags:
+  - diagram-generator-mcp
+  - cursor-mcp
+  - claude-code-mcp
+  - vscode-mcp
+  - ai-diagram-maker
+metadata:
+  canonical: https://aidiagrammaker.com/blog/diagram-generator-mcp-cursor-claude-code-vs-code
+---
+
+A `diagram generator mcp` is one of those ideas that clicks the first time you use an AI coding agent on a real repository. You ask Cursor or Claude Code to explain a codebase, it gives you a solid answer, and then you realize a diagram would make the same explanation ten times easier to scan.
+
+That is where the workflow usually gets awkward. The agent can generate Mermaid, and Mermaid is genuinely useful for quick text-first sketches. But the moment the diagram gets larger, needs a couple of revisions, or needs to be shared with the rest of the team, the friction shows up fast.
+
+This matters because AI-assisted development is no longer a niche habit. According to [Stack Overflow's 2024 Developer Survey](https://survey.stackoverflow.co/2024/ai/), 76% of respondents are already using or planning to use AI tools in their development workflow. Documentation is also one of the areas developers expect AI to become more integrated into over the next year. I think that matches what most of us are already seeing: the agent is in the loop now, so diagrams need to fit the same loop.
+
+My goal here is to show how AI Diagram Maker MCP works as a practical workflow layer on top of your coding agent. You can create professional diagrams directly from `Cursor`, `Claude Code`, and `VS Code`, keep them easy to refine, and view them inside the editor instead of bouncing between tabs.
+
+## What makes a good diagram generator MCP?
+
+If you are using coding agents daily, a good `diagram generator mcp` should do more than convert text into boxes and arrows. It should feel like a natural extension of the editor workflow you already have.
+
+The first requirement is tool access inside the editor. [Cursor's MCP documentation](https://cursor.com/docs/context/mcp), [Anthropic's Claude Code docs](https://docs.anthropic.com/en/docs/claude-code/mcp), and [VS Code's agent tooling docs](https://code.visualstudio.com/docs/copilot/agents/agent-tools) all point in the same direction: MCP is becoming the standard way to connect AI coding tools to external capabilities. That matters because it means diagram generation can sit next to code search, terminal actions, and file edits instead of living in a separate app-shaped silo.
+
+The second requirement is rendering. The [MCP Apps documentation](https://modelcontextprotocol.io/docs/extensions/apps) explains why this is valuable. An MCP app can render interactive UI directly inside the host, preserve context, and avoid the "open another tool, export something, come back later" dance. For diagrams, that is a big deal. You can inspect the result where the conversation already happened, refine it in-place, and keep moving.
+
+The third requirement is editability over time. A diagram is not that useful if the first draft looks promising but the second draft turns into manual cleanup. In practice, I want a workflow where I can say "hide infrastructure details," "group these services," or "show only the important entities" and get a cleaner visual without reworking the whole thing by hand.
+
+## Why use a diagram generator MCP instead of raw Mermaid?
+
+I do not think the answer is "never use Mermaid." Mermaid is still great for quick sketches in markdown, architecture notes, and small diagrams that need to stay as plain text. I still use it for lightweight documentation.
+
+The issue is that Mermaid-only agent workflows start to feel brittle once the diagram gets more ambitious. The Mermaid project itself has real examples of this friction. One issue documents a ["Too many edges" error](https://github.com/mermaid-js/mermaid/issues/5042) when flowcharts become large, and another shows the ["Maximum text size in diagram exceeded"](https://github.com/mermaid-js/mermaid-cli/issues/113) problem in Mermaid CLI. Those are not reasons to avoid Mermaid entirely, but they are good reminders that "the agent produced syntax" is not the same thing as "the diagram workflow is smooth."
+
+The bigger limitation for me is iteration. The first Mermaid draft is often fast. The second revision is where things slow down. You are renaming nodes, fixing labels, checking whether a change still compiles, and trying to preserve readability while the graph grows. That is manageable for small diagrams, but it gets tedious when you are exploring a codebase and want to ask follow-up questions quickly.
+
+There is also an organizational gap. Mermaid gives you a syntax format. It does not, by itself, give you a shared diagram workspace, polished visual rendering, or a central place to revisit diagrams later. Teams can absolutely build that around Mermaid, but it is extra workflow design. AI Diagram Maker MCP gives you a more complete path from prompt to rendered result to future reuse.
+
+## Cursor example: using a diagram generator MCP on a Spring Boot repo
+
+For Cursor, I like using a small but non-trivial Java project where the model layer and service layer are easy to separate visually. The [`Raysmond/SpringBlog`](https://github.com/Raysmond/SpringBlog) example works well because it has enough structure to show relationships without drowning the reader in enterprise complexity.
+
+My goal in Cursor would be simple: ask the agent to inspect the repo, identify the domain entities, and generate an ERD for the data model. Then I would follow up with a second request for a service-level class diagram that explains how the core services relate to each other. This makes Cursor feel less like a code explainer and more like a documentation assistant.
+
+### Suggested prompt
+
+```text
+Analyze this Spring Boot blog repository and create an ERD for the main domain entities.
+Focus on the classes and relationships that matter for understanding posts, users, comments, and tags.
+After that, create a UML-style class diagram for the service layer only.
+Exclude low-level framework plumbing and keep the result clean enough for onboarding documentation.
+```
+
+### Why this example works
+
+An ERD is a natural first diagram for a repo like this because it quickly answers "what are the core objects here?" If I were onboarding into this project, I would want to know that before I care about controller annotations or Hibernate details. From there, the service diagram becomes the second map: how does behavior move through the app?
+
+This is also where AI Diagram Maker MCP is more comfortable than raw Mermaid. Instead of pasting a big Mermaid block back into markdown and fixing naming noise manually, I can keep refining the visual request in the same conversation.
+
+> Screenshot placeholder: Cursor rendering an ERD for the SpringBlog entities inside the MCP app view.
+
+> Screenshot placeholder: Cursor rendering a service-layer class diagram with only the important Spring services and relationships.
+
+## Claude Code example: turning Python banking logic into a flowchart
+
+For Claude Code, a flowchart is the most approachable example because it mirrors how many of us already use terminal-first agents: inspect files, summarize logic, then turn the summary into a visual. The [`erajasekar/Simple-Banking-System`](https://github.com/erajasekar/Simple-Banking-System) repo is a good fit because the business flow is easy to understand and easy to explain.
+
+The use case here is not "draw every class in the repo." It is "help me understand the program flow quickly." That is a more realistic day-to-day task. Maybe you are reviewing a small project, maybe you are explaining it to someone else, or maybe you just want a faster way to confirm the logic before you refactor it.
+
+### Suggested prompt
+
+```text
+Read this Python banking project and generate a flowchart that explains the main user flow.
+Show how the app handles account creation, deposits, withdrawals, and balance checks.
+Keep the diagram at a high enough level that a developer can understand the program without reading every file.
+Use a clean layout and separate happy-path actions from validation or error branches.
+```
+
+### Why this example works
+
+Flowcharts are where Mermaid often starts out nicely and then gets annoying once you tweak branch logic. If the agent gives you a decent first pass but you decide the withdrawal flow needs clearer validation branches, you can end up spending more time editing syntax than improving the explanation.
+
+With AI Diagram Maker MCP, the refinement loop stays conversational. You can say "make insufficient funds a clearer error path" or "group all balance-related actions together" and keep improving the diagram instead of hand-editing node definitions. That is especially useful in Claude Code because the whole experience already feels like a fast keyboard-driven collaboration.
+
+> Screenshot placeholder: Claude Code rendering a banking flowchart for account creation, deposit, withdrawal, and balance lookup.
+
+> Prompt placeholder: Add one follow-up refinement prompt showing how to improve the insufficient-funds branch after the first draft.
+
+## VS Code example: mapping a React TypeScript app architecture
+
+For VS Code, I would use a frontend repository and generate a high-level architecture diagram rather than a low-level component tree. The [`erajasekar/todo-app-react-typescript`](https://github.com/erajasekar/todo-app-react-typescript) repo is perfectly acceptable for this because it stays small, familiar, and easy to explain in one screenshot.
+
+The architecture question is straightforward: what are the major layers of this app, how does state move, and where do UI components interact with data or business logic? That makes it a good example for developers who want to use a `diagram generator mcp` as a fast onboarding aid rather than as a formal modeling tool.
+
+### Suggested prompt
+
+```text
+Analyze this React TypeScript todo application and create a high-level architecture diagram.
+Show the main UI components, state management boundaries, and how user actions move through the app.
+Do not generate a low-level component explosion.
+Keep the output useful for explaining the project to a new frontend developer in five minutes.
+```
+
+### Why this example works
+
+VS Code's agent tooling already treats MCP tools as part of the broader agent loop, which makes this a natural fit for a documentation workflow. You inspect the repo, generate a diagram, and keep the output close to the code review or exploration session that produced it.
+
+This is also the kind of diagram that benefits from polish. A rough Mermaid sketch can work, but architecture diagrams often need clearer grouping, hierarchy, and visual balance to be genuinely useful. If the end goal is living documentation, presentation quality matters more than we sometimes admit.
+
+> Screenshot placeholder: VS Code showing a high-level React architecture diagram inside the AI Diagram Maker MCP app.
+
+> Prompt placeholder: Add a refinement prompt that collapses low-level components into broader UI, state, and domain groups.
+
+## When should you use Mermaid directly?
+
+I would still use Mermaid directly when the diagram is small, text-native, and mostly living inside markdown. A quick sequence diagram in a pull request or a lightweight flowchart in docs is a very reasonable Mermaid use case.
+
+I would reach for AI Diagram Maker MCP when the diagram needs to look polished, survive multiple revisions, or become part of a repeatable documentation workflow. That is the sweet spot: when you want the speed of agent-driven generation but a better rendering and refinement experience than raw syntax alone usually gives you.
+
+If your team is already thinking about [diagram as code](/blog/diagram-as-code-explained), this fits naturally with that mindset. And if you are working from real repositories rather than toy examples, it also pairs well with a broader [generate diagrams from GitHub repositories](/blog/diagrams-from-github-repositories-using-ai) workflow.
+
+## FAQ
+
+### What is a diagram generator MCP?
+
+A diagram generator MCP is an MCP server that lets an AI coding tool call diagram-generation capabilities directly from the editor. Instead of switching to a separate diagram app, you can ask the agent to analyze code or text and produce a visual result inside the same workflow.
+
+### Does AI Diagram Maker MCP replace Mermaid?
+
+Not completely. Mermaid is still useful for quick, text-first diagrams that live in markdown. AI Diagram Maker MCP is more helpful when you want polished rendering, easier iteration, and a workflow that feels better for larger or more presentation-ready diagrams.
+
+### Why does in-editor rendering matter so much?
+
+In-editor rendering keeps the diagram in the same context as the code exploration that created it. That sounds small, but it changes the workflow. You review, refine, and compare without bouncing between tools, which makes diagramming feel like part of development instead of an extra task.
+
+### Which kinds of examples work best for this workflow?
+
+Repos with clear structure work best: a Spring Boot app for ERDs or class diagrams, a small Python program for flowcharts, and a React TypeScript app for architecture overviews. The pattern is simple: pick a repo where one diagram can answer the main "how does this work?" question.
+
+## The bigger shift
+
+What I like most about this workflow is not just that it creates diagrams faster. It changes when I bother making diagrams at all. When the cost of going from "I should visualize this" to "I have a usable diagram" drops low enough, I stop saving diagrams for special occasions and start using them as part of normal code exploration.
+
+That is the real opportunity with MCP-connected diagramming. Your agent already knows how to inspect files, summarize structure, and reason about systems. A good diagram layer turns that understanding into something visual before the context disappears.
+
+If this fits the way you work, try the [AI Diagram Maker MCP server](https://aidiagrammaker.com) and use it on a real repository you already know. That is the fastest way to see where the workflow helps and where it can replace the usual Mermaid-only detour.
+
+## Related post ideas
+
+- `Cursor MCP setup guide for code-to-diagram workflows`
+- `How to refine AI-generated diagrams without manual layout work`
+- `Best repository examples for ERD, flowchart, and architecture prompts`
