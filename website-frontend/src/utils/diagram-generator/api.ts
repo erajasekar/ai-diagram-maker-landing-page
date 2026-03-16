@@ -38,9 +38,14 @@ export async function generateDiagramAPI(
 ): Promise<any> {
   const browserFingerprint = await generateBrowserFingerprint();
 
+  const useMock =
+    typeof import.meta.env.VITE_USE_MOCK === 'string'
+      ? import.meta.env.VITE_USE_MOCK === 'true'
+      : true;
+
   const options: DiagramGenerateOptions = {
     saveDiagramEnabled: false,
-    useMock: false,
+    useMock,
     isIconEnabled: false,
     debug: false,
     colorTheme: 'pastel-layers',
