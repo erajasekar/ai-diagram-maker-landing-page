@@ -6,9 +6,13 @@ This directory contains the product showcase images displayed on the homepage.
 
 Please save your product screenshots with the following names:
 
-1. **er-diagram-example.png** - Your E-Commerce Database ER Diagram screenshot
-2. **sequence-diagram-example.png** - Your Payment Processing Sequence Diagram screenshot
-3. **architecture-diagram-example.png** - Additional architecture diagram (optional)
+1. **mcp-server-1.png** - MCP config in mcp.json with generated Simple Process Flowchart (featured first in gallery)
+2. **mcp-server-2.png** - MCP flowchart from chat with "Open in AI Diagram Maker" link
+3. **mcp-server-3.png** - Sequence diagram (e.g. User Communication Sequence) generated from text in chat
+4. **cursor-mcp-diagram-example.png** - Cursor IDE with AI Diagram Maker MCP showing a generated diagram (recommended: screenshot of Cursor with MCP UI)
+5. **order-system-er-example.png** - E-Commerce Database ER Diagram screenshot
+6. **payment-processing-example.png** - Payment Processing Sequence Diagram screenshot
+7. **architecture-diagram-example.png** - Additional architecture diagram (optional)
 
 ## Image Guidelines
 
