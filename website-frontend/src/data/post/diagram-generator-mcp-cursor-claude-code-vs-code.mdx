@@ -134,30 +134,27 @@ The finished flowchart is a strong summary of the application. It clearly shows 
 
 That is the kind of output I want from a diagram generator MCP in Claude Code: understand the repo, call the right tool, return something I can open immediately, and make the final polish step lightweight.
 
-## VS Code example: mapping a React TypeScript app architecture
+## VS Code example: creating a diagram directly from natural language
 
-For VS Code, I would use a frontend repository and generate a high-level architecture diagram rather than a low-level component tree. The [`erajasekar/todo-app-react-typescript`](https://github.com/erajasekar/todo-app-react-typescript) repo is perfectly acceptable for this because it stays small, familiar, and easy to explain in one screenshot.
+The VS Code example is useful for a different reason than the Cursor and Claude Code ones. Here, the point is not codebase analysis at all. It shows that a `diagram generator mcp` can also create a diagram straight from a plain-English description inside the IDE, even when you are not asking the agent to inspect files or make edits.
 
-The architecture question is straightforward: what are the major layers of this app, how does state move, and where do UI components interact with data or business logic? That makes it a good example for developers who want to use a `diagram generator mcp` as a fast onboarding aid rather than as a formal modeling tool.
+That matters because a lot of diagramming work starts before there is a clean repo model to analyze. Sometimes you just want to sketch an architecture idea, explain a deployment shape, or capture a system boundary while you are already working in the editor. VS Code is a nice fit for that kind of flow because the prompt, tool call, and rendered result all stay in one place.
 
-### Suggested prompt
+### Prompt
 
 ```text
-Analyze this React TypeScript todo application and create a high-level architecture diagram.
-Show the main UI components, state management boundaries, and how user actions move through the app.
-Do not generate a low-level component explosion.
-Keep the output useful for explaining the project to a new frontend developer in five minutes.
+Create diagram using AI Diagram Maker for React Frontend talks to Node API. API uses Redis and Postgres. Everything runs in Docker.
 ```
 
-### Why this example works
+### What VS Code generates from a plain-English description
 
-VS Code's agent tooling already treats MCP tools as part of the broader agent loop, which makes this a natural fit for a documentation workflow. You inspect the repo, generate a diagram, and keep the output close to the code review or exploration session that produced it.
+![VS Code generating a Docker-based architecture diagram from a natural-language prompt](~/assets/images/blog/mcp-blog-vscode-eg1.png)
 
-This is also the kind of diagram that benefits from polish. A rough Mermaid sketch can work, but architecture diagrams often need clearer grouping, hierarchy, and visual balance to be genuinely useful. If the end goal is living documentation, presentation quality matters more than we sometimes admit.
+The screenshot shows the whole flow clearly. Inside VS Code, I describe the system in natural language, the agent calls `generate_diagram_from_text`, and AI Diagram Maker returns a rendered architecture diagram right in the editor. 
 
-> Screenshot placeholder: VS Code showing a high-level React architecture diagram inside the AI Diagram Maker MCP app.
+The resulting diagram is simple in exactly the right way. It shows a `React Frontend` talking to a `Node API` over HTTP/REST, with the API connected to both `Redis` and `Postgres`, all grouped inside a `Docker Environment`. For a quick architecture sketch, that is often enough. You can communicate the main system shape in a few seconds without opening a separate diagram tool or manually arranging boxes and arrows.
 
-> Prompt placeholder: Add a refinement prompt that collapses low-level components into broader UI, state, and domain groups.
+I like this example because it broadens what the MCP workflow is good for. It is not only a way to turn repository context into diagrams. It is also a fast way to turn an idea in your head into a clean visual while you are still in the IDE. 
 
 ## When should you use Mermaid directly?
 
