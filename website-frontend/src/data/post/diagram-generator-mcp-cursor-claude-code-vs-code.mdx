@@ -82,31 +82,57 @@ For Claude Code, I would use a small Python project and ask for a flowchart of t
 Generate a flowchart that explains the main user flow.
 ```
 
-### What the first draft can look like
+### Add the MCP server and verify the tool
 
-In a simple banking project, that first draft would usually show the user moving through actions like creating an account, depositing money, withdrawing money, and checking the balance. It can also capture the key decision points without getting buried in code-level detail, for example:
+Before generating anything, I would add the AI Diagram Maker MCP server to Claude Code and make sure it shows up as connected. That matters because it confirms Claude Code can actually call the diagram tool instead of only describing what the diagram should look like.
 
-- start at the main menu
-- choose an action such as create account, deposit, withdraw, or check balance
-- validate the request
-- continue on the success path or return an error message
-- loop back so the user can perform the next action
+```bash
+claude mcp add ai-diagram-maker -t stdio -e ADM_API_KEY=<api_key> -- npx -y ai-diagram-maker-mcp@latest
+```
 
-That gives me a quick visual summary of the application before I spend time reading each function in detail.
+![Claude Code adding the AI Diagram Maker MCP server and showing it as connected](~/assets/images/blog/mcp-blog-claude-code-eg1.png)
 
-> Screenshot placeholder: Claude Code showing a banking flowchart for account creation, deposit, withdrawal, and balance check inside the AI Diagram Maker MCP view.
+You can see the useful part in that screenshot: the MCP server is added with the `claude mcp add` command, and Claude Code then lists `ai-diagram-maker` as connected in the MCP server view. That is the moment the workflow becomes real rather than theoretical.
 
-### Open it in AI Diagram Maker for small edits
+### Claude Code calls the right MCP tool
 
-After Claude Code generates the flowchart, I would open it in AI Diagram Maker and make a few light edits:
+Once the server is available, Claude Code reads the Python project, understands the banking flow, and calls `generate_diagram_from_text` with a detailed natural-language description of the app. I like this example because the tool call is explicit: Claude Code is not just summarizing the repo, it is handing structured workflow context to the diagram generator.
 
-1. Open the generated diagram in the AI Diagram Maker view.
-2. Shorten long step labels so the flow is easier to scan.
-3. Clean up any noisy validation branches that make the chart feel crowded.
-4. Rename one or two decision points to make the happy path and error path clearer.
-5. Save the refined version as the diagram I want to keep or share.
+![Claude Code calling generate_diagram_from_text with a detailed banking flow description](~/assets/images/blog/mcp-blog-claude-code-eg2.png)
 
-This keeps the example practical. Claude Code produces the first visual from the repo, and AI Diagram Maker gives me a quick place to make minor changes without rebuilding the diagram by hand.
+That screenshot also shows why this works well for flowcharts. Claude Code captures the main user journey in one pass:
+
+- launch the app and land on the main menu
+- open a new account or access an existing account
+- authenticate the user when needed
+- branch into withdraw, deposit, balance, or exit actions
+- return to the menu or terminate the program
+
+For a small repo like this, that is exactly the level of abstraction I want. It is detailed enough to explain the program logic, but not so literal that the diagram turns into a function-by-function dump.
+
+### Claude Code returns a usable diagram link
+
+After the MCP tool runs, Claude Code does something practical: it returns a direct AI Diagram Maker link so you can open the generated diagram and continue refining it in the browser.
+
+![Claude Code returning the generated diagram link for the banking flowchart](~/assets/images/blog/mcp-blog-claude-code-eg3.png)
+
+I think this is an underrated part of the workflow. The coding agent gives you a solid first pass, but it also gives you a clean handoff into a proper diagram workspace instead of trapping the result inside chat output.
+
+### Open it in AI Diagram Maker and improve readability
+
+Once the diagram is open in AI Diagram Maker, small presentation tweaks become easy. In this case, increasing the node font size makes the banking flow much easier to read without changing the underlying structure Claude Code generated.
+
+![AI Diagram Maker increasing node font size to improve readability](~/assets/images/blog/mcp-blog-claude-code-eg4.png)
+
+This is where the MCP workflow feels better than raw Mermaid alone. Claude Code handles the code understanding and first draft, then AI Diagram Maker gives you a cleaner editing surface for readability adjustments, labeling, and final presentation.
+
+### Final result
+
+The finished flowchart is a strong summary of the application. It clearly shows the main menu, the new-account path, the authentication branch for existing accounts, the deposit and withdrawal flows, the balance check, and the exit states in one view.
+
+![Final full-size banking flowchart generated from Claude Code and refined in AI Diagram Maker](~/assets/images/blog/mcp-blog-claude-code-eg5.png)
+
+That is the kind of output I want from a diagram generator MCP in Claude Code: understand the repo, call the right tool, return something I can open immediately, and make the final polish step lightweight.
 
 ## VS Code example: mapping a React TypeScript app architecture
 
