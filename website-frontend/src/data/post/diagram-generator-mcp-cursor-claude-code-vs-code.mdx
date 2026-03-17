@@ -44,53 +44,74 @@ There is also an organizational gap. Mermaid gives you a syntax format. It does 
 
 ## Cursor example: using a diagram generator MCP on a Spring Boot repo
 
-For Cursor, I like using a small but non-trivial Java project where the model layer and service layer are easy to separate visually. The [`Raysmond/SpringBlog`](https://github.com/Raysmond/SpringBlog) example works well because it has enough structure to show relationships without drowning the reader in enterprise complexity.
+For Cursor, I would keep the example very simple: open a Spring Boot repo, point the agent at the project, and ask for an ERD. The [`Raysmond/SpringBlog`](https://github.com/Raysmond/SpringBlog) example is a good fit because it has a clear set of blog-style entities that are easy to visualize.
 
-My goal in Cursor would be simple: ask the agent to inspect the repo, identify the domain entities, and generate an ERD for the data model. Then I would follow up with a second request for a service-level class diagram that explains how the core services relate to each other. This makes Cursor feel less like a code explainer and more like a documentation assistant.
-
-### Suggested prompt
+### Prompt
 
 ```text
-Analyze this Spring Boot blog repository and create an ERD for the main domain entities.
-Focus on the classes and relationships that matter for understanding posts, users, comments, and tags.
-After that, create a UML-style class diagram for the service layer only.
-Exclude low-level framework plumbing and keep the result clean enough for onboarding documentation.
+Create an ERD for the main domain entities.
 ```
 
-### Why this example works
+### What the first draft can look like
 
-An ERD is a natural first diagram for a repo like this because it quickly answers "what are the core objects here?" If I were onboarding into this project, I would want to know that before I care about controller annotations or Hibernate details. From there, the service diagram becomes the second map: how does behavior move through the app?
+In a Spring Boot blog repo, that usually gives you a clean first pass centered on entities like `User`, `Post`, `Comment`, and `Tag`. The useful part is not perfect schema fidelity on the first try. It is getting a diagram that immediately shows the core relationships, such as:
 
-This is also where AI Diagram Maker MCP is more comfortable than raw Mermaid. Instead of pasting a big Mermaid block back into markdown and fixing naming noise manually, I can keep refining the visual request in the same conversation.
+- a `User` writes many `Post` records
+- a `Post` has many `Comment` records
+- a `Post` can connect to multiple `Tag` records
+- a `Comment` belongs to one `Post`
 
-> Screenshot placeholder: Cursor rendering an ERD for the SpringBlog entities inside the MCP app view.
+That is enough to turn "I need to understand this repo" into a diagram I can actually scan in a few seconds.
 
-> Screenshot placeholder: Cursor rendering a service-layer class diagram with only the important Spring services and relationships.
+> Screenshot placeholder: Cursor showing an ERD for `User`, `Post`, `Comment`, and `Tag` inside the AI Diagram Maker MCP view.
+
+### Open it in AI Diagram Maker for small edits
+
+Once the ERD is generated in Cursor, I would open the same diagram in AI Diagram Maker and make a couple of quick cleanup edits:
+
+1. Open the generated diagram in the AI Diagram Maker view.
+2. Rename any noisy labels so the entities read cleanly.
+3. Remove low-value fields or framework-specific details that clutter the ERD.
+4. Adjust one or two relationship labels if I want the diagram to feel clearer for onboarding.
+5. Save that cleaned-up version as the shareable diagram.
+
+This keeps the workflow practical. Cursor gives me the first draft from repo context, and AI Diagram Maker gives me a fast place to make the minor visual changes before I share it.
 
 ## Claude Code example: turning Python banking logic into a flowchart
 
-For Claude Code, a flowchart is the most approachable example because it mirrors how many of us already use terminal-first agents: inspect files, summarize logic, then turn the summary into a visual. The [`erajasekar/Simple-Banking-System`](https://github.com/erajasekar/Simple-Banking-System) repo is a good fit because the business flow is easy to understand and easy to explain.
+For Claude Code, I would use a small Python project and ask for a flowchart of the main user flow. The [`erajasekar/Simple-Banking-System`](https://github.com/erajasekar/Simple-Banking-System) repo is a good fit because the program flow is easy to recognize and easy to turn into a clean diagram.
 
-The use case here is not "draw every class in the repo." It is "help me understand the program flow quickly." That is a more realistic day-to-day task. Maybe you are reviewing a small project, maybe you are explaining it to someone else, or maybe you just want a faster way to confirm the logic before you refactor it.
-
-### Suggested prompt
+### Prompt
 
 ```text
-Read this Python banking project and generate a flowchart that explains the main user flow.
-Show how the app handles account creation, deposits, withdrawals, and balance checks.
-Keep the diagram at a high enough level that a developer can understand the program without reading every file.
-Use a clean layout and separate happy-path actions from validation or error branches.
+Generate a flowchart that explains the main user flow.
 ```
 
-### Why this example works
+### What the first draft can look like
 
-Flowcharts are where Mermaid often starts out nicely and then gets annoying once you tweak branch logic. If the agent gives you a decent first pass but you decide the withdrawal flow needs clearer validation branches, you can end up spending more time editing syntax than improving the explanation.
+In a simple banking project, that first draft would usually show the user moving through actions like creating an account, depositing money, withdrawing money, and checking the balance. It can also capture the key decision points without getting buried in code-level detail, for example:
 
-With AI Diagram Maker MCP, the refinement loop stays conversational. You can say "make insufficient funds a clearer error path" or "group all balance-related actions together" and keep improving the diagram instead of hand-editing node definitions. That is especially useful in Claude Code because the whole experience already feels like a fast keyboard-driven collaboration.
+- start at the main menu
+- choose an action such as create account, deposit, withdraw, or check balance
+- validate the request
+- continue on the success path or return an error message
+- loop back so the user can perform the next action
 
-> Screenshot placeholder: Claude Code rendering a banking flowchart for account creation, deposit, withdrawal, and balance lookup.
+That gives me a quick visual summary of the application before I spend time reading each function in detail.
 
-> Prompt placeholder: Add one follow-up refinement prompt showing how to improve the insufficient-funds branch after the first draft.
+> Screenshot placeholder: Claude Code showing a banking flowchart for account creation, deposit, withdrawal, and balance check inside the AI Diagram Maker MCP view.
+
+### Open it in AI Diagram Maker for small edits
+
+After Claude Code generates the flowchart, I would open it in AI Diagram Maker and make a few light edits:
+
+1. Open the generated diagram in the AI Diagram Maker view.
+2. Shorten long step labels so the flow is easier to scan.
+3. Clean up any noisy validation branches that make the chart feel crowded.
+4. Rename one or two decision points to make the happy path and error path clearer.
+5. Save the refined version as the diagram I want to keep or share.
+
+This keeps the example practical. Claude Code produces the first visual from the repo, and AI Diagram Maker gives me a quick place to make minor changes without rebuilding the diagram by hand.
 
 ## VS Code example: mapping a React TypeScript app architecture
 
