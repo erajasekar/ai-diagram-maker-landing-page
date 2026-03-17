@@ -18,14 +18,18 @@ export const POST: APIRoute = async ({ request }) => {
     const body = await request.json();
 
     // useMock is set server-side (env not available in client bundle)
-    const raw =
-      import.meta.env.USE_MOCK;
+    // Always false in prod/Vercel regardless of env variable
+    const isProduction =
+      import.meta.env.MODE === 'production' || !!process.env.VERCEL;
 
+    const raw = import.meta.env.USE_MOCK;
     const useMock =
-      typeof raw === 'string'
+      !isProduction &&
+      (typeof raw === 'string'
         ? !/^(false|0|off)$/i.test(String(raw).trim())
-        : true;
+        : true);
         
+    console.log('useMock', useMock, raw);
     body.options = body.options ?? {};
     body.options.useMock = useMock;
 
