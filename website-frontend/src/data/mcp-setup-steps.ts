@@ -52,13 +52,7 @@ export const createDiagramSteps: McpSetupStep[] = [
     alt: 'Generated diagram and link in Cursor chat',
   },
   {
-    title: 'Step 3 — Open in browser',
-    description: 'Click the link to open it in your browser and edit the diagram.',
-    image: '~/assets/images/mcp-setup/generated-link.png',
-    alt: 'Opening diagram link in browser',
-  },
-  {
-    title: 'Step 4 — Edit the diagram',
+    title: 'Step 3 — Edit the diagram',
     description:
       'You can now edit the diagram that was generated using the MCP tool (e.g. change labels, layout, or add nodes).',
     image: '~/assets/images/mcp-setup/diagram-edit.png',
