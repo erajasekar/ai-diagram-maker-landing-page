@@ -21,6 +21,8 @@ export interface GenerateDiagramV2Request {
    * @minLength 1
    */
   content: string;
+  /** Browser fingerprint used for per-browser rate limiting. If omitted, the API falls back to a per-user rate limit key. */
+  browserFingerprint?: string;
   /** Optional additional instruction to accompany `ascii`, `json`, or `image` inputs. For `text` inputs this is merged with `content`. */
   prompt?: string;
   /** Preferred diagram type. */
