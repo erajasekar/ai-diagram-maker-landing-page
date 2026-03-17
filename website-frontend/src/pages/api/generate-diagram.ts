@@ -53,6 +53,7 @@ export const POST: APIRoute = async ({ request }) => {
       'x-ratelimit-remaining',
       'x-ratelimit-reset',
       'retry-after',
+      'x-browser-fingerprint-received',
     ];
 
     for (const name of passthroughHeaderNames) {
