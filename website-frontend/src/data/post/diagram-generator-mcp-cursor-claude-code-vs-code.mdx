@@ -18,8 +18,6 @@ A `diagram generator mcp` is one of those ideas that clicks the first time you u
 
 That is where the workflow usually gets awkward. The agent can generate Mermaid, and Mermaid is genuinely useful for quick text-first sketches. But the moment the diagram gets larger, needs a couple of revisions, or needs to be shared with the rest of the team, the friction shows up fast.
 
-This matters because AI-assisted development is no longer a niche habit. According to [Stack Overflow's 2024 Developer Survey](https://survey.stackoverflow.co/2024/ai/), 76% of respondents are already using or planning to use AI tools in their development workflow. Documentation is also one of the areas developers expect AI to become more integrated into over the next year. I think that matches what most of us are already seeing: the agent is in the loop now, so diagrams need to fit the same loop.
-
 My goal here is to show how AI Diagram Maker MCP works as a practical workflow layer on top of your coding agent. You can create professional diagrams directly from `Cursor`, `Claude Code`, and `VS Code`, keep them easy to refine, and view them inside the editor instead of bouncing between tabs.
 
 ## What makes a good diagram generator MCP?
@@ -178,10 +176,6 @@ Not completely. Mermaid is still useful for quick, text-first diagrams that live
 
 In-editor rendering keeps the diagram in the same context as the code exploration that created it. That sounds small, but it changes the workflow. You review, refine, and compare without bouncing between tools, which makes diagramming feel like part of development instead of an extra task.
 
-### Which kinds of examples work best for this workflow?
-
-Repos with clear structure work best: a Spring Boot app for ERDs or class diagrams, a small Python program for flowcharts, and a React TypeScript app for architecture overviews. The pattern is simple: pick a repo where one diagram can answer the main "how does this work?" question.
-
 ## The bigger shift
 
 What I like most about this workflow is not just that it creates diagrams faster. It changes when I bother making diagrams at all. When the cost of going from "I should visualize this" to "I have a usable diagram" drops low enough, I stop saving diagrams for special occasions and start using them as part of normal code exploration.
@@ -190,8 +184,3 @@ That is the real opportunity with MCP-connected diagramming. Your agent already 
 
 If this fits the way you work, try the [AI Diagram Maker MCP server](https://aidiagrammaker.com) and use it on a real repository you already know. That is the fastest way to see where the workflow helps and where it can replace the usual Mermaid-only detour.
 
-## Related post ideas
-
-- `Cursor MCP setup guide for code-to-diagram workflows`
-- `How to refine AI-generated diagrams without manual layout work`
-- `Best repository examples for ERD, flowchart, and architecture prompts`
