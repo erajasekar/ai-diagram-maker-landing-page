@@ -54,28 +54,23 @@ Create an ERD for the main domain entities.
 
 ### What the first draft can look like
 
-In a Spring Boot blog repo, that usually gives you a clean first pass centered on entities like `User`, `Post`, `Comment`, and `Tag`. The useful part is not perfect schema fidelity on the first try. It is getting a diagram that immediately shows the core relationships, such as:
+In this Cursor example, the interesting part is that the agent does not jump straight from "analyze the repo" to a finished visual. It first works through the codebase, identifies the main entities, and then generates Mermaid for the ERD. Because AI Diagram Maker MCP can create diagrams from Mermaid input, Cursor can hand that intermediate output to the right tool instead of leaving you with raw syntax to clean up yourself.
 
-- a `User` writes many `Post` records
-- a `Post` has many `Comment` records
-- a `Post` can connect to multiple `Tag` records
-- a `Comment` belongs to one `Post`
+![Cursor generating an ERD from Mermaid with AI Diagram Maker MCP](~/assets/images/blog/mcp-blog-cursor-eg1.png)
 
-That is enough to turn "I need to understand this repo" into a diagram I can actually scan in a few seconds.
+You can see that flow clearly in the screenshot above. Cursor explores the Spring Boot project, reads the entity files, and then calls AI Diagram Maker MCP with a Mermaid ER diagram prompt that matches the domain model it found. That is a useful pattern because Mermaid remains part of the workflow, but it is no longer the final artifact you have to manage manually.
 
-> Screenshot placeholder: Cursor showing an ERD for `User`, `Post`, `Comment`, and `Tag` inside the AI Diagram Maker MCP view.
+The next step is where the MCP experience starts to feel better than a plain text-only diagram workflow. Instead of only returning Mermaid code in the chat, Cursor renders the generated diagram inline in the editor and gives you a direct link to open it in AI Diagram Maker for follow-up edits.
 
-### Open it in AI Diagram Maker for small edits
+![Cursor rendering the generated ERD inline with an AI Diagram Maker link](~/assets/images/blog/mcp-blog-cursor-eg2.png)
 
-Once the ERD is generated in Cursor, I would open the same diagram in AI Diagram Maker and make a couple of quick cleanup edits:
+That matters more than it sounds. You stay inside the same code exploration session, inspect the result immediately, and still have a clear path into AI Diagram Maker if you want to refine labels, regroup entities, or save the diagram for later reuse.
 
-1. Open the generated diagram in the AI Diagram Maker view.
-2. Rename any noisy labels so the entities read cleanly.
-3. Remove low-value fields or framework-specific details that clutter the ERD.
-4. Adjust one or two relationship labels if I want the diagram to feel clearer for onboarding.
-5. Save that cleaned-up version as the shareable diagram.
+In this repo, the generated ERD highlights four core domain areas: `users`, `posts`, `tags`, and `settings`. The resulting structure is already strong enough for onboarding because it surfaces the relationships that matter first: users author posts, posts are tagged, and settings sit alongside the main content entities as supporting configuration data.
 
-This keeps the workflow practical. Cursor gives me the first draft from repo context, and AI Diagram Maker gives me a fast place to make the minor visual changes before I share it.
+![Generated Spring Boot blog ERD showing users, posts, tags, and settings](~/assets/images/blog/mcp-blog-cursor-eg3.png)
+
+This is exactly the kind of first draft I want from a diagram generator MCP. It is not just "some Mermaid the agent guessed." It is a rendered diagram based on repository context, shown directly inside Cursor, with an obvious path to open and refine it in AI Diagram Maker when I want to go beyond the first pass.
 
 ## Claude Code example: turning Python banking logic into a flowchart
 
