@@ -68,6 +68,11 @@ import { cursorExampleSteps } from '~/data/mcp-setup-steps';
     class={linkBrand}>Claude Code MCP documentation</a
   >.
 </p>
+<p class={`${bodyText} mb-2`}><strong>macOS</strong></p>
+<pre class={`${preBlock} mb-4`}><code>claude mcp add ai-diagram-maker -t stdio -e ADM_API_KEY=&lt;api_key&gt; -- npx -y ai-diagram-maker-mcp@latest</code></pre>
+<p class={`${bodyText} mb-2`}>
+  <strong>Windows</strong>
+</p>
 <pre class={`${preBlock} mb-6`}><code>claude mcp add ai-diagram-maker \
   --command "npx" \
   --args "-y,ai-diagram-maker-mcp@latest" \

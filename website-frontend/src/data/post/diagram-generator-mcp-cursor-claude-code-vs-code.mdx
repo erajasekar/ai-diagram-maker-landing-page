@@ -16,7 +16,7 @@ metadata:
 
 A `diagram generator mcp` starts to make sense the moment you use an AI coding agent on a real repository. The agent can explain the codebase, but a diagram is often much easier to scan than a long chat response.
 
-That is where the workflow usually gets awkward. Mermaid is great for quick text-first sketches, but larger diagrams and follow-up edits get tedious fast. My goal here is to show how AI Diagram Maker MCP fits on top of `Cursor`, `Claude Code`, and `VS Code` so you can create polished diagrams inside the editor and refine them without extra tool-hopping.
+The next step is usually turning that understanding into something visual. That is also where the workflow often turns frustrating. Mermaid is great for quick text-first sketches, but larger diagrams and follow-up edits get tedious fast. My goal here is to show how AI Diagram Maker MCP fits on top of `Cursor`, `Claude Code`, and `VS Code` so you can create polished diagrams inside the editor and refine them without extra tool-hopping.
 
 ## What makes a good diagram generator MCP?
 
@@ -39,6 +39,8 @@ Iteration is the bigger problem for me. The first Mermaid draft is often fast. T
 ## Cursor example: using a diagram generator MCP on a Spring Boot repo
 
 For Cursor, I would keep the example simple: open a Spring Boot repo, point the agent at the project, and ask for an ERD. The [`Raysmond/SpringBlog`](https://github.com/Raysmond/SpringBlog) repo is a good fit because its entities are easy to visualize.
+
+If you have not set up the MCP server in Cursor yet, start with the [AI Diagram Maker MCP setup guide](/mcp/setup). The Cursor instructions there walk through adding the ai diagram maker mcp server in `Settings -> Tools and MCP` and pasting the config into `mcp.json`.
 
 ### Prompt
 
