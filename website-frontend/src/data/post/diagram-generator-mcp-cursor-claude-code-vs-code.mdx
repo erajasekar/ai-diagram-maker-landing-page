@@ -2,7 +2,7 @@
 publishDate: 2026-03-15T00:00:00Z
 title: 'Diagram Generator MCP for Cursor, Claude Code, and VS Code'
 excerpt: Learn how to use AI Diagram Maker MCP in Cursor, Claude Code, and VS Code to turn repo context into polished diagrams without wrestling with Mermaid.
-image: ~/assets/images/blog/diagram-generator-mcp-editors.png
+image: ~/assets/images/blog/mcp-blog-cover1.png
 category: Tutorial
 tags:
   - diagram-generator-mcp
@@ -38,15 +38,14 @@ Iteration is the bigger problem for me. The first Mermaid draft is often fast. T
 
 ## Cursor example: using a diagram generator MCP on a Spring Boot repo
 
-For Cursor, I would keep the example simple: open a Spring Boot repo, point the agent at the project, and ask for an ERD. The [`Raysmond/SpringBlog`](https://github.com/Raysmond/SpringBlog) repo is a good fit because its entities are easy to visualize.
+For Cursor, I would keep the example simple: open a Spring Boot repo, point the agent at the project, and ask for an ERD. I am using the [`Raysmond/SpringBlog`](https://github.com/Raysmond/SpringBlog) repo here to illustrate the workflow because its entities are easy to visualize.
 
 If you have not set up the MCP server in Cursor yet, start with the [AI Diagram Maker MCP setup guide](/mcp/setup). The Cursor instructions there walk through adding the ai diagram maker mcp server in `Settings -> Tools and MCP` and pasting the config into `mcp.json`.
 
 ### Prompt
 
-```text
-Create an ERD for the main domain entities.
-```
+
+> Create an ERD for the main domain entities.
 
 ### What the first draft can look like
 
@@ -70,13 +69,11 @@ This is the kind of first draft I want from a diagram generator MCP: a rendered 
 
 ## Claude Code example: turning Python banking logic into a flowchart
 
-For Claude Code, I would use a small Python project and ask for a flowchart of the main user flow. The [`erajasekar/Simple-Banking-System`](https://github.com/erajasekar/Simple-Banking-System) repo is a good fit because the program flow is easy to recognize.
-
+For Claude Code, I would use a small Python project and ask for a flowchart of the main user flow. I am using the [`erajasekar/Simple-Banking-System`](https://github.com/erajasekar/Simple-Banking-System) repo here to illustrate the workflow.
 ### Prompt
 
-```text
-Generate a flowchart that explains the main user flow.
-```
+
+> Generate a flowchart that explains the main user flow.
 
 ### Add the MCP server and verify the tool
 
@@ -138,9 +135,8 @@ A lot of diagramming starts before there is a clean repo model to analyze. Somet
 
 ### Prompt
 
-```text
-Create diagram using AI Diagram Maker for React Frontend talks to Node API. API uses Redis and Postgres. Everything runs in Docker.
-```
+
+> Create diagram using AI Diagram Maker for React Frontend talks to Node API. API uses Redis and Postgres. Everything runs in Docker.
 
 ### What VS Code generates from a plain-English description
 
