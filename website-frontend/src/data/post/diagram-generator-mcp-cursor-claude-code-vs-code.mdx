@@ -136,17 +136,19 @@ A lot of diagramming starts before there is a clean repo model to analyze. Somet
 ### Prompt
 
 
-> Create diagram using AI Diagram Maker for React Frontend talks to Node API. API uses Redis and Postgres. Everything runs in Docker.
+> Create diagram using AI Diagram Maker for React Frontend talks to Node API. API uses Redis and Postgres. Everything runs in Docker. Use icons
 
 ### What VS Code generates from a plain-English description
 
-![VS Code generating a Docker-based architecture diagram from a natural-language prompt](~/assets/images/blog/mcp-blog-vscode-eg1.png)
+![VS Code generating a Docker-based architecture diagram from a natural-language prompt](~/assets/images/blog/mcp-blog-vscode-eg2.png)
 
-The screenshot shows the full flow clearly. Inside VS Code, I describe the system in natural language, the agent calls `generate_diagram_from_text`, and AI Diagram Maker returns a rendered architecture diagram in the editor.
+The screenshot shows the workflow clearly. Inside VS Code, I describe the system in plain English, the agent calls `generate_diagram_from_text`, and AI Diagram Maker returns a rendered architecture diagram right in the editor.
 
-The resulting diagram is simple in the right way: a `React Frontend` talks to a `Node API`, the API connects to `Redis` and `Postgres`, and everything sits inside a `Docker Environment`. For a quick architecture sketch, that is often enough.
+The interesting detail is the end of the prompt: `Use icons`. That small instruction changes the feel of the output. Instead of a bare box-and-arrow sketch, the generated diagram includes recognizable technology visuals like the Node.js mark in the API service and branded Redis and PostgreSQL icons in the data layer.
 
-This example broadens what the MCP workflow is good for. It is not only for turning repository context into diagrams. It is also a fast way to turn an idea into a clean visual while you are still in the IDE.
+The structure is still simple in the right way: a `React Frontend` talks to a `Node API`, the API connects to `Redis` and `Postgres`, and everything sits inside a `Docker Environment`. But the icons make the result look much closer to something you would actually drop into a note, design doc, or architecture review without extra cleanup.
+
+This example broadens what the MCP workflow is good for. It is not only for turning repository context into diagrams. It is also a fast way to turn a rough idea into a polished visual while you are still in the IDE, especially when a prompt detail like `Use icons` helps the first draft land closer to presentation-ready.
 
 ## When should you use Mermaid directly?
 
