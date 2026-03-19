@@ -22,9 +22,9 @@ export const cursorExampleSteps: McpSetupStep[] = [
   {
     title: 'Step 2',
     description:
-      'Copy and paste the JSON above into <code>mcp.json</code> and replace <code>your_api_key_here</code> with your API key (created in our app). Then save the file.',
+      'Copy and paste the JSON above into <code>mcp.json</code> and replace <code>&lt;your api key&gt;</code> with your API key (created in our app). Then save the file.',
     image: '~/assets/images/mcp-setup/mcp-json.png',
-    alt: 'mcp.json file with ai-diagram-maker config and ADM_API_KEY',
+    alt: 'mcp.json file with ai-diagram-maker config and X-ADM-API-Key',
   },
   {
     title: 'Step 3',

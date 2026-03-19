@@ -35,7 +35,20 @@ export const codeInline = 'bg-gray-200 dark:bg-gray-700 px-1.5 py-0.5 rounded te
 export const linkBrand = 'text-brand-600 dark:text-brand-400 hover:underline font-medium';
 
 // MCP config snippets (for copy-paste in guide)
+// Option A (recommended): remote server
 export const cursorConfig = `{
+  "mcpServers": {
+    "ai-diagram-maker": {
+      "url": "https://mcp.aidiagrammaker.com/mcp",
+      "headers": {
+        "X-ADM-API-Key": "<your api key>"
+      }
+    }
+  }
+}`;
+
+// Option B: run locally with npx
+export const cursorConfigNpx = `{
   "mcpServers": {
     "ai-diagram-maker": {
       "command": "npx",
