@@ -67,11 +67,19 @@ You say: "Okay let's start with the write path."
 You type: "User posts tweet to API Gateway. API Gateway writes to Tweet Service. Tweet Service saves to Database."
 The diagram generates. You point to it. "This works for low traffic. But for reads we need to optimize."
 
+![Prompt 1 diagram: high-level tweet posting flow](~/assets/images/blog/cracking-system-interview-prompt1.png)
+
+This first diagram establishes the baseline architecture: user writes flow through API Gateway into Tweet Service and then persistence in the primary database.
+
 ### Prompt 2: Adding the "Fanout Service" and "Redis Cache"
 You explain: "When a celebrity tweets we need to fan out that tweet to millions of followers. Reading from the DB will be too slow."
 
 You update the prompt: "Tweet Service writes to Fanout Service. Fanout Service pushes to Redis Cache. User reads from Redis."
 The diagram updates. You have visually introduced complexity only when it was needed. You are storytelling with the diagram.
+
+![Prompt 2 diagram: fanout and cache added](~/assets/images/blog/cracking-system-interview-prompt2.png)
+
+This second diagram shows the scale-ready read path: a Fanout Service pushes updates to Redis, so users read from cache instead of overloading the database.
 
 ### Prompt 3: Sharding the Database
 The interviewer asks: "What happens when we hit 500 million users?"
@@ -79,6 +87,10 @@ You say: "We need to shard."
 
 You update the diagram text to label the database: "Sharded Database Cluster (Shard Key: UserID)."
 The visual label confirms you have answered the scalability question.
+
+![Prompt 3 diagram: sharded database cluster](~/assets/images/blog/cracking-system-interview-prompt3.png)
+
+This final diagram communicates horizontal scale clearly by replacing a single database with a sharded cluster, making your scalability answer concrete and reviewer-friendly.
 
 ## Tips for Communicating Your Design
 
