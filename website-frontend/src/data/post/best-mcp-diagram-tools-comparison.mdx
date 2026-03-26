@@ -26,15 +26,7 @@ I tested the four main MCP diagram servers with the exact same prompts to see ho
 
 ## What is the Model Context Protocol?
 
-The Model Context Protocol is an open standard introduced by Anthropic in November 2024 that lets AI assistants connect to external tools and data sources through a universal interface. According to [Anthropic's MCP announcement](https://www.anthropic.com/research/model-context-protocol), it solves what they call the "N×M problem"—the need to build custom integrations between every AI model and every external service.
-
-### The N×M Integration Problem MCP Solves
-
-Before MCP, if you wanted five AI tools to work with ten external services, you needed to build fifty separate integrations. Each one was custom. Each one broke differently. Each one needed its own maintenance.
-
-MCP creates a standard protocol. Build one MCP server, and any MCP-compatible AI tool can use it. Build one MCP client, and it can connect to any MCP server. The math changes from N×M integrations to N+M.
-
-As of 2026, 28% of Fortune 500 companies have already implemented MCP servers, and Gartner predicts 75% of API gateway vendors will include MCP support by the end of this year.
+The Model Context Protocol is an open standard introduced by Anthropic in November 2024 that lets AI assistants connect to external tools and data sources through a universal interface. Instead of every editor and every tool requiring a one-off integration, MCP provides a consistent way for clients and servers to talk.
 
 ### How MCP Brings Diagrams Into Your Editor
 
@@ -52,7 +44,7 @@ I ran the same two prompts through four different MCP diagram servers to see how
 
 **Prompt 1:** User calls login API → validate credentials → if success redirect to home, if failure redirect to login using icons
 
-**Prompt 2:** Create diagram for React Frontend talks to Node API. API uses Redis and Postgres. Everything runs in Docker using icons
+**Prompt 2:** Create diagram for React Frontend talks to Node API. API uses Redis and Postgres. Everything runs in Docker.Use icons
 
 These prompts test two common use cases: a control flow diagram with decision logic, and a system architecture diagram with multiple components and containers.
 
@@ -80,13 +72,17 @@ The architecture diagram places everything inside a Docker container boundary. R
 
 What I like here is the visual hierarchy. The container grouping makes it immediately obvious that this is a composed stack, not just loosely connected services.
 
-### Strengths and Best Use Cases
+### Where it Excels
 
 AI Diagram Maker is the strongest choice when you need professional-looking technical diagrams fast. The icon library saves you from manually adding visual elements later. The output quality is high enough to use in stakeholder presentations, not just internal docs.
 
 It handles both [text-to-diagram and code-to-diagram approaches](/blog/text-to-diagram-vs-code-to-diagram), so you can generate diagrams from repository analysis or plain English descriptions depending on what fits your task.
 
 Best for: system architecture diagrams, ERDs, sequence diagrams, and any technical diagram where visual polish matters.
+
+### Where it Falls Short
+
+If your top priority is a pure “diagram-as-code” workflow with lightweight diffs (like Mermaid text) or deeply manual pixel-perfect editing (like full draw.io), you may prefer those formats for long-lived diagrams that your team iterates on frequently.
 
 ## draw.io: XML-Based Precision Diagrams
 
@@ -110,13 +106,17 @@ The architecture diagram shows a Docker Environment container with all services 
 
 The dark theme makes this suitable for dark-mode documentation. The structure is logical and the grouping is clear.
 
-### Strengths and Best Use Cases
+### Where it Excels
 
 draw.io's biggest advantage is compatibility. If your team already uses draw.io for manual diagramming, the MCP server generates files in the same format. You can open them in the full editor, adjust layouts, add custom shapes, and maintain consistency with existing diagram libraries.
 
 The XML-based format also means you can version control the source files and see meaningful diffs when diagrams change.
 
 Best for: teams already using draw.io, diagrams that need further manual refinement, and workflows where version control of diagram source matters.
+
+### Where it Falls Short
+
+If you want diagrams that look “presentation-ready” out of the box with rich, integrated icons, draw.io’s MCP output tends to be more utilitarian and may take extra styling passes compared to AI-first, icon-forward tools.
 
 ## Excalidraw: Hand-Drawn Style Diagrams
 
@@ -140,13 +140,17 @@ The architecture diagram shows the Docker Network container with React Frontend,
 
 The color coding helps distinguish different types of components—frontend in blue, API in purple, databases in orange and green.
 
-### Strengths and Best Use Cases
+### Where it Excels
 
 Excalidraw is the best choice when you want diagrams to feel informal and collaborative. The hand-drawn style works well in brainstorming sessions, early design discussions, and any context where you want to signal "this is work in progress."
 
 It is also excellent for explaining concepts in blog posts, tutorials, and educational content where a less formal tone fits better.
 
 Best for: brainstorming sessions, design discussions, collaborative whiteboarding, and educational content.
+
+### Where it Falls Short
+
+For formal documentation, audits, or stakeholder decks, the sketch aesthetic can read as less “final.” If you need strict alignment, consistent iconography, or a highly polished look, you’ll likely spend time refining—or choose a more structured renderer.
 
 ## Mermaid: Text-Based Diagram as Code
 
@@ -170,13 +174,17 @@ The architecture diagram shows React Frontend connected to Node API, which then 
 
 The layout is straightforward and readable. While it lacks the visual richness of icon-based diagrams, it clearly communicates the system structure.
 
-### Strengths and Best Use Cases
+### Where it Excels
 
 Mermaid's killer feature is portability. The output is plain text, so you can commit it directly to your repository, embed it in Markdown documentation, and render it anywhere that supports Mermaid syntax.
 
 If your team already uses Mermaid for documentation, the MCP server is a natural fit. You get AI-assisted generation while staying in the same format your team already knows.
 
 Best for: documentation-first teams, Markdown-heavy workflows, version-controlled diagrams, and any context where portability matters more than visual polish.
+
+### Where it Falls Short
+
+Mermaid does not support custom icons natively, so “using icons” prompts turn into text labels instead of visual symbols. If your goal is quick, icon-rich diagrams that look great in slides and docs with minimal tweaking, an icon-based renderer is usually a better fit.
 
 ## Feature Comparison Table
 
@@ -185,7 +193,7 @@ Best for: documentation-first teams, Markdown-heavy workflows, version-controlle
 | Icon support | Excellent | Basic | Basic | None |
 | Visual style | Professional | Structured | Hand-drawn | Minimal |
 | Output format | SVG, PNG, D2 | XML, SVG, PNG | JSON, SVG, PNG | Text, SVG, PNG |
-| Further editing | Canvas editor | Full draw.io app | Excalidraw app | Text editor |
+| Further editing | Excellent | Excellent | Excellent | Good |
 | Version control friendly | Good | Excellent (XML) | Good (JSON) | Excellent (text) |
 | Diagram types | 5 core types | Unlimited | Unlimited | 22+ types |
 | Best rendering context | Docs and presentations | Technical docs | Brainstorming | Markdown docs |
