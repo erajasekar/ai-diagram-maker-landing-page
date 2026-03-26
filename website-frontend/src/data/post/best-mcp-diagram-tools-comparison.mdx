@@ -44,11 +44,114 @@ I ran the same two prompts through four different MCP diagram servers to see how
 
 **Prompt 1:** User calls login API → validate credentials → if success redirect to home, if failure redirect to login using icons
 
-**Prompt 2:** Create diagram for React Frontend talks to Node API. API uses Redis and Postgres. Everything runs in Docker.Use icons
+**Prompt 2:** Create diagram for React Frontend talks to Node API. API uses Redis and Postgres. Everything runs in Docker. Use icons.
 
 These prompts test two common use cases: a control flow diagram with decision logic, and a system architecture diagram with multiple components and containers.
 
 Here is what each tool produced.
+
+## Quick Setup (Add to mcp.json)
+
+We provide an example setup in Cursor AI tools. Follow these steps:
+
+### Cursor example setup
+
+**Step 1:** Go to Cursor settings, find **Tools and MCP** and click **Add Custom MCP**.
+
+![Cursor Settings — Tools & MCP with Add Custom MCP button](~/assets/images/mcp-setup/cursor-setting.png)
+
+**Step 2:** Copy and paste the JSON config below into `mcp.json` and replace `YOUR_API_KEY` with your API key (created in AI Diagram Maker). Then save the file.
+
+Tip: You can also edit Cursor’s MCP config at `~/.cursor/mcp.json`.
+
+![mcp.json file with ai-diagram-maker config](~/assets/images/mcp-setup/mcp-json.png)
+
+**Step 3:** After successful setup, you’ll see the list of installed servers — the MCP servers you add (AI Diagram Maker, draw.io, Excalidraw, Mermaid) will appear there.
+
+![Installed MCP Servers list](~/assets/images/mcp-setup/installed-servers.png)
+
+### AI Diagram Maker
+
+Add this under `mcpServers`:
+
+```json
+{
+  "ai-diagram-maker": {
+    "command": "npx",
+    "args": ["-y", "ai-diagram-maker-mcp@latest"],
+    "env": {
+      "ADM_API_KEY": "YOUR_API_KEY",
+      "ADM_DEBUG": "true"
+    }
+  }
+}
+```
+
+### draw.io
+
+Add this under `mcpServers`:
+
+```json
+{
+  "drawio": {
+    "url": "https://mcp.draw.io/mcp"
+  }
+}
+```
+
+### Excalidraw
+
+Add this under `mcpServers`:
+
+```json
+{
+  "excalidraw": {
+    "url": "https://mcp.excalidraw.com/mcp"
+  }
+}
+```
+
+### Mermaid
+
+Add this under `mcpServers`:
+
+```json
+{
+  "mermaid-mcp": {
+    "transport": "http",
+    "url": "https://mcp.mermaid.ai/mcp"
+  }
+}
+```
+
+### Full Example (All Four)
+
+Here is a single `mcp.json` you can use as a starting point:
+
+```json
+{
+  "mcpServers": {
+    "ai-diagram-maker": {
+      "command": "npx",
+      "args": ["-y", "ai-diagram-maker-mcp@latest"],
+      "env": {
+        "ADM_API_KEY": "YOUR_API_KEY",
+        "ADM_DEBUG": "true"
+      }
+    },
+    "drawio": {
+      "url": "https://mcp.draw.io/mcp"
+    },
+    "excalidraw": {
+      "url": "https://mcp.excalidraw.com/mcp"
+    },
+    "mermaid-mcp": {
+      "transport": "http",
+      "url": "https://mcp.mermaid.ai/mcp"
+    }
+  }
+}
+```
 
 ## AI Diagram Maker: AI-First Generation with Icons
 
