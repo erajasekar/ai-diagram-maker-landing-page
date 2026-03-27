@@ -1,0 +1,174 @@
+---
+publishDate: 2026-03-27T00:00:00Z
+title: "How to use AI Diagram Maker MCP server for ChatGPT"
+excerpt: "Connect AI Diagram Maker to ChatGPT (via the OpenAI platform) using MCP so you can generate diagrams from plain text and open them in AI Diagram Maker for editing and export."
+image: ~/assets/images/blog/chatgpt-cover.png
+category: Tutorial
+tags:
+  - mcp
+  - chatgpt
+  - openai-platform
+  - diagramming
+  - developer-workflow
+metadata:
+  canonical: https://aidiagrammaker.com/blog/how-to-use-ai-diagram-maker-mcp-server-for-chatgpt
+---
+
+When you are documenting an API flow, explaining a system design, or onboarding someone new, a diagram is often the fastest way to make things click.
+
+The annoying part is the workflow: generate something in one place, copy it somewhere else, render it, fix spacing, export, and paste it into your doc.
+
+With the **AI Diagram Maker MCP server**, you can keep the “generate diagram from plain text” step inside your AI conversation, then open the result in AI Diagram Maker only when you want to customize or export.
+
+This guide shows how to set it up for ChatGPT using the OpenAI platform UI.
+
+## The small workflow problem MCP solves
+
+Diagramming is rarely hard because you do not know the system. It is hard because the *process* is slow:
+
+- Context switching breaks your focus.
+- Iteration is painful (prompt → copy → paste → render → repeat).
+- Diagrams drift because updating them feels like extra work.
+
+MCP helps because it lets your chat client talk directly to the tool that generates your diagrams.
+
+## What is MCP? (A simple mental model)
+
+**MCP (Model Context Protocol)** is a standard connection layer between AI clients and tools.
+
+The analogy I like for ChatGPT is a **power adapter**:
+
+- Your wall socket provides power, but you still need the right adapter to safely connect a specific device.
+- ChatGPT provides reasoning and conversation, and MCP is the adapter that lets it safely connect to specific tools.
+
+Once connected, ChatGPT can call AI Diagram Maker’s MCP tools to create diagrams from your prompt.
+
+If you want the official setup details maintained by AI Diagram Maker, see: [MCP setup](https://www.aidiagrammaker.com/mcp/setup)
+
+## What you can generate with AI Diagram Maker
+
+After setup, you can ask for common software diagrams like:
+
+- Flowcharts
+- Sequence diagrams
+- ER diagrams (ERDs)
+- UML diagrams
+- System / architecture diagrams
+
+You write plain English, the MCP tool generates a diagram, and you get a link to open it in AI Diagram Maker.
+
+## Step 1: Create your AI Diagram Maker API key
+
+To authenticate the MCP server, you need an API key.
+
+Follow the guide (with screenshots):
+
+- [Manage API key for MCP server](https://www.aidiagrammaker.com/user-guide#manage-api-mcp-server)
+
+Quick steps:
+
+1. Open **Settings** in AI Diagram Maker.
+2. Go to **Integrations → API Keys**.
+3. Click **Create API key**, name it (example: `MCP Server`).
+4. Copy the key immediately.
+
+Keep it private and never commit it to version control.
+
+## Step 2: Open the OpenAI platform chat
+
+ChatGPT MCP setup in this workflow happens in the OpenAI platform UI.
+
+1. Open [OpenAI platform chat](https://platform.openai.com/chat)
+2. Sign in to your account
+
+After signing in, you should land on the chat page.
+
+![OpenAI platform chat landing screen](~/assets/images/blog/chatgpt-landing-screen.png)
+
+## Step 3: Create a tool and choose MCP server
+
+1. Click **Create**
+2. Click **Add tool**
+3. Choose **MCP server**
+
+![Create tool page](~/assets/images/blog/chatgpt-create-tool-page.png)
+
+Now choose **Other developers** and then click **Server**.
+
+![Add MCP server](~/assets/images/blog/chatgpt-mcp-server-add.png)
+
+## Step 4: Add AI Diagram Maker MCP server details
+
+Use these settings:
+
+1. **URL**
+
+- `http://mcp.aidiagrammaker.com/mcp`
+
+2. **Label**
+
+- You can name it anything (example: `ai-diagram-maker`)
+
+3. **Description** (optional)
+
+- Something like: “Generate diagrams from text using AI Diagram Maker”
+
+4. **Authentication**
+
+- Choose **Custom headers**
+- Header key: `X-ADM-API-KEY`
+- Header value: paste your API key from AI Diagram Maker
+
+When done, click **Connect**.
+
+![Connect MCP server](~/assets/images/blog/chatgpt-mcp-server-connect.png)
+
+## Step 5: Select which MCP tools to enable
+
+After connecting, you will see the list of available tools.
+
+You can enable or disable tools by checking the boxes, then click **Add**.
+
+![Available tools in AI Diagram Maker MCP](~/assets/images/blog/chatgpt-adm-available-tools.png)
+
+## Step 6: Add a developer message (so ChatGPT uses the tool)
+
+In the **Developer message** field, add a short instruction that nudges ChatGPT to use the MCP tool when you ask for diagrams.
+
+Here is a simple example you can paste:
+
+> When I ask to “create a diagram”, “draw a flowchart”, “sequence diagram”, “ERD”, “UML”, or “architecture diagram”, use the AI Diagram Maker MCP tools to generate the diagram.
+
+![Developer message](~/assets/images/blog/chatgpt-developer-message.png)
+
+## Step 7: Generate your first diagram
+
+Now ask for a diagram the same way you would in any chat.
+
+![ChatGPT prompt](~/assets/images/blog/chatgpt-prompt.png)
+
+One important detail: in this ChatGPT flow, you might not see a fully rendered diagram inline.
+
+Instead, you will typically get a link to open the diagram.
+
+![ChatGPT diagram output](~/assets/images/blog/chatgpt-diagram.png)
+
+## Step 8: Open in AI Diagram Maker and customize
+
+Click the link to open the diagram in AI Diagram Maker.
+
+From there you can:
+
+- Adjust labels and layout
+- Add or remove nodes
+- Publish and share a URL
+- Export to PNG or XML depending on your needs
+
+![Edit diagram in AI Diagram Maker](~/assets/images/blog/chatgpt-adm-edit.png)
+
+## Wrap-up
+
+This setup gives you a smoother loop: describe the diagram in plain text inside ChatGPT, let MCP generate it, and open it in AI Diagram Maker only when you want to refine or export.
+
+If you want to try this workflow, start with [AI Diagram Maker](https://aidiagrammaker.com).
+
