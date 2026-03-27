@@ -42,7 +42,7 @@ If you want to understand more about how this [diagram generation workflow in Cu
 
 I ran the same two prompts through four different MCP diagram servers to see how each one handles real-world requests.
 
-**Prompt 1:** User calls login API → validate credentials → if success redirect to home, if failure redirect to login using icons
+**Prompt 1:** User calls login API → validate credentials → if success redirect to home, if failure redirect to login. Use icons
 
 **Prompt 2:** Create diagram for React Frontend talks to Node API. API uses Redis and Postgres. Everything runs in Docker. Use icons.
 
@@ -161,7 +161,7 @@ The biggest differentiator is icon support. When you ask for a diagram "using ic
 
 ### Prompt 1 Results - Login Flow Diagram
 
-![AI Diagram Maker login flow with icons](~/assets/images/blog/adm-mcp-flowchart.png)
+![AI Diagram Maker login flow with icons](~/assets/images/blog/adm-mcp-sequence.png)
 
 The output shows a clean flowchart with distinct start and end nodes, labeled decision diamonds, and directional arrows. The success and failure paths are visually clear color coding. The icon support means the user, login API, and redirect destinations all have appropriate visual symbols.
 
@@ -195,7 +195,7 @@ The output format is more structured and precise than sketch-style tools. Every 
 
 ### Prompt 1 Results - Login Flow Diagram
 
-![draw.io login flow diagram](~/assets/images/blog/drawio-mcp-flowchart.png)
+![draw.io login flow diagram](~/assets/images/blog/drawio-mcp-sequence.png)
 
 The draw.io output uses rounded rectangles for process steps and a diamond for the decision point. The layout is clean and follows standard flowchart conventions. Icons appear as small labels next to the text rather than integrated visual elements.
 
@@ -229,7 +229,7 @@ The MCP server generates Excalidraw JSON files that render with the signature ro
 
 ### Prompt 1 Results - Login Flow Diagram
 
-![Excalidraw login flow diagram](~/assets/images/blog/excalidraw-mcp-flowchart.png)
+![Excalidraw login flow diagram](~/assets/images/blog/excalidraw-mcp-sequence.png)
 
 The login flow uses Excalidraw's characteristic hand-drawn shapes. The user node, login API step, credential validation diamond, and redirect destinations all have that sketched appearance. Success and failure paths branch from the decision point with appropriate labels and icons.
 
@@ -263,7 +263,7 @@ The MCP server generates Mermaid code, which then gets rendered as SVG or PNG ou
 
 ### Prompt 1 Results - Login Flow Diagram
 
-![Mermaid login flow diagram](~/assets/images/blog/mermaid-mcp-flowchart.png)
+![Mermaid login flow diagram](~/assets/images/blog/mermaid-mcp-sequence.png)
 
 The Mermaid output produces a standard flowchart with clear directional flow. The "User calls Login API" start node, "Validate credentials" decision point, and success/failure redirect destinations are all properly connected with labeled arrows.
 
