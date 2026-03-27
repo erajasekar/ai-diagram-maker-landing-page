@@ -50,10 +50,10 @@ export async function generateDiagramAPI(
     content,
     prompt: prompt || undefined,
     diagramType: selectedType,
+    browserFingerprint,
     format: 'svg',
     options: {
       ...options,
-      workspaceId: browserFingerprint,
     },
   };
 

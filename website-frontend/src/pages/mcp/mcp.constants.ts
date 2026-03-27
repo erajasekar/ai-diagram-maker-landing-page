@@ -134,7 +134,7 @@ export const howItWorksCards: HowItWorksCard[] = [
 // Data: Why use feature list items (bold title + description)
 export const whyUseFeatures: { bold: string; text: string }[] = [
   { bold: 'Multiple input options', text: ' : natural language, code, JSON, YAML, ASCII diagram, images, and Mermaid' },
-  { bold: 'Inline PNG rendering', text: ' : diagrams appear directly in the chat' },
+  { bold: 'Inline rendering using MCP Apps UI', text: ' : diagrams appear directly in the chat with zoom controls' },
   { bold: '5 diagram types', text: ' : flowchart, sequence, ERD, system architecture, UML' },
   { bold: 'Diagram URL in responses', text: ' : open in browser to view and edit' },
 ];

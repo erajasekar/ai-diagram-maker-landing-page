@@ -1,31 +1,32 @@
 ---
-import { bodyText, headingH3, preBlock, linkBrand } from '~/pages/mcp/setup.constants';
+import { bodyText, headingH3, preBlock, cursorConfig } from '~/pages/mcp/setup.constants';
 ---
 
 <p class={`${bodyText} mb-6`}>
-  You need <strong class="text-gray-900 dark:text-white">Node.js 18+</strong>. Choose one option below.
+  Choose one option below. For Option A, no local setup is needed. For Option B, you need <strong
+    class="text-gray-900 dark:text-white">Node.js 18+</strong
+  >.
 </p>
 <div class="space-y-6">
   <div>
-    <h3 class={headingH3}>Option A — run directly with npx (recommended)</h3>
+    <h3 class={headingH3}>Option A — remote server (recommended)</h3>
     <p class={`${bodyText} mb-3`}>
-      Nothing to install. Skip straight to the MCP configuration step
+      Use our hosted MCP server — nothing to install. Add the config below to your MCP client (see step 3).
     </p>
-    <p class={`${bodyText} mb-2`}>
-      The command below is just a standalone example to test the server works with any MCP-compatible client:
+    <pre class={preBlock}><code>{cursorConfig}</code></pre>
+    <p class={`${bodyText} mt-2`}>
+      Replace <code class="bg-gray-200 dark:bg-gray-700 px-1.5 py-0.5 rounded text-sm">&lt;your api key&gt;</code> with
+      your API key from step 1.
     </p>
-    <pre class={preBlock}><code>ADM_API_KEY=your_api_key npx ai-diagram-maker-mcp@latest</code></pre>
   </div>
   <div>
-    <h3 class={headingH3}>Option B — global install</h3>
-    <p class={`${bodyText} mb-2`}>
-      Prefer a globally installed binary? Install the <a
-        href="https://www.npmjs.com/package/ai-diagram-maker-mcp"
-        target="_blank"
-        rel="noopener noreferrer"
-        class={linkBrand}>ai-diagram-maker-mcp@latest</a
-      > package once:
+    <h3 class={headingH3}>Option B — run directly with npx</h3>
+    <p class={`${bodyText} mb-3`}>
+      Run the MCP server locally. Nothing to install permanently — npx runs it on demand.
     </p>
-    <pre class={preBlock}><code>npm install -g ai-diagram-maker-mcp@latest</code></pre>
+    <p class={`${bodyText} mb-2`}>
+      The command below is a standalone example to test the server works with any MCP-compatible client:
+    </p>
+    <pre class={preBlock}><code>ADM_API_KEY=your_api_key npx ai-diagram-maker-mcp@latest</code></pre>
   </div>
 </div>

@@ -8,4 +8,8 @@
   // Initialize the diagram generator interface
   // Astro scripts are deferred by default, so DOM is ready when this executes
   setupEventListeners();
+
+  // Re-initialize after Astro client-side navigation (view transitions)
+  document.addEventListener('astro:page-load', setupEventListeners);
+  document.addEventListener('astro:after-swap', setupEventListeners);
 </script>

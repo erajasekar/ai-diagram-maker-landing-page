@@ -44,11 +44,26 @@ export const POST: APIRoute = async ({ request }) => {
 
     const data = await response.json();
 
+    // Forward rate limit headers to the browser (so DevTools can verify limiting works)
+    const forwardedHeaders = new Headers();
+    forwardedHeaders.set('Content-Type', 'application/json');
+
+    const passthroughHeaderNames = [
+      'x-ratelimit-limit',
+      'x-ratelimit-remaining',
+      'x-ratelimit-reset',
+      'retry-after',
+      'x-browser-fingerprint-received',
+    ];
+
+    for (const name of passthroughHeaderNames) {
+      const value = response.headers.get(name);
+      if (value) forwardedHeaders.set(name, value);
+    }
+
     return new Response(JSON.stringify(data), {
       status: response.status,
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: forwardedHeaders,
     });
   } catch (error) {
     console.error('Error generating diagram:', error);

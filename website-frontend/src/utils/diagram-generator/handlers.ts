@@ -65,6 +65,12 @@ export function setupEventListeners(): void {
   const loginButton = document.getElementById('login-button');
   const unlockFeaturesButton = document.getElementById('unlock-features-button');
 
+  // Astro view transitions can re-run scripts; make this idempotent per-page container
+  if (container instanceof HTMLElement) {
+    if (container.dataset.dgListenersInitialized === 'true') return;
+    container.dataset.dgListenersInitialized = 'true';
+  }
+
   // Generate button: delegate so clicks work after loading state restores button content
   container?.addEventListener('click', (e) => {
     const target = e.target as HTMLElement;
@@ -75,12 +81,18 @@ export function setupEventListeners(): void {
   });
 
   // Enter key in input
-  userInput?.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      generateDiagram();
+  if (userInput) {
+    // Avoid double-binding if setupEventListeners is called again in the same DOM
+    if (userInput.dataset.dgKeyListenerInitialized !== 'true') {
+      userInput.dataset.dgKeyListenerInitialized = 'true';
+      userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          generateDiagram();
+        }
+      });
     }
-  });
+  }
 
   // Login and unlock buttons
   loginButton?.addEventListener('click', redirectToApp);
