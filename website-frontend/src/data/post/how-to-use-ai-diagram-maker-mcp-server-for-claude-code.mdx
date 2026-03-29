@@ -1,132 +1,71 @@
 ---
-publishDate: 2026-03-27T00:00:00Z
-title: "How to use AI Diagram Maker MCP server for Claude Code"
-excerpt: "Generate flowcharts, sequence diagrams, ERDs, UML, and architecture diagrams directly inside Claude Code (and Claude Desktop) using the AI Diagram Maker MCP server—no copy-paste loop."
+publishDate: 2026-03-28T00:00:00Z
+title: 'How to Create Diagrams Directly in Claude Code'
+excerpt: Step-by-step tutorial to create diagrams directly in Claude Code with AI Diagram Maker MCP. Learn setup, prompts, and editing in one simple workflow.
 image: ~/assets/images/blog/claude-cover.png
 category: Tutorial
 tags:
-  - mcp
-  - claude-desktop
   - claude-code
+  - mcp
+  - ai-diagram-maker
   - diagramming
   - developer-workflow
 metadata:
   canonical: https://aidiagrammaker.com/blog/how-to-use-ai-diagram-maker-mcp-server-for-claude-code
 ---
 
-You know the moment: you are deep in code, you *need* a diagram to explain a flow… and suddenly you are in a separate app doing the copy/paste/export loop.
+If you have ever finished a great conversation in `Claude` about a system design idea and then thought, "Now I have to open another tool and draw this by hand," this guide is for you.
 
-That loop works, but it is pure context switching.
+That extra step is where momentum usually disappears. You leave the conversation, open a diagramming app, start dragging boxes around, and spend more time on layout than on the idea itself.
 
-In this guide (based on my Claude Code setup walkthrough), you will connect **Claude Code** (and optionally **Claude Desktop**) to **AI Diagram Maker** via the **AI Diagram Maker MCP server**, so you can generate diagrams directly in Claude and only open AI Diagram Maker when you want to refine, publish, or export.
+This tutorial shows you a simpler workflow: use `AI Diagram Maker MCP` so diagrams are generated right inside the same Claude conversation where you are already thinking. Then, if you want, open the result in `AI Diagram Maker` for the final polish.
 
-## Why MCP fixes the “diagram workflow tax”
+## Step 1: Understand what MCP is doing
 
-Most developers are not against documentation — they are against *friction*.
+Before the setup, it helps to know what is happening behind the scenes.
 
-When diagramming lives outside your editor + AI assistant:
+`MCP` stands for `Model Context Protocol`. Anthropic describes it as an open standard that lets AI tools connect to external systems and tools. A simple way to think about it is this:
 
-- You lose context hopping between tools.
-- Iteration slows down (prompt → copy → paste → render → repeat).
-- Diagrams drift because updating them feels annoying.
+- `USB` gives your computer one standard way to connect to devices
+- `MCP` gives AI tools one standard way to connect to external tools
 
-MCP removes the glue work by letting Claude call external tools directly.
+In this case, the external tool is `AI Diagram Maker`. Once the MCP server is connected, Claude can generate:
 
-## What is MCP? (Think “USB for AI tools”)
+- architecture diagrams
+- flowcharts
+- sequence diagrams
+- ER diagrams
+- UML-style diagrams
 
-**MCP (Model Context Protocol)** is a standard way for AI clients (Claude Desktop, Claude Code, Cursor, VS Code tools, etc.) to connect to external tools.
+That is what removes the usual copy-paste loop. Instead of describing a diagram in chat and then rebuilding it somewhere else, Claude can call the diagram tool directly.
 
-The mental model:
+## Step 2: Create your AI Diagram Maker API key
 
-- **USB** plugs your computer into external devices.
-- **MCP** plugs your AI client into external tools.
+Go to [AI Diagram Maker MCP setup](https://www.aidiagrammaker.com/mcp/setup) and click `Get Started`. The written docs walk through the same flow if you want to follow along slowly.
 
-With MCP, Claude can generate a diagram *by calling AI Diagram Maker* instead of you shuffling diagram text between apps.
+Inside `AI Diagram Maker`, open `Settings`, go to `Integrations -> API Keys`, and create a new key. Give it a label like `Claude` or `Claude Code` so you can recognize it later.
 
-AI Diagram Maker’s official setup page is here: [MCP setup](https://www.aidiagrammaker.com/mcp/setup)
+Copy the key right away. You will use it in the next step, and it will not be shown again after creation.
 
-## What you can generate from plain English
+If you want screenshots for this part, the full [API key guide](https://www.aidiagrammaker.com/user-guide#manage-api-mcp-server) covers it step by step.
 
-Once connected, you can ask Claude to generate:
+## Step 3: Connect AI Diagram Maker to Claude
 
-- **Flowcharts** (logic, decision trees)
-- **Sequence diagrams** (API calls, event flows)
-- **ERDs** (tables + relationships)
-- **UML diagrams** (class/component design)
-- **Architecture diagrams** (services + infra)
+The screenshots below use `Claude Desktop` because it is easier to show visually, but if you use `Claude Code`, I included the CLI command as well.
 
-Typical workflow:
+### Option A: Claude Desktop
 
-1. Describe what you want in plain English.
-2. Claude uses the MCP tool to generate a diagram.
-3. You get a rendered diagram and a link to open it in AI Diagram Maker.
-4. If needed, you polish, publish, or export (PNG/XML).
-
-## Step 1: Create your AI Diagram Maker API key
-
-You will need an API key for the MCP server.
-
-Use the step-by-step guide (with screenshots):
-
-- [Manage API key for MCP server](https://www.aidiagrammaker.com/user-guide#manage-api-mcp-server)
-
-Quick version:
-
-1. Open **Settings** in AI Diagram Maker.
-2. Go to **Integrations → API Keys**.
-3. Click **Create API key** and name it (example: `MCP Server`).
-4. Copy the key immediately (it will not be shown again).
-
-## Step 2: Connect AI Diagram Maker to Claude Code (CLI)
-
-If you use **Claude Code**, you can add the MCP server from the CLI using the `claude mcp add ...` command.
-
-Because the exact CLI flags can change, the most reliable path is to copy the current command from the official page:
-
-- [MCP setup](https://www.aidiagrammaker.com/mcp/setup)
-
-Under the hood, the hosted (remote) MCP server endpoint you are connecting to is:
-
-- `https://mcp.aidiagrammaker.com/mcp`
-
-And the header you will provide contains your API key:
-
-- `X-ADM-API-Key: <your api key>`
-
-Once the server is added, Claude Code will be able to call AI Diagram Maker tools during a chat.
-
-## Step 3 (Optional): Connect AI Diagram Maker to Claude Desktop
-
-If you prefer a GUI client (or want both), you can connect **Claude Desktop** using its config file.
-
-### 3.1 Open Settings
-
-In Claude Desktop, open the Settings screen.
+Open `Claude Desktop`, go to `Settings`, then open the `Developer` section.
 
 ![Claude Desktop Settings](~/assets/images/blog/claude-settings.png)
 
-### 3.2 Developer settings → Edit config
-
-Go to the **Developer** section and click **Edit config**.
+Click `Edit config`. Claude will show you the path to `claude_desktop_config.json`.
 
 ![Claude Developer settings](~/assets/images/blog/claude-developer.png)
 
-### 3.3 Edit `claude_desktop_config.json`
-
-Claude will open a file named `claude_desktop_config.json`.
+Open that file in any text editor and paste the MCP config from the docs. Replace `<your api key>` with the API key you just created.
 
 ![Claude config file](~/assets/images/blog/claude-config.png)
-
-Typical paths:
-
-- Windows: `%APPDATA%\\Claude\\claude_desktop_config.json`
-- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-
-## Step 4: Add the AI Diagram Maker MCP server JSON (Claude Desktop)
-
-For most people, I recommend the **hosted (remote) MCP server** because it requires no local Node setup.
-
-Paste this JSON under `mcpServers` and replace `<your api key>` with your real key:
 
 ```json
 {
@@ -141,54 +80,95 @@ Paste this JSON under `mcpServers` and replace `<your api key>` with your real k
 }
 ```
 
-Save the file.
+Save the file, then restart `Claude Desktop`.
 
 ![AI Diagram Maker JSON added to Claude config](~/assets/images/blog/claude-mcp-json.png)
 
-## Step 5: Restart Claude Desktop and verify the connector
-
-Restart Claude Desktop.
-
-If everything is configured correctly, you should see **AI Diagram Maker** in the **Connectors** section.
+After restart, open the connectors list and confirm that `AI Diagram Maker` appears there. If you expand it, you should see tools like `generate_diagram_from_text`.
 
 ![Claude connectors](~/assets/images/blog/claude-connectors.png)
 
-Click **Configure** to view the available tools.
-
 ![Available tools](~/assets/images/blog/claude-available-tools.png)
 
-## Step 6: Generate your first diagram (prompts that work well)
+### Option B: Claude Code
 
-Try prompts like:
+If you use `Claude Code`, run this command and replace `<api_key>` with your real key:
 
-- “Create a sequence diagram for user login: UI → API → Auth service → DB, return JWT, handle failure.”
-- “Draw an ERD for a SaaS app with users, organizations, projects, and memberships.”
-- “Create an architecture diagram: React frontend → Node API → Redis + Postgres, all in Docker.”
+```bash
+claude mcp add ai-diagram-maker -t stdio -e ADM_API_KEY=<api_key> -- npx -y ai-diagram-maker-mcp@latest
+```
 
-If you want Claude to pick the tool reliably, start with an explicit intention (example: “create a diagram…”, “show a flowchart…”, or even “adm …”).
+That adds the `AI Diagram Maker` MCP server to `Claude Code` and makes the diagram tools available in chat.
+
+## Step 4: Generate your first diagram
+
+Start with a simple prompt that is easy to verify. A good first example is an OAuth login flow because it is familiar and visually useful.
+
+Try a prompt like this:
+
+> Create a sequence diagram showing how a user logs in using OAuth. Use icons.
+
+The `use icons` part is helpful because it nudges the output toward a more polished diagram.
 
 ![Claude prompt](~/assets/images/blog/claude-prompt.png)
 
-Claude will generate the diagram using AI Diagram Maker’s MCP tool.
+Claude will recognize that it can use the MCP tool, call `AI Diagram Maker`, and generate the diagram inside the conversation.
 
 ![Generated diagram in Claude](~/assets/images/blog/claude-diagram.png)
 
-## Step 7: Open in AI Diagram Maker to customize, publish, or export
+This is the point of the workflow: no switching apps, no redrawing the same idea, and no manual layout work just to get a clean first draft.
 
-When you click **Open in AI Diagram Maker**, you can fine-tune the diagram (labels, layout, grouping), then:
+## Step 5: Open the diagram in AI Diagram Maker and refine it
 
-- **Publish** it and share a URL
-- **Export** it as PNG or XML
+After the diagram is generated, Claude gives you a direct link to open it in `AI Diagram Maker`.
 
 ![Open in AI Diagram Maker](~/assets/images/blog/claude-open-in-adm.png)
 
+That is where you can make small presentation edits without starting over. For example, you can:
+
+- change a shape
+- swap an icon
+- adjust labels
+- improve spacing
+- fine-tune the layout before sharing
+
 ![Edit and export in AI Diagram Maker](~/assets/images/blog/claude-adm-edit.png)
 
-This is the part I like: Claude becomes the fastest way to create a solid first draft, and AI Diagram Maker is where you go only for the “final 10%” polish.
+What I like here is the split of responsibilities. Claude is great for the fast first draft. `AI Diagram Maker` is where you handle the final 10% of polish.
 
-## Wrap-up
+## Step 6: Try a second example from real context
 
-Once you connect the AI Diagram Maker MCP server to Claude Code (or Claude Desktop), diagramming stops being a separate task you postpone. You can generate a flowchart, sequence diagram, ERD, UML, or architecture diagram directly inside the conversation where you are already thinking.
+Once the basic flow works, try something closer to real engineering work.
 
-If this workflow fits your setup, try [AI Diagram Maker](https://aidiagrammaker.com) — it is great to start.
+One good next step is asking Claude to generate a diagram from a GitHub repository or a codebase summary. That gives you a visual map of how the system fits together instead of another long text explanation.
+
+If you want more examples of that workflow across different editors, take a look at [`Diagram Generator MCP for Cursor, Claude Code, and VS Code`](/blog/diagram-generator-mcp-cursor-claude-code-vs-code).
+
+You can also build on this with a prompt like:
+
+> Create an architecture diagram for this repo. Show the client, transport layer, MCP server, diagram API, and output flow. Use icons.
+
+That kind of prompt works well when you want onboarding docs, system overviews, or a cleaner way to explain how a tool works.
+
+## Why this tutorial workflow works well
+
+The biggest win is not just speed. It is that you keep your thinking in one place.
+
+Instead of going from `Claude` to a separate diagram app and losing the thread, you move straight from idea to visual. That makes diagrams much easier to create when they are actually useful, not two hours later when the context is gone.
+
+If you already like the idea of keeping diagrams closer to the development workflow, this pairs nicely with [diagram as code](/blog/diagram-as-code-explained).
+
+## Wrap up
+
+That is the full step-by-step workflow:
+
+1. understand what MCP is doing
+2. create your API key
+3. connect `AI Diagram Maker` to Claude
+4. generate your first diagram
+5. open it in `AI Diagram Maker` for final edits
+
+You do not need design skills, and you do not need to hand-place every box and arrow. Claude handles the prompt, `AI Diagram Maker` handles the diagram, and you stay focused on the idea you were trying to explain.
+
+If you want to try it on your own project, start at [AI Diagram Maker](https://aidiagrammaker.com).
 
