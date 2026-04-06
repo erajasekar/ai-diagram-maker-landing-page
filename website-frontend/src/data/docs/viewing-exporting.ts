@@ -54,6 +54,13 @@ export const viewingExportingSections: GuideSection[] = [
                 image: '/images/docs/docs6.3.png',
                 alt: 'Export as drawio format option',
             },
+            {
+                title: '6.4 How do I export as Mermaid?',
+                description:
+                    'Open the export menu and choose <strong>Export as Mermaid</strong> to download the diagram as Mermaid code. Use this format when you want to edit or share diagrams in Mermaid-compatible tools and workflows.',
+                image: '/images/docs/docs6.4.png',
+                alt: 'Export as Mermaid option in export menu',
+            },
         ],
     },
 ];
