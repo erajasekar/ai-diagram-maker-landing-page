@@ -1,13 +1,13 @@
 ---
 publishDate: 2026-04-08T00:00:00Z
 title: 'Code to Diagram: Free and Paid Workflows That Work'
-excerpt: Learn how to turn code into diagrams from GitHub or Cursor using GitDiagram, Mermaid MCP, and AI Diagram Maker in fast, practical workflows.
+excerpt: Learn how to turn code into diagrams from GitHub or Cursor using GitDiagram, MermaidJS, and AI Diagram Maker in fast, practical workflows.
 image: ~/assets/images/blog/code-to-diagram-free-vs-paid.png
 category: Tutorial
 tags:
   - code-to-diagram
   - github-diagram
-  - mermaid-mcp
+  - mermaidjs
   - cursor
   - ai-diagram-maker
 metadata:
@@ -28,7 +28,7 @@ When developers say they want to create a diagram from code, they usually want o
 - a class or relationship view of a codebase they are already reading
 - a shareable diagram for docs, onboarding, or a design review
 
-The input matters more than people expect. If the repo is on GitHub and you just need orientation, a link-based workflow is usually enough. If you are already inside Cursor, MCP-based tools feel much better because you can stay close to the code and prompt for a specific diagram type.
+The input matters more than people expect. If the repo is on GitHub and you just need orientation, a link-based workflow is usually enough. If you are already inside Cursor, editor-based workflows feel much better because you can stay close to the code and prompt for a specific diagram type.
 
 I like to think of it this way: GitHub workflows are better for quick discovery, while Cursor workflows are better for focused analysis.
 
@@ -96,9 +96,9 @@ The second workflow starts from the editor instead of the repo URL. For this exa
 
 That makes it a nice example for repository-layer diagrams because it has a familiar Java web stack and clear persistence concepts you can ask an assistant to visualize.
 
-### Quick MCP setup for Cursor
+### Quick setup note for Cursor
 
-If you want to create diagrams directly inside Cursor, the MCP route is the most natural setup. Cursor connects to MCP servers, and then your prompts can call those tools without leaving the editor.
+If you want to create diagrams directly inside Cursor, there are two practical routes in this guide. The paid route uses MCP so AI Diagram Maker can run directly inside Cursor. The free route does not need MCP at all. You can simply ask Cursor to generate MermaidJS for the code you already have open.
 
 For AI Diagram Maker, the hosted setup is minimal. Add the server to your Cursor MCP settings and replace the API key:
 
@@ -115,36 +115,23 @@ For AI Diagram Maker, the hosted setup is minimal. Add the server to your Cursor
 }
 ```
 
-For Mermaid MCP, a minimal setup can look like this:
-
-```json
-{
-  "mcpServers": {
-    "mermaid-mcp": {
-      "transport": "http",
-      "url": "https://mcp.mermaid.ai/mcp"
-    }
-  }
-}
-```
-
 If you want the full step-by-step setup with screenshots, use the official [AI Diagram Maker MCP setup guide](https://www.aidiagrammaker.com/mcp/setup). It covers API keys, Cursor configuration, and the restart step that people often forget after editing `mcp.json`.
 
-### Free option: Mermaid MCP in Cursor
+### Free option: MermaidJS in Cursor
 
-Once the repo is open in Cursor and Mermaid MCP is available, you can stay in chat and ask for a targeted diagram. For this guide, the prompt is:
+Once the repo is open in Cursor, you can ask Cursor to generate MermaidJS for a targeted diagram without any extra tool setup. For this guide, the prompt is:
 
->Create ER diagram for repository classes using mermaid-mcp
+>Create a Mermaid ER diagram for the repository classes in this codebase
 
-![Mermaid MCP prompt in Cursor chat for the SpringBlog repository](~/assets/images/blog/code-to-diagram-mermaid-mcp-screenshot.png)
+![Cursor generating MermaidJS for the SpringBlog repository classes](~/assets/images/blog/code-to-diagram-mermaidjs-screenshot.png)
 
-What I like about this option is that the output stays text-friendly. Mermaid is a great fit when you want a diagram that is easy to store in docs, edit as text, and keep close to the codebase.
+What I like about this option is that the output stays text-friendly. MermaidJS is a great fit when you want a diagram that is easy to store in docs, edit as text, and keep close to the codebase.
 
 That matters more than it sounds. Sometimes I do not need the prettiest diagram. I need something I can read, paste into documentation, and tweak quickly. Mermaid is very good at that kind of workflow.
 
-![Mermaid MCP ER diagram output for the SpringBlog repository classes](~/assets/images/blog/code-to-diagram-mermaid-mcp-output.png)
+![MermaidJS ER diagram output for the SpringBlog repository classes](~/assets/images/blog/code-diagram-mermaidjs-screenshot.png)
 
-The trade-off is visual polish. Mermaid diagrams are usually clear and practical, but they do not try to be the most refined output in the room.
+The trade-off is that you are usually doing a little more prompting and cleanup yourself. Mermaid diagrams are usually clear and practical, but they do not try to be the most refined output in the room.
 
 ### Paid option: AI Diagram Maker MCP in Cursor
 
@@ -156,11 +143,11 @@ For the paid Cursor workflow, use AI Diagram Maker MCP with this prompt:
 
 This is the option I would use when I want the convenience of staying in Cursor but also want a diagram that is easier to share with teammates. The output tends to feel more polished and more immediately useful in onboarding docs, design reviews, or architecture notes.
 
-One small but important advantage is intent. With Mermaid MCP, I am often thinking in terms of text output first. With AI Diagram Maker MCP, I am usually thinking in terms of visual communication first.
+One small but important advantage is intent. With MermaidJS in Cursor, I am often thinking in terms of text output first. With AI Diagram Maker MCP, I am usually thinking in terms of visual communication first.
 
 ![AI Diagram Maker MCP class diagram result for the SpringBlog repository](~/assets/images/blog/code-to-diagram-adm-mcp=output.png)
 
-If the goal is "give me a diagram I can discuss with the team right now," I would lean toward AI Diagram Maker MCP. If the goal is "give me diagram-as-code I can keep editing in Markdown," Mermaid MCP is still a very strong choice.
+If the goal is "give me a diagram I can discuss with the team right now," I would lean toward AI Diagram Maker MCP. If the goal is "give me diagram-as-code I can keep editing in Markdown," MermaidJS in Cursor is still a very strong choice.
 
 ## Comparison: which option should you choose?
 
@@ -170,14 +157,14 @@ Here is the short version after using all four routes:
 | --- | --- | --- | --- | --- | --- |
 | GitDiagram | GitHub repo URL | Free | No | No | Fast exploration of public repos |
 | AI Diagram Maker code-to-diagram | GitHub repo URL | Paid | Yes | Yes | Polished, shareable diagrams from any repo |
-| Mermaid MCP | Open code in Cursor | Free | Yes | Yes (as text) | Diagram-as-code that lives in your docs |
+| MermaidJS in Cursor | Open code in Cursor | Free | Yes | Yes (as text) | Diagram-as-code that lives in your docs |
 | AI Diagram Maker MCP | Open code in Cursor | Paid | Yes | Yes | Team-facing visuals without leaving Cursor |
 
 I would choose based on the next step, not just the first step.
 
 - If you are still discovering a public repo, start with GitDiagram for the fastest overview.
 - If the repo is private, or you need a diagram you can edit and share, go straight to AI Diagram Maker.
-- If you want the diagram to live as text next to your code, Mermaid MCP is the safer fit.
+- If you want the diagram to live as text next to your code, MermaidJS in Cursor is the safer fit.
 - If you want a polished visual to discuss with the team today, AI Diagram Maker MCP is usually the faster win.
 
 ## FAQ
@@ -186,9 +173,9 @@ I would choose based on the next step, not just the first step.
 
 Not always. If the repository is public, a link-based workflow is often enough. Tools like [GitDiagram](https://gitdiagram.com/) are useful when you want a quick repo-level view without opening the project locally first. If the repository is private, you will need a tool that supports private repos — GitDiagram does not, but AI Diagram Maker does.
 
-### When is Mermaid MCP the better choice?
+### When is MermaidJS the better choice?
 
-Mermaid MCP is better when you care more about editable text than visual polish. I use it when I want diagrams to sit next to documentation, stay Git-friendly, and remain easy to adjust with small text edits.
+MermaidJS is better when you care more about editable text than visual polish. I use it when I want diagrams to sit next to documentation, stay Git-friendly, and remain easy to adjust with small text edits.
 
 ### When is AI Diagram Maker worth paying for?
 
@@ -196,13 +183,13 @@ It is worth it when the diagram is going beyond personal notes, or when the repo
 
 ### Which workflow is the fastest overall?
 
-For public repositories, GitDiagram is the fastest way to get an overview. For repos you already have open in Cursor, MCP-based workflows are faster because you can ask for a very specific diagram without leaving the editor.
+For public repositories, GitDiagram is the fastest way to get an overview. For repos you already have open in Cursor, editor-based workflows are faster because you can ask for a very specific diagram without leaving the editor.
 
 ## The simple way to decide
 
 There is no single best code-to-diagram workflow for every situation. The better question is what you need next.
 
-If you want fast orientation, start with a GitHub link and a free tool. If you want a more refined diagram for docs or reviews, paid options earn their keep quickly. And if your day already lives inside Cursor, using Mermaid MCP or AI Diagram Maker MCP feels much more natural than bouncing out to another app.
+If you want fast orientation, start with a GitHub link and a free tool. If you want a more refined diagram for docs or reviews, paid options earn their keep quickly. And if your day already lives inside Cursor, using MermaidJS or AI Diagram Maker MCP feels much more natural than bouncing out to another app.
 
 If this workflow matches how you work, try [AI Diagram Maker](https://aidiagrammaker.com) for the polished route and keep the free options nearby for quick exploration.
 
