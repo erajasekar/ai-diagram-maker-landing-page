@@ -36,8 +36,6 @@ I like to think of it this way: GitHub workflows are better for quick discovery,
 
 For the GitHub-based example, I am using [Simple Banking System](https://github.com/erajasekar/Simple-Banking-System), which the repository describes as a simple banking system program built with Python and OOP. It is a good starter example because the domain is easy to understand, and the object-oriented structure makes it a reasonable fit for diagram generation.
 
-> Screenshot placeholder: `Simple-Banking-System` repository page on GitHub.
-
 ### Free option: GitDiagram
 
 [GitDiagram](https://gitdiagram.com/) is the fastest route when you want a quick visual without setting up anything. Its whole value is speed: you give it a public GitHub repository, and it turns that repo into an interactive diagram for exploration.
@@ -46,6 +44,8 @@ There are two easy ways to use it:
 
 1. Open GitDiagram and paste the repository URL.
 2. Or take the GitHub repo URL and switch to the GitDiagram version directly.
+
+![GitDiagram homepage showing where to paste a GitHub repository URL](~/assets/images/blog/code-to-diagram-gitdiagram-screenshot.png)
 
 For this banking example, the workflow is basically:
 
@@ -56,7 +56,7 @@ For this banking example, the workflow is basically:
 
 That is where GitDiagram works well. It helps you get your bearings fast. If I am about to explore a new codebase and want a lightweight map first, this is the kind of tool I reach for.
 
-> Screenshot placeholder: GitDiagram output for `Simple-Banking-System`.
+![GitDiagram output for the Simple-Banking-System repository](~/assets/images/blog/code-to-diagram-gitdiagram-output.png)
 
 The trade-off is that quick repo visualization is not always the same as a polished documentation artifact. For personal understanding, that is often fine. For a design review or a doc I plan to share with other people, I usually want something cleaner.
 
@@ -66,14 +66,27 @@ The paid workflow is to use AI Diagram Maker's code-to-diagram flow with the sam
 
 My workflow here is simple:
 
-1. Open the code-to-diagram option in AI Diagram Maker.
-2. Provide the GitHub repository link.
-3. Ask for the kind of diagram you want, such as a high-level architecture or class-oriented view.
-4. Review the result and refine it if needed.
+1. Select the repository type in AI Diagram Maker.
+
+![AI Diagram Maker code-to-diagram: selecting the repository type](~/assets/images/blog/code-to-diagram-adm-select-repo-type.png)
+
+2. Enter the GitHub repository URL.
+
+![AI Diagram Maker code-to-diagram: entering the GitHub repository URL](~/assets/images/blog/code-to-diagram-adm-enter-repo-url.png)
+
+3. Select the files to include and let it generate.
+
+![AI Diagram Maker code-to-diagram: selecting files to include](~/assets/images/blog/code-to-diagram-adm-select-files.png)
+
+4. Choose the diagram type you want, such as a high-level architecture or class-oriented view.
+
+![AI Diagram Maker code-to-diagram: selecting the diagram type](~/assets/images/blog/code-to-diagram-adm-select-diagram-type.png)
+
+5. Review the result and refine it if needed.
 
 With the same repo input, the main difference is output quality. AI Diagram Maker is better suited when you want a more presentation-ready result, clearer grouping, and less cleanup before dropping the diagram into docs or a walkthrough.
 
-> Screenshot placeholder: AI Diagram Maker code-to-diagram result for `Simple-Banking-System`.
+![AI Diagram Maker code-to-diagram result for the Simple-Banking-System repository](~/assets/images/blog/code-to-diagram-adm-output.png)
 
 My rule of thumb for GitHub-based workflows is straightforward: use GitDiagram when you want a fast map, and use AI Diagram Maker when the diagram needs to look finished.
 
@@ -82,8 +95,6 @@ My rule of thumb for GitHub-based workflows is straightforward: use GitDiagram w
 The second workflow starts from the editor instead of the repo URL. For this example, I am using [SpringBlog](https://github.com/Raysmond/SpringBlog), which the project describes as a simple blogging system implemented with Spring Boot, Hibernate, MySQL, and Bootstrap 4.
 
 That makes it a nice example for repository-layer diagrams because it has a familiar Java web stack and clear persistence concepts you can ask an assistant to visualize.
-
-> Screenshot placeholder: `SpringBlog` opened in Cursor.
 
 ### Quick MCP setup for Cursor
 
@@ -119,21 +130,19 @@ For Mermaid MCP, a minimal setup can look like this:
 
 If you want the full step-by-step setup with screenshots, use the official [AI Diagram Maker MCP setup guide](https://www.aidiagrammaker.com/mcp/setup). It covers API keys, Cursor configuration, and the restart step that people often forget after editing `mcp.json`.
 
-> Screenshot placeholder: Cursor MCP settings with Mermaid and AI Diagram Maker installed.
-
 ### Free option: Mermaid MCP in Cursor
 
 Once the repo is open in Cursor and Mermaid MCP is available, you can stay in chat and ask for a targeted diagram. For this guide, the prompt is:
 
-```text
-Create ER diagram for repository classes using mermaid-mcp
-```
+>Create ER diagram for repository classes using mermaid-mcp
+
+![Mermaid MCP prompt in Cursor chat for the SpringBlog repository](~/assets/images/blog/code-to-diagram-mermaid-mcp-screenshot.png)
 
 What I like about this option is that the output stays text-friendly. Mermaid is a great fit when you want a diagram that is easy to store in docs, edit as text, and keep close to the codebase.
 
 That matters more than it sounds. Sometimes I do not need the prettiest diagram. I need something I can read, paste into documentation, and tweak quickly. Mermaid is very good at that kind of workflow.
 
-> Screenshot placeholder: Mermaid MCP result for `SpringBlog` repository classes.
+![Mermaid MCP ER diagram output for the SpringBlog repository classes](~/assets/images/blog/code-to-diagram-mermaid-mcp-output.png)
 
 The trade-off is visual polish. Mermaid diagrams are usually clear and practical, but they do not try to be the most refined output in the room.
 
@@ -141,15 +150,15 @@ The trade-off is visual polish. Mermaid diagrams are usually clear and practical
 
 For the paid Cursor workflow, use AI Diagram Maker MCP with this prompt:
 
-```text
-Create class diagram for repository classes using ai diagram maker mcp
-```
+> Create class diagram for repository classes using ai diagram maker mcp
+
+![AI Diagram Maker MCP prompt in Cursor chat for the SpringBlog repository](~/assets/images/blog/code-to-diagram-adm-mcp-screenshot.png)
 
 This is the option I would use when I want the convenience of staying in Cursor but also want a diagram that is easier to share with teammates. The output tends to feel more polished and more immediately useful in onboarding docs, design reviews, or architecture notes.
 
 One small but important advantage is intent. With Mermaid MCP, I am often thinking in terms of text output first. With AI Diagram Maker MCP, I am usually thinking in terms of visual communication first.
 
-> Screenshot placeholder: AI Diagram Maker MCP class diagram result for `SpringBlog`.
+![AI Diagram Maker MCP class diagram result for the SpringBlog repository](~/assets/images/blog/code-to-diagram-adm-mcp=output.png)
 
 If the goal is "give me a diagram I can discuss with the team right now," I would lean toward AI Diagram Maker MCP. If the goal is "give me diagram-as-code I can keep editing in Markdown," Mermaid MCP is still a very strong choice.
 
