@@ -58,7 +58,7 @@ That is where GitDiagram works well. It helps you get your bearings fast. If I a
 
 ![GitDiagram output for the Simple-Banking-System repository](~/assets/images/blog/code-to-diagram-gitdiagram-output.png)
 
-The trade-off is that quick repo visualization is not always the same as a polished documentation artifact. For personal understanding, that is often fine. For a design review or a doc I plan to share with other people, I usually want something cleaner.
+There are a couple of trade-offs worth knowing upfront. GitDiagram only works with public repositories, so if your codebase is private it is not an option. And the output is an interactive visualization, not an editable diagram — you can explore it, but you cannot customize the layout, rename nodes, or export a version you have tweaked. For personal understanding that is often fine, but for a design review or a doc I plan to share with other people, I usually want something I can actually edit.
 
 ### Paid option: AI Diagram Maker code-to-diagram
 
@@ -84,7 +84,7 @@ My workflow here is simple:
 
 5. Review the result and refine it if needed.
 
-With the same repo input, the main difference is output quality. AI Diagram Maker is better suited when you want a more presentation-ready result, clearer grouping, and less cleanup before dropping the diagram into docs or a walkthrough.
+With the same repo input, there are a few meaningful differences. AI Diagram Maker works with both public and private repositories, so you are not blocked when the codebase is not publicly accessible. Beyond that, the output is a fully editable diagram — you can customize the layout, rename elements, adjust styling, and export a version that is actually ready to drop into docs or a design review rather than a read-only visualization.
 
 ![AI Diagram Maker code-to-diagram result for the Simple-Banking-System repository](~/assets/images/blog/code-to-diagram-adm-output.png)
 
@@ -166,25 +166,25 @@ If the goal is "give me a diagram I can discuss with the team right now," I woul
 
 Here is the short version after using all four routes:
 
-| Option | Input | Cost | Best for | Output style |
-| --- | --- | --- | --- | --- |
-| GitDiagram | GitHub repo URL | Free | Fast repo exploration | Interactive repo overview |
-| AI Diagram Maker code-to-diagram | GitHub repo URL | Paid | Cleaner diagrams from repo links | More polished and shareable |
-| Mermaid MCP | Open code in Cursor | Free | Text-first docs and Git-friendly editing | Minimal, editable diagram-as-code |
-| AI Diagram Maker MCP | Open code in Cursor | Paid | Team-facing visuals from editor context | Polished diagrams with less cleanup |
+| Option | Input | Cost | Private repos | Editable | Best for |
+| --- | --- | --- | --- | --- | --- |
+| GitDiagram | GitHub repo URL | Free | No | No | Fast exploration of public repos |
+| AI Diagram Maker code-to-diagram | GitHub repo URL | Paid | Yes | Yes | Polished, shareable diagrams from any repo |
+| Mermaid MCP | Open code in Cursor | Free | Yes | Yes (as text) | Diagram-as-code that lives in your docs |
+| AI Diagram Maker MCP | Open code in Cursor | Paid | Yes | Yes | Team-facing visuals without leaving Cursor |
 
 I would choose based on the next step, not just the first step.
 
-- If you are still discovering the repo, start with GitDiagram.
-- If you already know you need a reusable artifact, go straight to AI Diagram Maker.
-- If you want the diagram to live as text, Mermaid MCP is the safer fit.
-- If you want the diagram to help a conversation today, AI Diagram Maker MCP is usually the faster win.
+- If you are still discovering a public repo, start with GitDiagram for the fastest overview.
+- If the repo is private, or you need a diagram you can edit and share, go straight to AI Diagram Maker.
+- If you want the diagram to live as text next to your code, Mermaid MCP is the safer fit.
+- If you want a polished visual to discuss with the team today, AI Diagram Maker MCP is usually the faster win.
 
 ## FAQ
 
 ### Do I need to clone a repo to create a diagram from GitHub?
 
-Not always. If the repository is public, a link-based workflow is often enough. Tools like [GitDiagram](https://gitdiagram.com/) are useful when you want a quick repo-level view without opening the project locally first.
+Not always. If the repository is public, a link-based workflow is often enough. Tools like [GitDiagram](https://gitdiagram.com/) are useful when you want a quick repo-level view without opening the project locally first. If the repository is private, you will need a tool that supports private repos — GitDiagram does not, but AI Diagram Maker does.
 
 ### When is Mermaid MCP the better choice?
 
@@ -192,7 +192,7 @@ Mermaid MCP is better when you care more about editable text than visual polish.
 
 ### When is AI Diagram Maker worth paying for?
 
-It is worth it when the diagram is going beyond personal notes. If I am preparing onboarding material, documenting structure for a team, or sharing a diagram in a design discussion, the more polished output usually saves time later.
+It is worth it when the diagram is going beyond personal notes, or when the repo is private. If I am working on a private codebase, need a diagram I can edit and customize, or am preparing onboarding material for a team, the ability to tweak and share the output usually saves more time than the cost.
 
 ### Which workflow is the fastest overall?
 
@@ -206,8 +206,3 @@ If you want fast orientation, start with a GitHub link and a free tool. If you w
 
 If this workflow matches how you work, try [AI Diagram Maker](https://aidiagrammaker.com) for the polished route and keep the free options nearby for quick exploration.
 
-## Related post ideas
-
-- A deeper walkthrough on turning GitHub repositories into architecture diagrams for onboarding.
-- A practical Mermaid MCP guide for developers who want diagram-as-code in Cursor.
-- A side-by-side class diagram comparison using the same Java repo across multiple MCP tools.
