@@ -61,6 +61,13 @@ export const viewingExportingSections: GuideSection[] = [
                 image: '/images/docs/docs6.4.png',
                 alt: 'Export as Mermaid option in export menu',
             },
+            {
+                title: '6.5 How do I export as PDF?',
+                description:
+                    'Open the export menu and choose <strong>Export as PDF</strong> to save your diagram for printing or sharing. Select A4 Portrait for tall layouts or A4 Landscape for wide diagrams depending on how you want the page to render.',
+                image: '/images/docs/docs6.5.png',
+                alt: 'PDF export options for portrait and landscape',
+            },
         ],
     },
 ];
