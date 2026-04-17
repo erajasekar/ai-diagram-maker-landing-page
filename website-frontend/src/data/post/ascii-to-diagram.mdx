@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-04-16T00:00:00Z
 title: 'ASCII to Diagram: Turn AI Text Diagrams Into Shareable Visuals'
-excerpt: Learn how to turn ASCII diagrams from Claude Code, Cursor, or VS Code into polished, shareable visuals with AI Diagram Maker using MCP.
+excerpt: Learn how to turn ASCII diagrams from Claude Code, Cursor, or VS Code into cleaner, shareable visuals with AI Diagram Maker using MCP.
 image: ~/assets/images/blog/ascii-to-diagram-cover.png
 category: Tutorial
 tags:
@@ -18,7 +18,7 @@ metadata:
 
 I run into this a lot when I ask an assistant to explain a codebase. The explanation is often good. The ASCII text diagram is often good too. But if I want to drop that diagram into onboarding notes, a design review, or a Slack thread, I usually want something cleaner and easier to scan.
 
-That is the workflow I want to show here. I will use `Claude Code` for the example because it is a natural place to ask for a repo explanation, but the same pattern works in `Cursor`, `VS Code`, or any editor where you have `MCP` wired up. The idea is simple: let the assistant produce the first rough ASCII text diagram, then ask it to turn that into a polished, shareable visual with `AI Diagram Maker`.
+That is the workflow I want to show here. I will use `Claude Code` for the example, but the same pattern works in `Cursor`, `VS Code`, or any editor where you have `MCP` wired up. Let the assistant produce the first rough ASCII text diagram, then turn it into a cleaner visual with `AI Diagram Maker`.
 
 ## Why does ASCII to diagram matter?
 
@@ -61,17 +61,15 @@ and use a clean flowchart layout.
 
 You can use the same pattern in `Cursor` or `VS Code` too. The editor does not matter much here. What matters is that the assistant can call `AI Diagram Maker` through `MCP` instead of leaving you with raw text that you have to redraw by hand.
 
-In practice, this feels much better than starting over in a visual editor. The ASCII diagram already contains the structure. The assistant has already done the reasoning work. `AI Diagram Maker` is just taking that structure and rendering it in a format that is easier to present.
+In practice, this feels much better than starting over in a visual editor. The ASCII diagram already contains the structure, so `AI Diagram Maker` can render it in a format that is easier to present. ASCII stays a fast scratchpad, and you only switch once the logic is right.
 
-This is also why I prefer this workflow to forcing the assistant to produce a polished diagram immediately. ASCII is forgiving. It is a good scratchpad. Once the logic is correct, you can convert it without losing momentum.
-
-If `MCP` is connected, `Claude Code` will typically return a link you can open in `AI Diagram Maker`. That handoff is the whole point. You stay in the same conversation while exploring the repo, but you still get a proper diagram workspace when you are ready for polish.
+If `MCP` is connected, `Claude Code` will typically return a link you can open in `AI Diagram Maker`. That handoff is the whole point: you stay in the same conversation while exploring the repo, then move into a proper diagram workspace when you are ready to refine the result.
 
 ![Claude Code returning the AI Diagram Maker link for the generated banking flowchart](~/assets/images/blog/ascii-to-diagarm-claude-code-diagram-link-output.png)
 
-## What does the polished version give you?
+## What does the final version give you?
 
-The polished diagram is not just prettier. In this banking example, it already looks structured and presentation-ready: the main menu sits clearly at the top, the create-account and open-account branches are grouped cleanly, and the account actions are easy to follow without staring at a block of monospace text.
+The final diagram is not just prettier. In this banking example, it already looks structured and presentation-ready: the main menu sits clearly at the top, the create-account and open-account branches are grouped cleanly, and the account actions are easy to follow without staring at a block of monospace text.
 
 Open the generated result in `AI Diagram Maker`, then make the one small edit that improves readability: increase the font size.
 
@@ -83,7 +81,7 @@ This is also the point where the diagram becomes team-friendly. Instead of pasti
 
 ## How do you share the final diagram?
 
-Once the diagram looks right, I would switch it to `dark mode` before sharing. In this example, the darker background makes the banking flow feel more polished, and the colored sections stand out more clearly, which helps both in screenshots and in the hosted shared view.
+Once the diagram looks right, I would switch it to `dark mode` before sharing. In this example, the darker background makes the banking flow feel more finished, and the colored sections stand out more clearly, which helps both in screenshots and in the hosted shared view.
 
 From there, the share flow is short: open the share or export menu, choose how you want to publish it, and generate the final output. That is all you need for a clean team-facing artifact.
 
@@ -119,7 +117,7 @@ claude mcp add ai-diagram-maker -t stdio -e ADM_API_KEY=<api_key> -- npx -y ai-d
 
 If you want the full steps, screenshots, and API key walkthrough, use the [AI Diagram Maker MCP setup guide](/mcp/setup). If you want the broader editor-specific version of this workflow, I would also read [Diagram Generator MCP for Cursor, Claude Code, and VS Code](/blog/diagram-generator-mcp-cursor-claude-code-vs-code). And if you want a Claude-desktop walkthrough from scratch, [How to Create Diagrams Directly in Claude Code](/blog/how-to-create-diagrams-directly-in-claude-code) is the best companion post.
 
-The important thing is that this is not limited to `Claude Code`. The same `ASCII to diagram` pattern works anywhere the assistant can read context and call the tool, including `Cursor` and `VS Code`.
+The important thing is that this is not limited to `Claude Code`. The same pattern works anywhere the assistant can read context and call the tool, including `Cursor` and `VS Code`.
 
 ## When should you keep ASCII first?
 
@@ -131,13 +129,13 @@ Use ASCII first when:
 - you want the assistant to iterate quickly before you care about presentation
 - you are working in the terminal and do not want to jump into a browser yet
 
-Convert it to a polished diagram when:
+Convert it to a cleaner diagram when:
 
 - you need to share it with your team
 - you want to add it to docs or onboarding material
 - readability matters more than editability as plain text
 
-That balance feels right to me. ASCII is the working draft. The polished diagram is the artifact.
+That balance feels right to me. ASCII is the working draft. The final diagram is the artifact.
 
 ## FAQ
 
@@ -149,7 +147,7 @@ The fastest route is to keep the ASCII block, then ask your assistant to convert
 
 Yes. `Claude Code` is just the example in this post. The same approach works in `Cursor`, `VS Code`, or any editor where the assistant can access `AI Diagram Maker` through `MCP`.
 
-### Do I need MCP to make this useful?
+### Do I need MCP for the smooth workflow?
 
 You can always copy an ASCII diagram into another tool manually, but `MCP` is what makes the workflow feel smooth. It lets the assistant move directly from explanation to diagram generation without breaking the conversation.
 
@@ -159,9 +157,7 @@ Sometimes you should. If the diagram is tiny or meant to stay close to the repo 
 
 ## Wrap up
 
-The useful part of `ASCII to diagram` is not the conversion by itself. It is the fact that you can keep your fast AI-assisted thinking workflow, then turn the result into something your team can actually use.
-
-That is why I like this pattern so much. Ask the assistant to explain the codebase. Let it sketch the first draft in ASCII. Then, once the structure is right, ask `AI Diagram Maker` to turn it into a proper visual and share the link with the people who need it.
+The useful part of `ASCII to diagram` is that you can keep your fast AI-assisted thinking workflow, then turn the result into something your team can actually use. Let the assistant sketch the first draft in ASCII, then ask `AI Diagram Maker` to turn it into a proper visual once the structure is right.
 
 If this fits how you document systems, try [AI Diagram Maker](https://aidiagrammaker.com) and see how it feels on a real repo walkthrough.
 
