@@ -6,6 +6,7 @@ import { advancedFeaturesSections } from './advanced-features';
 import { iconFeaturesSections } from './icon-features';
 import { apiMcpFeaturesSections } from './api-mcp-features';
 import { d2ToMermaidSections } from './d2-to-mermaid';
+import { planModeSections } from './plan-mode';
 
 export const allDocSections: GuideSection[] = [
     ...diagramCreationSections,
@@ -15,4 +16,5 @@ export const allDocSections: GuideSection[] = [
     ...iconFeaturesSections,
     ...apiMcpFeaturesSections,
     ...d2ToMermaidSections,
+    ...planModeSections,
 ];
