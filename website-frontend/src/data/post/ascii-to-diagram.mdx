@@ -39,37 +39,11 @@ Explain end to end flow of main application.
 Summarize the major steps and include a simple ASCII diagram.
 ```
 
-> Screenshot placeholder: Claude Code prompt asking to explain the end-to-end flow of the main application.
+![Claude Code prompt asking for the end-to-end application flow with an ASCII diagram](~/assets/images/blog/ascii-to-diagram-claude-code-user-input-prompt.png)
 
 If the assistant reads the repo and the README carefully, the output usually lands on a shape like this:
 
-```text
-   main.py
-       │
-       ▼
-   [Main Menu]
-       │
-       ├─── 1. Create Account ───► Client(name, deposit)
-       │                               │ account_number = randint(10000,99999)
-       │                               │ holdings = deposit
-       │                           Bank.update_db(client)
-       │                               │
-       │                           clients[] ◄──── in-memory list
-       │
-       ├─── 2. Open Account ──────► Bank.authentication(name, acct_no)
-       │                               │ search clients[]
-       │                               ▼
-       │                           [Account Menu]
-       │                               │
-       │                    ┌──────────┼──────────────┐
-       │                    ▼          ▼               ▼
-       │               Withdraw     Deposit         Balance
-       │             (check funds)  (+amount)     (print)
-       │
-       └─── 3. Exit ─────────────► End
-```
-
-> Screenshot placeholder: Claude Code response showing the explanation plus the ASCII diagram for the banking flow.
+![Claude Code response showing the banking app explanation and generated ASCII diagram](~/assets/images/blog/ascii-to-diagram-claude-code-ascii-diagram-output.png)
 
 This is a good intermediate format. It is fast to generate, easy to inspect, and easy to correct with follow-up prompts like "simplify that" or "focus only on the user path." I like staying in ASCII for that step because I am still shaping the idea, not publishing it yet.
 
@@ -85,9 +59,7 @@ Keep the same end-to-end flow, make it easy to share with a team,
 and use a clean flowchart layout.
 ```
 
-You can use the same pattern in `Cursor` or `VS Code` too. The editor does not matter much here. What matters is that the assistant can call `AI Diagram Maker` through `MCP` instead of leaving you with raw text to redraw manually.
-
-> Screenshot placeholder: Claude Code prompt asking AI Diagram Maker to convert the ASCII diagram into a polished flowchart.
+You can use the same pattern in `Cursor` or `VS Code` too. The editor does not matter much here. What matters is that the assistant can call `AI Diagram Maker` through `MCP` instead of leaving you with raw text that you have to redraw by hand.
 
 In practice, this feels much better than starting over in a visual editor. The ASCII diagram already contains the structure. The assistant has already done the reasoning work. `AI Diagram Maker` is just taking that structure and rendering it in a format that is easier to present.
 
@@ -95,7 +67,7 @@ This is also why I prefer this workflow to forcing the assistant to produce a po
 
 If `MCP` is connected, `Claude Code` will typically return a link you can open in `AI Diagram Maker`. That handoff is the whole point. You stay in the same conversation while exploring the repo, but you still get a proper diagram workspace when you are ready for polish.
 
-> Screenshot placeholder: Claude Code returning the AI Diagram Maker URL for the generated diagram.
+![Claude Code returning the AI Diagram Maker link for the generated banking flowchart](~/assets/images/blog/ascii-to-diagarm-claude-code-diagram-link-output.png)
 
 ## What does the polished version give you?
 
@@ -105,24 +77,26 @@ Open the generated result in `AI Diagram Maker`, then make the one small edit th
 
 That is one of the nice parts of this workflow: the ASCII version gives the assistant the structure, and the rendered version often comes out close to shareable on the first pass.
 
-> Screenshot placeholder: AI Diagram Maker showing the generated banking flowchart after conversion from ASCII.
+![AI Diagram Maker showing the generated banking flowchart after converting the ASCII diagram](~/assets/images/blog/ascii-to-diagram-ai-diagram-maker-output.png)
 
 This is also the point where the diagram becomes team-friendly. Instead of pasting a terminal block into a wiki page and hoping everyone mentally reconstructs it, you can share a clean visual that is easier to discuss in onboarding, planning, or review meetings.
 
 ## How do you share the final diagram?
 
-Once the diagram looks right, I would switch it to `dark mode` before sharing. In this example, the darker background makes the banking flow feel more polished, and the colored sections stand out more clearly, which is exactly what you want in a screenshot or exported image.
+Once the diagram looks right, I would switch it to `dark mode` before sharing. In this example, the darker background makes the banking flow feel more polished, and the colored sections stand out more clearly, which helps both in screenshots and in the hosted shared view.
 
-From there, the export flow is short: open the export menu, choose the image size you want, and publish or export the diagram. That is all you need for a clean team-facing artifact.
+From there, the share flow is short: open the share or export menu, choose how you want to publish it, and generate the final output. That is all you need for a clean team-facing artifact.
+
+![AI Diagram Maker creating a shareable link for the finished banking flowchart](~/assets/images/blog/ascii-to-diagram-creating-sharing-link.png)
 
 I like this part of the workflow because it separates two different jobs:
 
 - the coding assistant helps me understand the codebase quickly
 - `AI Diagram Maker` helps me package that understanding in a way other people can consume quickly
 
-That is a small distinction, but it matters. A lot of AI-generated outputs are good for the person who asked the question and awkward for everyone else. Changing to dark mode and exporting the finished diagram turns it into something that looks intentional, not temporary.
+That is a small distinction, but it matters. A lot of AI-generated outputs are good for the person who asked the question and awkward for everyone else. Changing to dark mode and sharing the finished diagram turns it into something that looks intentional, not temporary.
 
-> Screenshot placeholder: AI Diagram Maker share dialog or shareable link flow for the final diagram.
+![Shared AI Diagram Maker banking flowchart ready to send to a team](~/assets/images/blog/ascii-to-diagram-shared-diagram.png)
 
 If your real goal is team documentation rather than personal exploration, this is the step that makes the workflow worth it.
 
@@ -143,7 +117,7 @@ For `Claude Code`, the quick command looks like this:
 claude mcp add ai-diagram-maker -t stdio -e ADM_API_KEY=<api_key> -- npx -y ai-diagram-maker-mcp@latest
 ```
 
-If you want the full steps, screenshots, and API key walkthrough, use the [AI Diagram Maker MCP setup guide](/mcp/setup). If you want the broader editor-specific version of this workflow, I would also read [Diagram Generator MCP for Cursor, Claude Code, and VS Code](/blog/diagram-generator-mcp-cursor-claude-code-vs-code). And if you want a Claude-specific walkthrough from scratch, [How to Create Diagrams Directly in Claude Code](/blog/how-to-create-diagrams-directly-in-claude-code) is the best companion post.
+If you want the full steps, screenshots, and API key walkthrough, use the [AI Diagram Maker MCP setup guide](/mcp/setup). If you want the broader editor-specific version of this workflow, I would also read [Diagram Generator MCP for Cursor, Claude Code, and VS Code](/blog/diagram-generator-mcp-cursor-claude-code-vs-code). And if you want a Claude-desktop walkthrough from scratch, [How to Create Diagrams Directly in Claude Code](/blog/how-to-create-diagrams-directly-in-claude-code) is the best companion post.
 
 The important thing is that this is not limited to `Claude Code`. The same `ASCII to diagram` pattern works anywhere the assistant can read context and call the tool, including `Cursor` and `VS Code`.
 
