@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-04-16T00:00:00Z
-title: 'ASCII to Diagram: Turn AI Sketches Into Team Visuals'
-excerpt: Learn how to turn ASCII diagrams from Claude Code, Cursor, or VS Code into polished, shareable diagrams with AI Diagram Maker using MCP.
+title: 'ASCII to Diagram: Turn AI Text Diagrams Into Shareable Visuals'
+excerpt: Learn how to turn ASCII diagrams from Claude Code, Cursor, or VS Code into polished, shareable visuals with AI Diagram Maker using MCP.
 image: ~/assets/images/blog/ascii-to-diagram-cover.png
 category: Tutorial
 tags:
@@ -16,15 +16,15 @@ metadata:
 
 `ASCII to diagram` becomes useful the moment an AI coding assistant gives you something technically correct but socially awkward to share: a block of monospace boxes and arrows that makes sense in the terminal, but not in a team doc.
 
-I run into this a lot when I ask an assistant to explain a codebase. The explanation is often good. The ASCII sketch is often good too. But if I want to drop that diagram into onboarding notes, a design review, or a Slack thread, I usually want something cleaner and easier to scan.
+I run into this a lot when I ask an assistant to explain a codebase. The explanation is often good. The ASCII text diagram is often good too. But if I want to drop that diagram into onboarding notes, a design review, or a Slack thread, I usually want something cleaner and easier to scan.
 
-That is the workflow I want to show here. I will use `Claude Code` for the example because it is a natural place to ask for a repo explanation, but the same pattern works in `Cursor`, `VS Code`, or any editor where you have `MCP` wired up. The idea is simple: let the assistant produce the first rough ASCII view, then ask it to turn that into a polished diagram with `AI Diagram Maker`.
+That is the workflow I want to show here. I will use `Claude Code` for the example because it is a natural place to ask for a repo explanation, but the same pattern works in `Cursor`, `VS Code`, or any editor where you have `MCP` wired up. The idea is simple: let the assistant produce the first rough ASCII text diagram, then ask it to turn that into a polished, shareable visual with `AI Diagram Maker`.
 
 ## Why does ASCII to diagram matter?
 
 ASCII diagrams keep showing up because they are genuinely useful while you are still thinking. A [2024 CHI paper on how programmers diagram code](https://pg.ucsd.edu/publications/how-programmers-ASCII-diagram-code_CHI-2024.pdf) makes the same point: developers use ASCII drawings as real working artifacts because they live comfortably inside code, terminals, markdown files, and chat.
 
-That is why AI assistants produce them so often. ASCII is lightweight, easy to generate, and easy to edit in place. If you ask an assistant to explain the flow of a small application, an ASCII sketch is often the fastest way for it to show structure without switching formats or requiring a renderer.
+That is why AI assistants produce them so often. ASCII is lightweight, easy to generate, and easy to edit in place. If you ask an assistant to explain the flow of a small application, an ASCII text diagram is often the fastest way for it to show structure without switching formats or requiring a renderer.
 
 The limitation shows up later. An ASCII diagram is great for your own understanding, but it is not always what you want to present to a team. Alignment can get messy, labels wrap badly, and the whole thing looks more like scratch work than documentation. That gap between "good enough for me right now" and "good enough to share" is exactly where `ASCII to diagram` helps.
 
