@@ -99,16 +99,11 @@ If `MCP` is connected, `Claude Code` will typically return a link you can open i
 
 ## What does the polished version give you?
 
-The polished diagram is not just prettier. It is easier to read at a glance, easier to share in docs, and easier to refine in small ways that matter when another person is looking at it.
+The polished diagram is not just prettier. In this banking example, it already looks structured and presentation-ready: the main menu sits clearly at the top, the create-account and open-account branches are grouped cleanly, and the account actions are easy to follow without staring at a block of monospace text.
 
-Open the generated result in `AI Diagram Maker`, then make the light edits that improve readability:
+Open the generated result in `AI Diagram Maker`, then make the one small edit that improves readability: increase the font size.
 
-1. shorten labels that feel chatty
-2. regroup branches so the happy path is more obvious
-3. increase spacing where the account actions feel cramped
-4. rename nodes so they match the vocabulary your team actually uses
-
-That is usually enough. You do not need to redesign the whole thing. The benefit of starting from ASCII is that the structure is already there.
+That is one of the nice parts of this workflow: the ASCII version gives the assistant the structure, and the rendered version often comes out close to shareable on the first pass.
 
 > Screenshot placeholder: AI Diagram Maker showing the generated banking flowchart after conversion from ASCII.
 
@@ -116,14 +111,16 @@ This is also the point where the diagram becomes team-friendly. Instead of pasti
 
 ## How do you share the final diagram?
 
-Once the diagram looks right, create a shareable link in `AI Diagram Maker` and use that as the team-facing artifact. That keeps the diagram accessible without forcing everyone to reproduce the same prompt chain locally.
+Once the diagram looks right, I would switch it to `dark mode` before sharing. In this example, the darker background makes the banking flow feel more polished, and the colored sections stand out more clearly, which is exactly what you want in a screenshot or exported image.
+
+From there, the export flow is short: open the export menu, choose the image size you want, and publish or export the diagram. That is all you need for a clean team-facing artifact.
 
 I like this part of the workflow because it separates two different jobs:
 
 - the coding assistant helps me understand the codebase quickly
 - `AI Diagram Maker` helps me package that understanding in a way other people can consume quickly
 
-That is a small distinction, but it matters. A lot of AI-generated outputs are good for the person who asked the question and awkward for everyone else. A shareable diagram fixes that.
+That is a small distinction, but it matters. A lot of AI-generated outputs are good for the person who asked the question and awkward for everyone else. Changing to dark mode and exporting the finished diagram turns it into something that looks intentional, not temporary.
 
 > Screenshot placeholder: AI Diagram Maker share dialog or shareable link flow for the final diagram.
 
@@ -186,10 +183,6 @@ You can always copy an ASCII diagram into another tool manually, but `MCP` is wh
 
 Sometimes you should. If the diagram is tiny or meant to stay close to the repo as text, `Mermaid` or raw ASCII is perfectly fine. I switch to `AI Diagram Maker` when I want something cleaner, more visual, and easier to share outside the editor.
 
-### What kind of diagram works best for this?
-
-Flowcharts are the easiest starting point because ASCII usually describes process well. But the same pattern works for higher-level architecture views, sequence-style interactions, and other diagrams where the first draft starts as structured text.
-
 ## Wrap up
 
 The useful part of `ASCII to diagram` is not the conversion by itself. It is the fact that you can keep your fast AI-assisted thinking workflow, then turn the result into something your team can actually use.
@@ -198,8 +191,3 @@ That is why I like this pattern so much. Ask the assistant to explain the codeba
 
 If this fits how you document systems, try [AI Diagram Maker](https://aidiagrammaker.com) and see how it feels on a real repo walkthrough.
 
-## Related post ideas
-
-- How to turn Mermaid drafts into polished architecture diagrams
-- Best prompts for explaining codebases before generating diagrams
-- When to use ASCII, Mermaid, or visual diagrams in engineering docs
