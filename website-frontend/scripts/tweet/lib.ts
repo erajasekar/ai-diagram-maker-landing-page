@@ -72,15 +72,23 @@ export async function loadAllTweets(): Promise<Tweet[]> {
   return tweets;
 }
 
+// X standard limit is 280 chars; X Premium allows up to 25,000 chars.
+const X_PREMIUM_CHAR_LIMIT = 25_000;
+
 export function validateTweet(tweet: Tweet): void {
-  // X counts URLs as 23 chars regardless of actual length; count conservatively.
   if (tweet.content.length === 0) {
     throw new Error(`Tweet "${tweet.data.id}" has empty content.`);
   }
 
-  if (tweet.content.length > 280) {
+  if (tweet.content.length > X_PREMIUM_CHAR_LIMIT) {
     throw new Error(
-      `Tweet "${tweet.data.id}" is ${tweet.content.length} chars — exceeds the 280-character limit.`
+      `Tweet "${tweet.data.id}" is ${tweet.content.length} chars — exceeds the X Premium 25,000-character limit.`
+    );
+  }
+
+  if (tweet.content.length > 280) {
+    console.warn(
+      `  ℹ Tweet "${tweet.data.id}" is ${tweet.content.length} chars — requires X Premium to post.`
     );
   }
 }
