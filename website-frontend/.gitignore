@@ -26,3 +26,5 @@ pnpm-lock.yaml
 
 # generated content map for AI agent context (local dev only)
 content-map.csv
+.set-tweet-env.sh
+
