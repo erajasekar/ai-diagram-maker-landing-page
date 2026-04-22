@@ -98,8 +98,20 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
       </div>
     </div>
     <div class="md:flex md:items-center md:justify-between py-6 md:py-8">
-      <div class="text-sm text-muted dark:text-gray-400">
+      <div class="flex items-center gap-4 text-sm text-muted dark:text-gray-400">
         <div>© {new Date().getFullYear()} All rights reserved.</div>
+        <div class="opacity-60 hover:opacity-80 transition-opacity duration-200">
+          <a href="https://postyourstartup.co/startup/ai-diagram-maker?ref=badge" target="_blank" rel="noopener noreferrer">
+            <img
+              src="https://postyourstartup.co/api/badge/ai-diagram-maker?theme=light"
+              alt="Featured on PostYourStartup"
+              width="148"
+              height="38"
+              class="h-auto"
+              loading="lazy"
+            />
+          </a>
+        </div>
       </div>
       {
         socialLinks?.length ? (
