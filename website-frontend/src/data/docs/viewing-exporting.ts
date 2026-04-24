@@ -9,7 +9,7 @@ export const viewingExportingSections: GuideSection[] = [
             {
                 title: '5.1 How do I enter full-screen mode?',
                 description:
-                    'Click the full-screen button in the top-right corner to expand your diagram for better visibility.',
+                    'Click the full-screen button in the bottom left of diagram canvas to expand your diagram for better visibility.',
                 image: '/images/docs/docs5.1.png',
                 alt: 'Full screen mode navigation',
             },
