@@ -5,7 +5,7 @@ export const diagramCreationSections: GuideSection[] = [
         id: 'diagram-creation',
         title: 'How do I create diagrams?',
         description:
-            'Create professional diagrams from text descriptions or images using AI. For large or complex diagrams, use Plan mode (subsections 1.3–1.4) to agree on structure before anything is drawn. For simple diagrams, use Generate Diagram mode (subsection 1.5) to go straight from prompt to canvas. Image uploads and diagram type are covered below.',
+            'Create professional diagrams from text descriptions or images using AI. Describe what you need in the chat to generate a diagram on the canvas (subsection 1.3), then refine it as needed. Image uploads and diagram type selection are covered in the subsections below.',
         subsections: [
             {
                 title: '1.1 How do I access the AI Diagram Maker?',
@@ -22,50 +22,36 @@ export const diagramCreationSections: GuideSection[] = [
                 alt: 'Empty canvas interface',
             },
             {
-                title: '1.3 How to choose Plan mode vs Generate Diagram mode?',
+                title: '1.3 How do I generate a diagram from the chat?',
                 description:
-                    'Use <strong>Plan mode</strong> when your diagram is large, detailed, or still needs structure. It helps you review the main components, flows, and layout before anything is drawn.\n\nUse <strong>Generate Diagram</strong> mode when your diagram is simple and you want to go straight from prompt to canvas.\n\nTo use Plan mode, click the <strong>lightbulb</strong> in the chat toolbar. Your plan appears in the <strong>Diagram Plan</strong> panel, where you can review it before generating the diagram.',
+                    'Type what you want in the chat and send. The AI generates the diagram directly on the canvas with auto-layout. You can pick a diagram type from the selector before or after your prompt and refine the result with more prompts, canvas edits, or code editing.',
                 image: '/images/docs/docs1.3.png',
-                alt: 'Diagram Plan draft with structure preview and Generate Diagram',
-            },
-            {
-                title: '1.4 Generate diagram from plan',
-                description:
-                    'When the plan looks right, click <strong>Generate Diagram</strong> to create the diagram on the canvas. If needed, click <strong>Edit</strong> first to refine the plan.\n\nAfter the diagram is generated, you can continue improving it with follow-up prompts, canvas edits, or code editing.',
-                image: '/images/docs/docs1.4.png',
-                alt: 'Generated system architecture diagram on canvas from the approved plan',
-            },
-            {
-                title: '1.5 How do I use Generate mode? (Simple Diagrams)',
-                description:
-                    'If the diagram is <strong>simple</strong> or small enough that you do not need a separate planning step, use <strong>generate mode</strong>: leave Plan mode off (do not select the lightbulb), type what you want in the chat, and send. The AI generates the diagram directly on the canvas with auto-layout. You can still pick a diagram type from the selector and refine the result with more prompts or edits.',
-                image: '/images/docs/docs1.5.png',
                 alt: 'Prompt input interface with example',
             },
             {
-                title: '1.6 How does the AI generate my diagram?',
+                title: '1.4 How does the AI generate my diagram?',
                 description:
                     'Your text description transforms into a professional diagram in seconds with proper spacing, connections, and styling. The result is ready for further refinement or direct use.',
-                image: '/images/docs/docs1.6.png',
+                image: '/images/docs/docs1.4.png',
                 alt: 'Generated diagram result',
             },
             {
-                title: '1.7 How do I create a diagram from an image?',
+                title: '1.5 How do I create a diagram from an image?',
                 description: 'Upload an image and add a descriptive prompt. This feature digitizes hand-drawn sketches, imports from other tools, or recreates diagrams from photos and scanned documents.',
-                image: '/images/docs/docs1.7.png',
+                image: '/images/docs/docs1.5.png',
                 alt: 'Upload interface for diagram creation',
             },
             {
-                title: '1.8 What happens after I upload an image?',
+                title: '1.6 What happens after I upload an image?',
                 description: 'The AI generates a professional diagram based on your uploaded image and prompt. The system transforms the visual content into an editable diagram with intelligent layout and styling.',
-                image: '/images/docs/docs1.8.png',
+                image: '/images/docs/docs1.6.png',
                 alt: 'Upload interface for diagram creation',
             },
             {
-                title: '1.9 Can I choose the diagram type before creating a diagram?',
+                title: '1.7 Can I choose the diagram type before creating a diagram?',
                 description:
                     'Yes. Before you describe your diagram in the chat input, use the diagram-type icon (overlapping shapes) next to the input field to open the type selector. Choose Auto for AI to pick the best type, or pick a specific type such as Flowchart, System architecture, Sequence diagram, ERD, or UML class. Your selection is applied to the next diagram you generate from your prompt.',
-                image: '/images/docs/docs1.9.png',
+                image: '/images/docs/docs1.7.png',
                 alt: 'Diagram type selection popover with Auto, Flowchart, System architecture, Sequence diagram, ERD, UML class',
             },
         ],
