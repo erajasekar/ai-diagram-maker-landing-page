@@ -54,6 +54,13 @@ export const diagramCreationSections: GuideSection[] = [
                 image: '/images/docs/docs1.7.png',
                 alt: 'Diagram type selection popover with Auto, Flowchart, System architecture, Sequence diagram, ERD, UML class',
             },
+            {
+                title: '1.8 How do I switch AI models before generating a diagram?',
+                description:
+                    'Use the model selector in the chat input area to switch AI models before sending your prompt. Open the dropdown, choose the model you want, and the next generation will run with that model so you can balance quality, speed, and credit usage.',
+                image: '/images/docs/docs1.8.png',
+                alt: 'Model selection dropdown in chat input with available AI models',
+            },
         ],
     },
     {
