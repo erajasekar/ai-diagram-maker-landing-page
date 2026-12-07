@@ -26,3 +26,8 @@ pnpm-lock.yaml
 
 # generated content map for AI agent context (local dev only)
 content-map.csv
+
+# local secret env scripts
+.set-tweet-env.sh
+.env.*
+!.env.example
