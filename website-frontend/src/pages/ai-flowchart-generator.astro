@@ -8,10 +8,12 @@ import SoftwareApplicationSchema from '~/components/schema/SoftwareApplicationSc
 import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
 
 const metadata = {
-  title: 'Free AI Flowchart Generator - Text to Flowchart Diagram',
-  description: 'Free AI flowchart generator that converts text to flowchart diagram instantly. Create professional flowcharts and process diagrams in seconds. No signup required - start creating now!',
+  title: 'AI Flowchart Generator (Retired) | AI Diagram Maker',
+  description:
+    'Archived page for the AI Flowchart Generator, a retired AI Diagram Maker tool that turned text descriptions into flowcharts. See an example of what it generated when it was live.',
   keywords: 'ai flowchart generator, free flowchart generator, text to flowchart, flowchart maker, ai diagram generator, process flow diagram, flowchart creator',
-  ignoreTitleTemplate: false,
+  ignoreTitleTemplate: true,
+  robots: { index: false, follow: true },
   openGraph: {
     images: [
       {
@@ -26,7 +28,7 @@ const metadata = {
 // Breadcrumb items
 const breadcrumbItems = [
   { name: 'Home', url: '/' },
-  { name: 'Free Tools', url: '/' },
+  { name: 'Tools (archived)', url: '/' },
   { name: 'AI Flowchart Generator', url: '/ai-flowchart-generator' },
 ];
 ---

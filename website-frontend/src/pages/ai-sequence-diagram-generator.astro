@@ -8,10 +8,12 @@ import SoftwareApplicationSchema from '~/components/schema/SoftwareApplicationSc
 import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
 
 const metadata = {
-  title: 'Free AI Sequence Diagram Generator - Text to Sequence Diagram',
-  description: 'AI sequence diagram generator that converts text to sequence diagrams instantly. Create UML sequence diagrams for system interactions in seconds. No signup required - start creating now!',
+  title: 'AI Sequence Diagram Generator (Retired) | AI Diagram Maker',
+  description:
+    'Archived page for the AI Sequence Diagram Generator, a retired AI Diagram Maker tool that turned text into UML sequence diagrams. See an example of what it generated when it was live.',
   keywords: 'ai sequence diagram generator, sequence diagram maker, uml sequence diagram, text to sequence diagram, sequence diagram tool, system interaction diagram',
-  ignoreTitleTemplate: false,
+  ignoreTitleTemplate: true,
+  robots: { index: false, follow: true },
   openGraph: {
     images: [
       {
@@ -26,7 +28,7 @@ const metadata = {
 // Breadcrumb items
 const breadcrumbItems = [
   { name: 'Home', url: '/' },
-  { name: 'Free Tools', url: '/' },
+  { name: 'Tools (archived)', url: '/' },
   { name: 'AI Sequence Diagram Generator', url: '/ai-sequence-diagram-generator' },
 ];
 ---

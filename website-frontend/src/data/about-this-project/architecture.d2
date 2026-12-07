@@ -1,0 +1,25 @@
+# Source for src/assets/images/about-this-project/architecture.svg
+# Regenerate (same layout/theme as astro-d2): d2 --layout elk --theme 4 --pad 20 src/data/about-this-project/architecture.d2 src/assets/images/about-this-project/architecture.svg
+direction: right
+user: User {shape: person}
+landing: Marketing site (Astro) {shape: rectangle}
+app: Web app (Next.js) {
+  chat: Chat + streaming
+  wasm: D2 WASM compiler
+}
+api: Public API + MCP server
+ai: Anthropic / OpenAI
+db: Postgres (Supabase) {shape: cylinder}
+pay: Lemon Squeezy
+icons: Icons service
+gh: GitHub
+user -> landing
+user -> app.chat
+app.chat -> ai: stream
+app.chat -> app.wasm: D2 code
+app -> db: diagrams, revisions, credits
+app -> pay: subscriptions
+pay -> app: webhooks
+app -> icons
+app -> gh: code to diagram
+api -> app

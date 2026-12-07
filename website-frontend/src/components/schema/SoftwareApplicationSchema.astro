@@ -1,15 +1,12 @@
 ---
 import { SITE } from 'astrowind:config';
+import { IS_RETIRED } from '~/utils/product-status';
 
 interface Props {
   name?: string;
   description?: string;
   applicationCategory?: string;
   operatingSystem?: string;
-  offers?: {
-    price: string;
-    priceCurrency: string;
-  };
 }
 
 const {
@@ -17,7 +14,6 @@ const {
   description = 'AI-powered diagram generation tool that transforms natural language descriptions into professional software architecture, UML, and flow diagrams.',
   applicationCategory = 'DeveloperApplication',
   operatingSystem = 'Web',
-  offers,
 } = Astro.props;
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
@@ -26,22 +22,10 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name,
-  description,
+  description: IS_RETIRED ? `${description} Retired in Dec 2026.` : description,
   applicationCategory,
   operatingSystem,
   url: pageUrl.origin,
-  ...(offers && {
-    offers: {
-      '@type': 'Offer',
-      price: offers.price,
-      priceCurrency: offers.priceCurrency,
-    },
-  }),
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '150',
-  },
   author: {
     '@type': 'Organization',
     name: SITE.name,

@@ -1,5 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import McpSunsetNotice from '~/components/mcp/McpSunsetNotice.astro';
 import SetupPageHeader from '~/components/mcp/SetupPageHeader.astro';
 import SetupStepCard from '~/components/mcp/SetupStepCard.astro';
 import SetupSectionCard from '~/components/mcp/SetupSectionCard.astro';
@@ -21,6 +22,7 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <div class={pageBg}>
+    <McpSunsetNotice />
     <article class="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16">
       <SetupPageHeader />
 

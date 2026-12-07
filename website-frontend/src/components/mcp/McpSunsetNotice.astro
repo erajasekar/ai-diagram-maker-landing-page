@@ -1,0 +1,28 @@
+---
+import { IS_RETIRED, RETROSPECTIVE_PATH } from '~/utils/product-status';
+---
+
+<div class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-8">
+  <div
+    role="note"
+    class="rounded-lg border border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700/60 dark:bg-amber-900/20 dark:text-amber-100 px-5 py-4"
+  >
+    {
+      IS_RETIRED ? (
+        <p>
+          <strong>The AI Diagram Maker MCP server is offline.</strong> This page documents how it worked.{' '}
+          <a href={RETROSPECTIVE_PATH} class="underline font-medium">
+            Read the project story →
+          </a>
+        </p>
+      ) : (
+        <p>
+          <strong>The MCP server will go offline on Dec 31, 2026.</strong>{' '}
+          <a href={RETROSPECTIVE_PATH} class="underline font-medium">
+            Read the project story →
+          </a>
+        </p>
+      )
+    }
+  </div>
+</div>

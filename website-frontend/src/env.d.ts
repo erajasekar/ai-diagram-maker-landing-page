@@ -10,6 +10,9 @@ interface ImportMetaEnv {
   readonly USE_MOCK: string;
   readonly CHECKOUT_URL_PLUS_MONTHLY: string;
   readonly CHECKOUT_URL_PLUS_YEARLY: string;
+  readonly CHECKOUT_URL_MAX_MONTHLY: string;
+  readonly CHECKOUT_URL_MAX_YEARLY: string;
+  readonly PUBLIC_PRODUCT_STATUS?: 'sunsetting' | 'retired';
 }
 
 interface ImportMeta {

@@ -1,0 +1,68 @@
+---
+// Read-only, archived version of a Free Tools generator. No client JS, no API calls.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { RETROSPECTIVE_PATH } from '~/utils/product-status';
+
+interface Props {
+  title: string;
+  description: string;
+  examplePrompt: string;
+  exampleImage: ImageMetadata;
+  inputLabel?: string;
+}
+
+const { title, description, examplePrompt, exampleImage, inputLabel = 'Example prompt' } = Astro.props;
+const rows = Math.min(10, Math.max(3, examplePrompt.split('\n').length + 1));
+---
+
+<div class="text-center mb-10">
+  <h1
+    class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-navy-900 via-navy-700 to-brand-600 dark:from-white dark:via-gray-200 dark:to-brand-400 bg-clip-text text-transparent mb-6"
+  >
+    {title}
+  </h1>
+  <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">{description}</p>
+</div>
+
+<div
+  role="note"
+  class="max-w-3xl mx-auto mb-10 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700/60 dark:bg-amber-900/20 dark:text-amber-100 px-5 py-4"
+>
+  <p>
+    <strong>This tool is no longer available.</strong> AI Diagram Maker was retired at the end of 2026. Below is an example
+    of what it generated when it was live.{' '}
+    <a href={RETROSPECTIVE_PATH} class="underline font-medium" data-ph-label="tool-archived-project-story"
+      >Read the project story →</a
+    >
+  </p>
+</div>
+
+<div
+  class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 p-6 md:p-8 mb-10"
+>
+  <label for="archived-example-input" class="block text-lg font-semibold text-gray-800 dark:text-gray-200 mb-3">
+    {inputLabel}
+  </label>
+  <textarea
+    id="archived-example-input"
+    rows={rows}
+    readonly
+    disabled
+    aria-readonly="true"
+    class="w-full px-5 py-4 border-2 border-gray-200 dark:border-gray-600 rounded-xl resize-none bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-200 text-base leading-relaxed font-mono cursor-not-allowed opacity-90"
+    >{examplePrompt}</textarea
+  >
+</div>
+
+<figure class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 p-6 md:p-8">
+  <Image
+    src={exampleImage}
+    alt={`Example output of the ${title}`}
+    class="mx-auto w-full h-auto rounded-lg"
+    loading="lazy"
+  />
+  <figcaption class="mt-4 text-center text-sm text-muted dark:text-slate-400">
+    Example output from when the tool was live
+  </figcaption>
+</figure>

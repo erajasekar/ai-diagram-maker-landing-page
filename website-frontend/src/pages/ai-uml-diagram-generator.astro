@@ -8,10 +8,12 @@ import SoftwareApplicationSchema from '~/components/schema/SoftwareApplicationSc
 import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
 
 const metadata = {
-  title: 'Free AI UML Diagram Generator - Text to UML Diagram',
-  description: 'AI UML diagram generator that converts text to UML diagrams instantly. Create class diagrams, sequence diagrams, and other UML diagrams in seconds. No signup required - start creating now!',
+  title: 'AI UML Diagram Generator (Retired) | AI Diagram Maker',
+  description:
+    'Archived page for the AI UML Diagram Generator, a retired AI Diagram Maker tool that turned text into class and other UML diagrams. See an example of what it generated when it was live.',
   keywords: 'ai uml diagram generator, uml diagram maker, text to uml, class diagram generator, uml tool, software design diagram, uml creator',
-  ignoreTitleTemplate: false,
+  ignoreTitleTemplate: true,
+  robots: { index: false, follow: true },
   openGraph: {
     images: [
       {
@@ -26,7 +28,7 @@ const metadata = {
 // Breadcrumb items
 const breadcrumbItems = [
   { name: 'Home', url: '/' },
-  { name: 'Free Tools', url: '/' },
+  { name: 'Tools (archived)', url: '/' },
   { name: 'AI UML Diagram Generator', url: '/ai-uml-diagram-generator' },
 ];
 ---

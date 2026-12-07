@@ -10,9 +10,11 @@ import FAQPageSchema from '~/components/schema/FAQPageSchema.astro';
 import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
 
 const metadata = {
-  title: 'Pricing',
+  title: 'Pricing (Retired) | AI Diagram Maker',
   description:
-    'Simple, transparent pricing for AI-powered diagram generation. Start free or upgrade to advanced features.',
+    'Pricing as of 2026, when AI Diagram Maker was live. The product was retired on Dec 31, 2026 and plans can no longer be purchased.',
+  ignoreTitleTemplate: true,
+  robots: { index: false, follow: true },
 };
 
 // Pricing data structure
@@ -60,7 +62,7 @@ const pricingPlans = [
       },
     ],
     callToAction: {
-      text: 'Get Started Free',
+      text: 'Retired',
     },
     hasRibbon: false,
   },
@@ -90,7 +92,7 @@ const pricingPlans = [
       },
     ],
     callToAction: {
-      text: 'Get Plus',
+      text: 'Retired',
     },
     hasRibbon: false,
   },
@@ -120,7 +122,7 @@ const pricingPlans = [
       },
     ],
     callToAction: {
-      text: 'Get Max',
+      text: 'Retired',
     },
     hasRibbon: true,
     ribbonTitle: 'Best Value',
@@ -169,10 +171,6 @@ const breadcrumbItems = [
     <SoftwareApplicationSchema
       name="AI Diagram Maker"
       description={metadata.description}
-      offers={{
-        price: '10.00',
-        priceCurrency: 'USD',
-      }}
     />
     <FAQPageSchema items={faqItems} />
     <BreadcrumbListSchema items={breadcrumbItems} />
@@ -181,14 +179,14 @@ const breadcrumbItems = [
   <!-- HeroText Widget ******************* -->
 
   <HeroText
-    tagline="Simple Pricing"
+    tagline="Pricing as of 2026"
     title="AI-Powered Diagram Generation"
-    subtitle="Start free or upgrade to advanced features. Lock in current pricing as we add new capabilities."
+    subtitle="The plans AI Diagram Maker offered while it was live, kept here as a historical record."
   />
 
   <!-- Pricing Widget ******************* -->
 
-  <PricingWithToggle prices={pricingPlans} showEarlyAccessNotice={true} />
+  <PricingWithToggle prices={pricingPlans} showEarlyAccessNotice={false} showRetiredNotice={true} />
 
   <!-- FAQs Widget ******************* -->
 

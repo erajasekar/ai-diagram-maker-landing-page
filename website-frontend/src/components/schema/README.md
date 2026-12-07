@@ -38,7 +38,6 @@ All schema components follow a consistent pattern:
 <SoftwareApplicationSchema 
   name="AI Diagram Maker"
   description={metadata.description}
-  offers={{ price: "5.00", priceCurrency: "USD" }}
 />
 ```
 

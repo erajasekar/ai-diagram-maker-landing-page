@@ -1,5 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import McpSunsetNotice from '~/components/mcp/McpSunsetNotice.astro';
 import { getPermalink } from '~/utils/permalinks';
 import { metadata } from './mcp/mcp.constants';
 import McpHero from '~/components/mcp/McpHero.astro';
@@ -15,6 +16,7 @@ const setupLink = getPermalink('/mcp/setup');
   <div
     class="relative min-h-screen bg-gradient-to-br from-slate-50 via-brand-50/40 to-navy-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-navy-900/30"
   >
+    <McpSunsetNotice />
     <McpHero setupLink={setupLink} />
     <McpWhatIs />
     <McpHowItWorks userGuideApiLink={userGuideApiLink} />

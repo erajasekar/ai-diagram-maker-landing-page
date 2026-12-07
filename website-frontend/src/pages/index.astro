@@ -15,6 +15,7 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 import ToolComparison from '~/components/widgets/ToolComparison.astro';
 import DiagramFeatures from '~/components/widgets/DiagramFeatures.astro';
 import { testimonials } from '~/data/testimonials';
+import { IS_RETIRED, PRODUCT_DATES, RETROSPECTIVE_PATH, SHUTDOWN_DATE } from '~/utils/product-status';
 
 // Schema.org structured data components
 import WebSiteSchema from '~/components/schema/WebSiteSchema.astro';
@@ -24,9 +25,9 @@ import VideoObjectSchema from '~/components/schema/VideoObjectSchema.astro';
 import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
 
 const metadata = {
-  title: 'Generate Software Architecture & Flow Diagrams with AI | AI Diagram Maker',
+  title: 'AI Diagram Maker (Retired): AI Diagram Generator, Aug 2025 – Dec 2026',
   description:
-    'Create professional software architecture, UML, and flow diagrams in seconds with AI. Just type your idea in plain English no drag-and-drop required.',
+    'AI Diagram Maker turned plain-English prompts, sketches and GitHub repos into software diagrams. It ran from Aug 2025 to Dec 2026 and is now retired. This site is an archive of the project.',
   keywords:
     'AI diagram generator, software architecture diagrams, D2 diagrams, diagram as code, flow chart maker, UML diagram generator, AI diagramming tool, sequence diagram maker, architecture visualization, natural language to diagram, conversational diagramming, diagram IDE, developer tools, D2 language, declarative diagramming, PlantUML alternative, Mermaid alternative, infrastructure diagrams, system architecture, microservices diagrams, database schema diagrams, AI-powered visualization, code to diagram, text to diagram converter, automatic diagram generation, AI architecture tool',
   ignoreTitleTemplate: true,
@@ -71,6 +72,8 @@ const faqItems = [
   },
 ];
 
+const heroBadge = IS_RETIRED ? `Retired · ${PRODUCT_DATES}` : `Shutting down ${SHUTDOWN_DATE}`;
+
 // Breadcrumb items for navigation
 const breadcrumbItems = [{ name: 'Home', url: '/' }];
 ---
@@ -103,13 +106,14 @@ const breadcrumbItems = [{ name: 'Home', url: '/' }];
   <!-- Hero Widget ******************* -->
 
   <Hero
+    tagline={heroBadge}
     actions={[
       {
         variant: 'primary',
-        text: 'Start Diagramming',
-        href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
+        text: 'Read the project story',
+        href: RETROSPECTIVE_PATH,
         icon: 'tabler:arrow-right',
-        'data-ph-label': 'hero-cta-start-diagramming',
+        'data-ph-label': 'hero-cta-project-story',
       },
       { 
         text: 'Watch Demo', 
@@ -271,25 +275,22 @@ const breadcrumbItems = [{ name: 'Home', url: '/' }];
     actions={[
       {
         variant: 'primary',
-        text: 'Start designing like you think',
-        href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
+        text: 'Read the project story',
+        href: RETROSPECTIVE_PATH,
         icon: 'tabler:arrow-right',
-        'data-ph-label': 'bottom-cta-start-designing',
+        'data-ph-label': 'bottom-cta-project-story',
       },
     ]}
   >
-    <Fragment slot="title"> Ready to Experience the Future of Diagramming?</Fragment>
+    <Fragment slot="title">Want to see how it was built?</Fragment>
+
+    <Fragment slot="subtitle">A look back at the product, the architecture and what I learned.</Fragment>
+
+    <Fragment slot="bg">
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"
+      >
+      </div>
+    </Fragment>
   </CallToAction>
-
-  <Fragment slot="subtitle">
-    Join developers who've discovered the power of conversational diagram creation.<!-- <br class="hidden md:inline" />
-      Start building like you think. -->
-  </Fragment>
-
-  <Fragment slot="bg">
-    <div
-      class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"
-    >
-    </div>
-  </Fragment>
 </Layout>

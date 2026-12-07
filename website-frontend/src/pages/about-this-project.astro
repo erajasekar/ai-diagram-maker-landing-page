@@ -1,0 +1,238 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Demo from '~/components/widgets/Demo.astro';
+import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import BreadcrumbListSchema from '~/components/schema/BreadcrumbListSchema.astro';
+import { getPermalink } from '~/utils/permalinks';
+import { IS_RETIRED, PRODUCT_DATES, SHUTDOWN_DATE } from '~/utils/product-status';
+import type { CallToAction as CallToActionType } from '~/types';
+import { Image } from 'astro:assets';
+import architectureSvg from '~/assets/images/about-this-project/architecture.svg';
+
+const metadata = {
+  title: 'About This Project: AI Diagram Maker (Aug 2025 – Dec 2026)',
+  description:
+    'The story of AI Diagram Maker, an AI diagram generator I built and ran from Aug 2025 to Dec 2026: what it did, how it was built, why it was retired and what I learned.',
+  ignoreTitleTemplate: true,
+};
+
+const breadcrumbItems = [
+  { name: 'Home', url: '/' },
+  { name: 'About this project', url: '/about-this-project' },
+];
+
+// D8: set to the public repository URL to show a "Source code" button. Leave empty to hide it.
+const SOURCE_URL = '';
+
+// "By the numbers". Values must be real aggregate counts (no personal data). Don't invent numbers.
+// While any value is still `null`, the whole section is hidden.
+const stats: Array<{ title: string; amount: string | null; icon: string }> = [
+  { title: 'Users signed up', amount: null, icon: 'tabler:users' }, // TODO(owner)
+  { title: 'Diagrams generated', amount: null, icon: 'tabler:chart-dots-3' }, // TODO(owner)
+  { title: 'Countries', amount: null, icon: 'tabler:world' }, // TODO(owner)
+  { title: 'MCP and API calls', amount: null, icon: 'tabler:plug-connected' }, // TODO(owner)
+  { title: 'Months live', amount: '17', icon: 'tabler:calendar' },
+];
+const statsReady = stats.every((s) => s.amount !== null && s.amount !== '');
+
+// "What I learned". Placeholder themes: the owner rewrites these before they are shown.
+const LEARNINGS_READY = false; // TODO(owner): set to true once the bullets below are rewritten
+const learnings = [
+  { title: 'Shipping a full SaaS solo, end to end', description: 'TODO(owner)', icon: 'tabler:rocket' },
+  { title: 'Pricing by real AI cost, not by tokens', description: 'TODO(owner)', icon: 'tabler:coin' },
+  { title: 'Distribution and SEO were harder than building', description: 'TODO(owner)', icon: 'tabler:speakerphone' },
+  {
+    title: 'The market moved fast as general AI assistants added diagramming',
+    description: 'TODO(owner)',
+    icon: 'tabler:trending-up',
+  },
+  { title: 'Knowing when to stop', description: 'TODO(owner)', icon: 'tabler:flag' },
+];
+
+const whyRetired = IS_RETIRED
+  ? `Since I started AI Diagram Maker, general AI assistants have become very good at producing diagrams, especially Mermaid diagrams, right inside the tools people already use. Most people no longer need a separate diagramming tool, and I couldn't keep maintaining it in a sustainable way. I shut it down on ${SHUTDOWN_DATE}. All user accounts and data were permanently deleted.`
+  : `Since I started AI Diagram Maker, general AI assistants have become very good at producing diagrams, especially Mermaid diagrams, right inside the tools people already use. Most people no longer need a separate diagramming tool, and I can't keep maintaining it in a sustainable way. It will be shut down on ${SHUTDOWN_DATE}. All user accounts and data will be permanently deleted.`;
+
+const archiveLinks = [
+  { text: 'Features', href: getPermalink('/#features'), icon: 'tabler:sparkles' },
+  { text: 'User Guide', href: getPermalink('/user-guide'), icon: 'tabler:book' },
+  { text: 'MCP', href: getPermalink('/mcp'), icon: 'tabler:plug-connected' },
+  { text: 'Blog', href: getPermalink('/blog'), icon: 'tabler:article' },
+  { text: 'Glossary', href: getPermalink('/glossary'), icon: 'tabler:list-search' },
+];
+
+const footerActions: CallToActionType[] = [
+  {
+    variant: 'primary',
+    text: 'Contact',
+    href: getPermalink('/contact'),
+    'data-ph-label': 'about-cta-contact',
+  },
+  ...(SOURCE_URL
+    ? [
+        {
+          variant: 'secondary' as const,
+          text: 'Source code',
+          href: SOURCE_URL,
+          target: '_blank',
+          icon: 'tabler:brand-github',
+          'data-ph-label': 'about-cta-source-code',
+        },
+      ]
+    : []),
+];
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="structured-data">
+    <BreadcrumbListSchema items={breadcrumbItems} />
+  </Fragment>
+
+  <!-- 1. Header -->
+  <HeroText
+    tagline={`${PRODUCT_DATES} · ${IS_RETIRED ? 'Retired' : `Shutting down ${SHUTDOWN_DATE}`}`}
+    title="AI Diagram Maker"
+    subtitle="An AI diagram generator I designed, built and ran as a solo founder. It turned plain-English prompts, whiteboard sketches, documents and GitHub repositories into professional software diagrams."
+  />
+
+  <!-- 2. See it in action -->
+  <Demo id="demo" tagline="See it in action" youtubeId="k6237JOLgOY" />
+
+  <!-- 3. What it did -->
+  <Features
+    id="what-it-did"
+    tagline="What it did"
+    title="From a sentence to a finished diagram"
+    columns={3}
+    items={[
+      {
+        title: 'Conversational diagrams',
+        description: 'Describe a system in plain English, then refine the diagram by chatting with the AI.',
+        icon: 'tabler:message-chatbot',
+      },
+      {
+        title: 'Live D2 compile',
+        description: 'Diagram code compiled as the AI streamed it, with a code view for manual edits.',
+        icon: 'tabler:code',
+      },
+      {
+        title: 'Code to Diagram',
+        description: 'Architecture diagrams generated from public and private GitHub repositories.',
+        icon: 'tabler:brand-github',
+      },
+      {
+        title: 'Export anywhere',
+        description: 'Export to SVG, PNG, PDF and Mermaid, plus published image links for docs.',
+        icon: 'tabler:download',
+      },
+      {
+        title: 'Public REST API',
+        description: 'Programmatic diagram generation with API keys.',
+        icon: 'tabler:api',
+      },
+      {
+        title: 'MCP server',
+        description: 'Diagram generation inside Claude, ChatGPT and other AI assistants.',
+        icon: 'tabler:plug-connected',
+      },
+    ]}
+  />
+
+  <!-- 4. How it was built -->
+  <Content
+    id="how-it-was-built"
+    tagline="How it was built"
+    title="A full SaaS, built by one person"
+    items={[
+      { title: 'Next.js App Router, React 19, TypeScript, Tailwind and shadcn/ui' },
+      { title: 'Supabase auth (Google, GitHub, magic link) and Postgres through Prisma' },
+      {
+        title:
+          'Streaming AI responses (Anthropic or OpenAI through the Vercel AI SDK), with D2 code extracted mid-stream and compiled in the browser with D2 WASM',
+      },
+      {
+        title:
+          'Cost-based credit metering: 1 credit = $0.003 of model cost, including cache-read and output-token pricing',
+      },
+      { title: 'Workspaces and immutable diagram revisions' },
+      { title: 'Lemon Squeezy subscriptions and pay-as-you-go' },
+      { title: 'A separate icons service, an MCP server, and an Astro marketing site with free tools' },
+    ]}
+  >
+    <Fragment slot="content">
+      The product was a Next.js web app backed by Postgres, with AI responses streamed to the browser and diagrams
+      compiled on the client as they arrived. Around it sat a public API, an MCP server for AI assistants, an icons
+      service and this marketing site.
+    </Fragment>
+  </Content>
+
+  <WidgetWrapper id="architecture" containerClass="max-w-6xl mx-auto">
+    <Headline tagline="Architecture" title="How the pieces fit together" />
+    <figure
+      class="rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 md:p-6 shadow-sm"
+    >
+      <Image
+        src={architectureSvg}
+        alt="Architecture of AI Diagram Maker: users reach the Astro marketing site and the Next.js web app. The app streams chat to Anthropic or OpenAI, compiles D2 code with a WASM compiler, stores diagrams, revisions and credits in Postgres on Supabase, uses Lemon Squeezy for subscriptions with webhooks back to the app, and calls the icons service and GitHub. The public API and MCP server call the app."
+        class="mx-auto w-full h-auto"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  </WidgetWrapper>
+
+  <!-- 5. By the numbers (hidden until every value is real) -->
+  {
+    statsReady && (
+      <Stats
+        tagline="By the numbers"
+        title="AI Diagram Maker in numbers"
+        stats={stats.map(({ title, amount, icon }) => ({ title, amount: amount ?? '', icon }))}
+      />
+    )
+  }
+
+  <!-- 6. Why it was retired -->
+  <WidgetWrapper id="why-retired" containerClass="max-w-3xl mx-auto">
+    <Headline tagline="Why it was retired" title="The market moved" />
+    <p class="text-lg text-muted dark:text-slate-300 leading-relaxed">{whyRetired}</p>
+  </WidgetWrapper>
+
+  <!-- 7. What I learned (hidden until the owner rewrites the placeholders) -->
+  {
+    LEARNINGS_READY && (
+      <Steps id="what-i-learned" tagline="What I learned" title="Lessons from building it" items={learnings} />
+    )
+  }
+
+  <!-- 8. Explore the archive -->
+  <WidgetWrapper id="archive" containerClass="max-w-4xl mx-auto">
+    <Headline tagline="Explore the archive" title="The rest of the site is still here" />
+    <ul class="flex flex-wrap justify-center gap-3">
+      {
+        archiveLinks.map(({ text, href }) => (
+          <li>
+            <a
+              href={href}
+              class="inline-flex items-center rounded-full border border-gray-300 dark:border-slate-600 px-4 py-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors"
+            >
+              {text}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </WidgetWrapper>
+
+  <!-- 9. Footer CTA -->
+  <CallToAction actions={footerActions}>
+    <Fragment slot="title">Built by Rajasekar Elango</Fragment>
+  </CallToAction>
+</Layout>

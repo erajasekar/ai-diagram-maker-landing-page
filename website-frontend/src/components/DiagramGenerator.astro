@@ -1,60 +1,64 @@
 ---
-import DiagramGeneratorScript from './diagram-generator/DiagramGeneratorScript.astro';
-import DiagramGeneratorHeader from './diagram-generator/DiagramGeneratorHeader.astro';
-import DiagramGeneratorInput from './diagram-generator/DiagramGeneratorInput.astro';
-import DiagramGeneratorLoadingState from './diagram-generator/DiagramGeneratorLoadingState.astro';
-import DiagramGeneratorOutputSection from './diagram-generator/DiagramGeneratorOutputSection.astro';
-import DiagramGeneratorPremiumFeatures from './diagram-generator/DiagramGeneratorPremiumFeatures.astro';
-import DiagramGeneratorUnlockPremium from './diagram-generator/DiagramGeneratorUnlockPremium.astro';
+// The Free Tools are retired: this renders a frozen, read-only example instead of the interactive generator.
+// The interactive parts (Input, LoadingState, OutputSection, PremiumFeatures, UnlockPremium, SignUpPrompt,
+// DiagramGeneratorScript) stay in ./diagram-generator until the Phase 2 cleanup, but are no longer rendered.
+import type { ImageMetadata } from 'astro';
+import DiagramGeneratorArchived from './diagram-generator/DiagramGeneratorArchived.astro';
+import flowchartOgImage from '~/assets/images/flowchart-generator-og-image.png';
+import sequenceOgImage from '~/assets/images/sequence-diagram-generator-og-image.png';
+import erdOgImage from '~/assets/images/erd-generator-og-image.png';
+import umlOgImage from '~/assets/images/uml-generator-og-image.png';
 
 interface Props {
   diagramType: 'flowchart' | 'sequence' | 'erd' | 'uml';
   title: string;
   description: string;
   placeholder?: string;
-  /** When set, locks input to Mermaid or ASCII and hides the input-type selector */
+  /** Mermaid and ASCII converter pages */
   defaultInputType?: 'mermaid' | 'ascii';
 }
 
-const { diagramType, title, description, placeholder, defaultInputType } = Astro.props;
+const { diagramType, title, description, placeholder = '', defaultInputType } = Astro.props;
+
+const exampleKey = defaultInputType ?? diagramType;
+
+// Owner-generated examples (src/assets/images/tool-examples/<key>.svg) win; otherwise fall back to the tool's OG image.
+const examples = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/tool-examples/*.{svg,png}', {
+  eager: true,
+});
+const generated =
+  examples[`/src/assets/images/tool-examples/${exampleKey}.svg`] ??
+  examples[`/src/assets/images/tool-examples/${exampleKey}.png`];
+
+const fallbacks: Record<string, ImageMetadata> = {
+  flowchart: flowchartOgImage,
+  sequence: sequenceOgImage,
+  erd: erdOgImage,
+  uml: umlOgImage,
+  mermaid: flowchartOgImage,
+  ascii: flowchartOgImage,
+};
+const exampleImage = generated?.default ?? fallbacks[exampleKey];
+
+// Placeholders are written as "Try: …" with literal "\n" sequences for multi-line examples.
+const examplePrompt = placeholder.replace(/^Try:\s*/, '').replace(/\\n/g, '\n');
+
+const inputLabel =
+  defaultInputType === 'mermaid'
+    ? 'Example Mermaid input'
+    : defaultInputType === 'ascii'
+      ? 'Example ASCII input'
+      : 'Example prompt';
 ---
 
-<style>
-  /* Hide scrollbars but keep functionality */
-  .hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .hide-scrollbar::-webkit-scrollbar { 
-    display: none;
-  }
-  
-  .hide-scrollbar * {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .hide-scrollbar *::-webkit-scrollbar {
-    display: none;
-  }
-  
-  #text-output, #text-output * {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  #text-output::-webkit-scrollbar, #text-output *::-webkit-scrollbar {
-    display: none;
-  }
-</style>
-
-<div class="bg-white dark:bg-gray-900 min-h-screen py-8" data-diagram-type={diagramType} data-default-input-type={defaultInputType}>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <DiagramGeneratorHeader title={title} description={description} />
-    <DiagramGeneratorInput placeholder={placeholder} defaultInputType={defaultInputType} />
-    <DiagramGeneratorLoadingState />
-    <DiagramGeneratorOutputSection />
-    <DiagramGeneratorPremiumFeatures />
-    <DiagramGeneratorUnlockPremium />
+<div class="bg-white dark:bg-gray-900 min-h-screen py-8" data-diagram-type={diagramType}>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <DiagramGeneratorArchived
+      title={title}
+      description={description}
+      examplePrompt={examplePrompt}
+      exampleImage={exampleImage}
+      inputLabel={inputLabel}
+    />
   </div>
 </div>
-
-<DiagramGeneratorScript />

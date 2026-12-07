@@ -37,8 +37,8 @@ export async function showMissingInputAlert(): Promise<void> {
 }
 
 /**
- * Redirect to the main app
+ * The app is retired: send users to the project story instead.
  */
 export function redirectToApp(): void {
-  window.open('https://app.aidiagrammaker.com/diagram/new', '_blank');
+  window.location.href = '/about-this-project';
 }

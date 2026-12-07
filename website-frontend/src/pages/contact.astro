@@ -1,16 +1,50 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import SupportContact from '~/components/widgets/SupportContact.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import { IS_RETIRED, RETROSPECTIVE_PATH, SHUTDOWN_DATE } from '~/utils/product-status';
 
 const metadata = {
-  title: 'Contact Us - Get Help & Support | AI Diagram Maker',
+  title: 'Contact Us - Get Help & Support',
   description: 'Join our Discord community for real-time support, connect with developers, and get help with AI-powered diagram generation. We\'re here to help you succeed.',
   keywords: 'contact, support, Discord, community, help, AI diagram maker support, customer service, technical support',
 };
 ---
 
 <Layout metadata={metadata}>
+  <!-- Sunset notice -->
+  <section class="pt-8 md:pt-12">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div
+        role="note"
+        class="rounded-lg border border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700/60 dark:bg-amber-900/20 dark:text-amber-100 px-5 py-4 text-base"
+      >
+        {
+          IS_RETIRED ? (
+            <p>
+              <strong>AI Diagram Maker has been retired.</strong> The product ran from Aug 2025 to Dec 2026, and all
+              accounts and data have been deleted. You can still reach me with questions about the project.{' '}
+              <a href={RETROSPECTIVE_PATH} class="underline font-medium">
+                Read the project story →
+              </a>
+            </p>
+          ) : (
+            <p>
+              <strong>AI Diagram Maker is shutting down on {SHUTDOWN_DATE}.</strong> If you have an account and need
+              help exporting your diagrams (SVG, PNG or D2), email{' '}
+              <a href="mailto:raja@aidiagrammaker.com" class="underline font-medium">
+                raja@aidiagrammaker.com
+              </a>{' '}
+              before then.{' '}
+              <a href={RETROSPECTIVE_PATH} class="underline font-medium">
+                Read the project story →
+              </a>
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- Support Contact Section -->
   <SupportContact
     id="support"
@@ -79,28 +113,5 @@ const metadata = {
     </div>
   </section>
 
-  <!-- Call to Action 
-  <CallToAction
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Start Creating Diagrams',
-        href: `${import.meta.env.DIAGRAM_APP_BASE_URL}/diagram/new` || '/diagram/new',
-        icon: 'tabler:arrow-right',
-      },
-    ]}
-  >
-    <Fragment slot="title">
-      Ready to Transform Your Diagramming Workflow?
-    </Fragment>
-
-    <Fragment slot="subtitle">
-      Join developers who are already creating diagrams faster with AI
-    </Fragment>
-
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-gradient-to-br from-navy-50 via-brand-50 to-brand-100/50 dark:bg-gradient-to-br dark:from-navy-900/10 dark:via-brand-900/10 dark:to-brand-800/10"></div>
-    </Fragment>
-  </CallToAction>-->
 </Layout>
 

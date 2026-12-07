@@ -1,0 +1,27 @@
+---
+import { IS_RETIRED, RETROSPECTIVE_PATH } from '~/utils/product-status';
+import { getPermalink } from '~/utils/permalinks';
+
+const message = IS_RETIRED
+  ? 'AI Diagram Maker was a working product from Aug 2025 to Dec 2026 and is now retired.'
+  : 'AI Diagram Maker is shutting down on Dec 31, 2026.';
+const detail = IS_RETIRED
+  ? 'This site is kept as an archive of the project.'
+  : 'New sign-ups and purchases are closed.';
+---
+
+<div
+  role="status"
+  class="not-prose relative z-50 bg-navy-900 text-white dark:bg-slate-900 dark:text-slate-200 dark:border-b dark:border-slate-700 text-sm"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 text-center leading-snug">
+    <strong class="font-semibold">{message}</strong>
+    <span class="opacity-90"> {detail}</span>
+    <span aria-hidden="true" class="mx-1 opacity-70">·</span>
+    <a
+      href={getPermalink(RETROSPECTIVE_PATH)}
+      class="font-medium underline underline-offset-2 hover:text-brand-200 dark:hover:text-brand-300 whitespace-nowrap"
+      data-ph-label="sunset-banner-story">Read the story →</a
+    >
+  </div>
+</div>
