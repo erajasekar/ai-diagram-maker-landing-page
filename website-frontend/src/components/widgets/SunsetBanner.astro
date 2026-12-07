@@ -1,5 +1,5 @@
 ---
-import { IS_RETIRED, RETROSPECTIVE_PATH } from '~/utils/product-status';
+import { APP_LOGIN_URL, IS_RETIRED, RETROSPECTIVE_PATH } from '~/utils/product-status';
 import { getPermalink } from '~/utils/permalinks';
 
 const message = IS_RETIRED
@@ -23,5 +23,21 @@ const detail = IS_RETIRED
       class="font-medium underline underline-offset-2 hover:text-brand-200 dark:hover:text-brand-300 whitespace-nowrap"
       data-ph-label="sunset-banner-story">Read the story →</a
     >
+    {
+      APP_LOGIN_URL && (
+        <>
+          <span aria-hidden="true" class="mx-1 opacity-70">
+            ·
+          </span>
+          <a
+            href={APP_LOGIN_URL}
+            class="font-medium underline underline-offset-2 hover:text-brand-200 dark:hover:text-brand-300 whitespace-nowrap"
+            data-ph-label="sunset-banner-sign-in"
+          >
+            Existing users: sign in to export
+          </a>
+        </>
+      )
+    }
   </div>
 </div>

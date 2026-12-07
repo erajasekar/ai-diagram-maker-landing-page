@@ -1,7 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import SupportContact from '~/components/widgets/SupportContact.astro';
-import { IS_RETIRED, RETROSPECTIVE_PATH, SHUTDOWN_DATE } from '~/utils/product-status';
+import { APP_LOGIN_URL, IS_RETIRED, RETROSPECTIVE_PATH, SHUTDOWN_DATE } from '~/utils/product-status';
 
 const metadata = {
   title: 'Contact Us - Get Help & Support',
@@ -29,8 +29,11 @@ const metadata = {
             </p>
           ) : (
             <p>
-              <strong>AI Diagram Maker is shutting down on {SHUTDOWN_DATE}.</strong> If you have an account and need
-              help exporting your diagrams (SVG, PNG or D2), email{' '}
+              <strong>AI Diagram Maker is shutting down on {SHUTDOWN_DATE}.</strong> If you have an account,{' '}
+              <a href={APP_LOGIN_URL} class="underline font-medium" data-ph-label="contact-sign-in-existing">
+                sign in
+              </a>{' '}
+              to export your diagrams. If you need help exporting (SVG, PNG or D2), email{' '}
               <a href="mailto:raja@aidiagrammaker.com" class="underline font-medium">
                 raja@aidiagrammaker.com
               </a>{' '}

@@ -1,4 +1,5 @@
 import { getPermalink, getBlogPermalink } from './utils/permalinks';
+import { APP_LOGIN_URL } from './utils/product-status';
 
 export const headerData = {
   links: [
@@ -58,6 +59,17 @@ export const headerData = {
     },
   ],
   actions: [
+    ...(APP_LOGIN_URL
+      ? [
+          {
+            variant: 'tertiary' as const,
+            text: 'Sign in',
+            href: APP_LOGIN_URL,
+            title: 'Existing accounts only: sign in to export your diagrams before Dec 31, 2026',
+            'data-ph-label': 'header-sign-in-existing',
+          },
+        ]
+      : []),
     {
       text: 'Project story',
       href: getPermalink('/about-this-project'),
